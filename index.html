@@ -259,13 +259,12 @@
       }
 
       try {
-        // غيّر sandbox إلى false عند النشر الرسمي على Mainnet إذا لزم
-        window.Pi.init({ version: "2.0", sandbox: false });
+        window.Pi.init({ version: "2.0", sandbox: true });
         badgeEl.textContent = "Pi SDK جاهز";
         badgeEl.style.background = "rgba(16, 185, 129, 0.15)";
         badgeEl.style.color = "#6ee7b7";
         badgeEl.style.borderColor = "rgba(16, 185, 129, 0.35)";
-        writeLog("Pi.init({ version: '2.0' }) succeeded.");
+        writeLog("Pi.init({ version: '2.0', sandbox: true }) succeeded.");
         return true;
       } catch (err) {
         badgeEl.textContent = "خطأ في تهيئة SDK";

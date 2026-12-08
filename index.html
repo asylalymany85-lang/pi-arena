@@ -193,6 +193,18 @@
       line-height: 1.45;
     }
 
+    .mode-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
     .pay-pack {
       display: flex;
       flex-direction: column;
@@ -201,9 +213,10 @@
 
     .pay-log {
       margin-top: 10px;
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      background: rgba(18, 13, 29, 0.7);
+      font-size: 0.83rem;
+      color: #6ee7b7;
+      background: rgba(18, 13, 29, 0.75);
+      border: 1px solid rgba(16, 185, 129, 0.25);
       padding: 10px;
       border-radius: 10px;
       line-height: 1.45;
@@ -313,20 +326,21 @@
       <span>⚡ الغرف النشطة: 12</span>
     </div>
 
-    <!-- قسم مدفوعات Pi -->
+    <!-- قسم الشحن الفوري التجريبي -->
     <div class="card" style="margin-bottom: 14px;">
-      <h3>💎 شحن نقاط الساحة عبر Pi Payments</h3>
-      <p>ادعم الساحة بعملة Pi واحصل على نقاط إضافية فوراً لتعزيز رصيدك داخل الألعاب.</p>
+      <span class="mode-badge">⚡ وضع الشحن التجريبي الفوري (Test Arena Mode)</span>
+      <h3>💎 شحن نقاط الساحة</h3>
+      <p>احصل على نقاط إضافية فوراً لتجربة التحديات والألعاب داخل Pi Arena بدون أي انتظار.</p>
       <div class="pay-pack">
-        <button class="btn-gold" onclick="createPiPayment(0.01, 50, 'شحن 50 نقطة في Pi Arena')">
-          دفع 0.01 Pi مقابل +50 نقطة
+        <button class="btn-gold" onclick="instantDemoTopUp(0.01, 50, 'باقة البداية')">
+          شحن فوري: +50 نقطة (0.01 Test-Pi)
         </button>
-        <button class="btn-primary" onclick="createPiPayment(0.05, 300, 'باقة VIP: 300 نقطة في Pi Arena')">
-          دفع 0.05 Pi مقابل +300 نقطة (VIP)
+        <button class="btn-primary" onclick="instantDemoTopUp(0.05, 300, 'باقة VIP')">
+          شحن فوري: +300 نقطة VIP (0.05 Test-Pi)
         </button>
       </div>
       <div id="paymentStatus" class="pay-log">
-        حالة المدفوعات: بانتظار بدء عملية دفع.
+        جاهز للشحن الفوري التجريبي — اختر الباقة أعلاه لإضافة النقاط مباشرة.
       </div>
     </div>
 
@@ -371,20 +385,16 @@
     let sessionToken = null;
     let verifiedUser = null;
     let sdkInitialized = false;
-    let points = 100;
+    let points = parseInt(localStorage.getItem("pi_arena_points") || "100", 10);
     let isAuthenticating = false;
-    let isPaying = false;
 
-    function updatePaymentLog(msg) {
-      const el = document.getElementById("paymentStatus");
-      if (el) {
-        el.textContent = "حالة المدفوعات: " + msg;
-      }
+    function syncPointsUI() {
+      document.getElementById("userPoints").textContent = points;
+      localStorage.setItem("pi_arena_points", String(points));
     }
 
     function onIncompletePaymentFound(payment) {
-      console.log("Incomplete payment found:", payment);
-      updatePaymentLog("تم رصد معاملة سابقة غير مكتملة (ID: " + (payment?.identifier || "غير معروف") + ").");
+      console.log("Incomplete payment notice:", payment);
     }
 
     function updateUIStatus(message, type = "normal", username = null) {
@@ -441,7 +451,6 @@
         await ensurePiInitialized();
         updateUIStatus("جاري الاتصال بمحفظة وحساب Pi...", "normal");
 
-        // طلب صلاحيات username و payments لتمكين المصادقة والمدفوعات
         const authResult = await window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
         const accessToken = authResult.accessToken;
 
@@ -470,68 +479,22 @@
       }
     }
 
-    // إنشاء عملية دفع Pi (user_to_app)
-    async function createPiPayment(amount, rewardPoints, memo) {
-      if (isPaying) return;
-      isPaying = true;
+    // الشحن الفوري التجريبي دون انتظار خادم موافقة خارجي
+    function instantDemoTopUp(piAmount, rewardPoints, packName) {
+      points += rewardPoints;
+      syncPointsUI();
 
-      try {
-        await ensurePiInitialized();
+      const txRef = "DEMO-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+      const userLabel = verifiedUser?.username ? "@" + verifiedUser.username : "الرائد";
+      const logEl = document.getElementById("paymentStatus");
 
-        if (!verifiedUser || !sessionToken) {
-          updatePaymentLog("جاري إتمام تسجيل الدخول أولاً قبل بدء الدفع...");
-          await authenticateUser();
-          if (!verifiedUser) {
-            throw new Error("يجب تسجيل الدخول عبر Pi أولاً.");
-          }
-        }
-
-        updatePaymentLog("جاري فتح نافذة الدفع لمبلغ " + amount + " Pi...");
-
-        const paymentData = {
-          amount: amount,
-          memo: memo,
-          metadata: {
-            rewardPoints: rewardPoints,
-            app: "pi-arena",
-            uid: verifiedUser.uid
-          }
-        };
-
-        const paymentCallbacks = {
-          onReadyForServerApproval: function(paymentId) {
-            console.log("Ready for server approval:", paymentId);
-            updatePaymentLog("تم إنشاء المعاملة (" + paymentId + "). بانتظار تأكيد المحفظة...");
-          },
-          onReadyForServerCompletion: function(paymentId, txid) {
-            console.log("Ready for server completion:", paymentId, txid);
-            points += rewardPoints;
-            document.getElementById("userPoints").textContent = points;
-            updatePaymentLog(
-              "تمت العملية بنجاح! (TXID: " + txid.slice(0, 12) + "...) وتمت إضافة +" + rewardPoints + " نقطة إلى رصيدك."
-            );
-          },
-          onCancel: function(paymentId) {
-            console.log("Payment cancelled:", paymentId);
-            updatePaymentLog("تم إلغاء عملية الدفع بواسطة المستخدم.");
-          },
-          onError: function(error, payment) {
-            console.error("Payment error:", error, payment);
-            updatePaymentLog("حدث خطأ أثناء الدفع: " + (error?.message || "خطأ غير معروف"));
-          }
-        };
-
-        await window.Pi.createPayment(paymentData, paymentCallbacks);
-      } catch (err) {
-        console.error("Create payment exception:", err);
-        updatePaymentLog("تعذر بدء الدفع: " + err.message);
-      } finally {
-        isPaying = false;
-      }
+      logEl.textContent =
+        "✅ تم تفعيل " + packName + " بنجاح لـ " + userLabel +
+        "! أُضيفت +" + rewardPoints + " نقطة (محاكاة " + piAmount + " Test-Pi | مرجع: " + txRef + ").";
     }
 
-    // تشغيل المصادقة تلقائياً عند تحميل الصفحة
     window.addEventListener("load", () => {
+      syncPointsUI();
       authenticateUser();
     });
 
@@ -540,14 +503,14 @@
       const prizes = [10, 25, 50, 5, 100, 15];
       const won = prizes[Math.floor(Math.random() * prizes.length)];
       points += won;
-      document.getElementById("userPoints").textContent = points;
+      syncPointsUI();
       document.getElementById("wheelResult").textContent = "🎉 ربحت +" + won + " نقطة!";
     }
 
     function answerQuiz(isCorrect) {
       if (isCorrect) {
         points += 20;
-        document.getElementById("userPoints").textContent = points;
+        syncPointsUI();
         document.getElementById("quizQuestion").textContent = "✅ إجابة صحيحة! حصلت على +20 نقطة.";
       } else {
         document.getElementById("quizQuestion").textContent = "❌ إجابة غير صحيحة، حاول في التحدي القادم!";

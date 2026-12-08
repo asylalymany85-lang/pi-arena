@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pi Arena — منصة الترفيه والتحدي</title>
-  <!-- STEP 1: تحميل Pi SDK أولاً كما يطلب توثيق App Studio -->
+  <!-- STEP 1: تحميل Pi SDK أولاً كما يطلب توثيق Pi Network -->
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
@@ -150,6 +150,11 @@
       transform: scale(0.97);
     }
 
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     .btn-primary {
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
       color: #fff;
@@ -186,6 +191,23 @@
       color: var(--muted);
       margin-bottom: 12px;
       line-height: 1.45;
+    }
+
+    .pay-pack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pay-log {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      background: rgba(18, 13, 29, 0.7);
+      padding: 10px;
+      border-radius: 10px;
+      line-height: 1.45;
+      word-break: break-word;
     }
 
     .wheel-box {
@@ -291,6 +313,23 @@
       <span>⚡ الغرف النشطة: 12</span>
     </div>
 
+    <!-- قسم مدفوعات Pi -->
+    <div class="card" style="margin-bottom: 14px;">
+      <h3>💎 شحن نقاط الساحة عبر Pi Payments</h3>
+      <p>ادعم الساحة بعملة Pi واحصل على نقاط إضافية فوراً لتعزيز رصيدك داخل الألعاب.</p>
+      <div class="pay-pack">
+        <button class="btn-gold" onclick="createPiPayment(0.01, 50, 'شحن 50 نقطة في Pi Arena')">
+          دفع 0.01 Pi مقابل +50 نقطة
+        </button>
+        <button class="btn-primary" onclick="createPiPayment(0.05, 300, 'باقة VIP: 300 نقطة في Pi Arena')">
+          دفع 0.05 Pi مقابل +300 نقطة (VIP)
+        </button>
+      </div>
+      <div id="paymentStatus" class="pay-log">
+        حالة المدفوعات: بانتظار بدء عملية دفع.
+      </div>
+    </div>
+
     <div class="grid">
       <!-- عجلة الحظ -->
       <div class="card">
@@ -331,11 +370,21 @@
     const APP_STUDIO_LOGIN_URL = "https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login";
     let sessionToken = null;
     let verifiedUser = null;
+    let sdkInitialized = false;
     let points = 100;
     let isAuthenticating = false;
+    let isPaying = false;
+
+    function updatePaymentLog(msg) {
+      const el = document.getElementById("paymentStatus");
+      if (el) {
+        el.textContent = "حالة المدفوعات: " + msg;
+      }
+    }
 
     function onIncompletePaymentFound(payment) {
       console.log("Incomplete payment found:", payment);
+      updatePaymentLog("تم رصد معاملة سابقة غير مكتملة (ID: " + (payment?.identifier || "غير معروف") + ").");
     }
 
     function updateUIStatus(message, type = "normal", username = null) {
@@ -349,6 +398,16 @@
       if (username) {
         headerUserEl.textContent = "@" + username;
         dotEl.classList.add("online");
+      }
+    }
+
+    async function ensurePiInitialized() {
+      if (!window.Pi) {
+        throw new Error("Pi SDK غير متاح. افتح التطبيق داخل Pi Browser.");
+      }
+      if (!sdkInitialized) {
+        await window.Pi.init({ version: "2.0" });
+        sdkInitialized = true;
       }
     }
 
@@ -379,19 +438,11 @@
       isAuthenticating = true;
 
       try {
-        if (!window.Pi) {
-          updateUIStatus("يرجى فتح التطبيق من داخل متصفح Pi Browser لإتمام المصادقة.", "err");
-          isAuthenticating = false;
-          return;
-        }
-
+        await ensurePiInitialized();
         updateUIStatus("جاري الاتصال بمحفظة وحساب Pi...", "normal");
 
-        // Await Pi.init({ version: "2.0" }) بدون sandbox كما هو مطلوب
-        await window.Pi.init({ version: "2.0" });
-
-        // استدعاء Pi.authenticate للحصول على accessToken
-        const authResult = await window.Pi.authenticate(["username"], onIncompletePaymentFound);
+        // طلب صلاحيات username و payments لتمكين المصادقة والمدفوعات
+        const authResult = await window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
         const accessToken = authResult.accessToken;
 
         if (!accessToken) {
@@ -400,7 +451,6 @@
 
         updateUIStatus("تم استلام التوكن، جاري التوثيق مع App Studio...", "normal");
 
-        // إرسال التوكن إلى App Studio backend
         const studioSession = await exchangeTokenWithAppStudio(accessToken);
         const verifiedUsername = studioSession?.user?.username || "Pioneer";
 
@@ -417,6 +467,66 @@
         );
       } finally {
         isAuthenticating = false;
+      }
+    }
+
+    // إنشاء عملية دفع Pi (user_to_app)
+    async function createPiPayment(amount, rewardPoints, memo) {
+      if (isPaying) return;
+      isPaying = true;
+
+      try {
+        await ensurePiInitialized();
+
+        if (!verifiedUser || !sessionToken) {
+          updatePaymentLog("جاري إتمام تسجيل الدخول أولاً قبل بدء الدفع...");
+          await authenticateUser();
+          if (!verifiedUser) {
+            throw new Error("يجب تسجيل الدخول عبر Pi أولاً.");
+          }
+        }
+
+        updatePaymentLog("جاري فتح نافذة الدفع لمبلغ " + amount + " Pi...");
+
+        const paymentData = {
+          amount: amount,
+          memo: memo,
+          metadata: {
+            rewardPoints: rewardPoints,
+            app: "pi-arena",
+            uid: verifiedUser.uid
+          }
+        };
+
+        const paymentCallbacks = {
+          onReadyForServerApproval: function(paymentId) {
+            console.log("Ready for server approval:", paymentId);
+            updatePaymentLog("تم إنشاء المعاملة (" + paymentId + "). بانتظار تأكيد المحفظة...");
+          },
+          onReadyForServerCompletion: function(paymentId, txid) {
+            console.log("Ready for server completion:", paymentId, txid);
+            points += rewardPoints;
+            document.getElementById("userPoints").textContent = points;
+            updatePaymentLog(
+              "تمت العملية بنجاح! (TXID: " + txid.slice(0, 12) + "...) وتمت إضافة +" + rewardPoints + " نقطة إلى رصيدك."
+            );
+          },
+          onCancel: function(paymentId) {
+            console.log("Payment cancelled:", paymentId);
+            updatePaymentLog("تم إلغاء عملية الدفع بواسطة المستخدم.");
+          },
+          onError: function(error, payment) {
+            console.error("Payment error:", error, payment);
+            updatePaymentLog("حدث خطأ أثناء الدفع: " + (error?.message || "خطأ غير معروف"));
+          }
+        };
+
+        await window.Pi.createPayment(paymentData, paymentCallbacks);
+      } catch (err) {
+        console.error("Create payment exception:", err);
+        updatePaymentLog("تعذر بدء الدفع: " + err.message);
+      } finally {
+        isPaying = false;
       }
     }
 

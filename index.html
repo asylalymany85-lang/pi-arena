@@ -162,13 +162,6 @@
       color: #120d1d;
     }
 
-    .btn-subtle {
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
-      font-size: 0.8rem;
-      padding: 7px 11px;
-    }
-
     .card {
       background: var(--bg-card);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -432,12 +425,9 @@
         <div id="wheelDisc" class="wheel-disc">
           <div class="wheel-center">π</div>
         </div>
-        <div class="btn-row" style="margin-top: 12px; justify-content: center;">
+        <div style="margin-top: 12px;">
           <button id="spinQuestionBtn" class="btn-gold" onclick="spinQuestionWheel()">
             🎡 ادر العجله لسؤال التحدي
-          </button>
-          <button id="resetPoolBtn" class="btn-subtle" onclick="resetQuestionPool()">
-            🔄 تصفير سجل الأسئلة
           </button>
         </div>
       </div>
@@ -445,7 +435,6 @@
       <div id="questionArea" class="question-box" style="display: none;">
         <div class="meta-line">
           <span id="qCategory">التصنيف: —</span>
-          <span id="qCounter">الأسئلة المتبقية بدون تكرار: —</span>
         </div>
         <div class="timer-bar">
           <span id="qTimer">⏱️ الوقت: 0.0 ثانية</span>
@@ -499,7 +488,6 @@
     let isSpinning = false;
     let currentRotation = 0;
 
-    // بنك أسئلة متوازن (أغلبه حول Pi Network و App Studio و PiNet + أسئلة عامة متوسطة غير مكررة)
     function buildBalancedQuestionVault() {
       const vault = [];
       let id = 1;
@@ -687,7 +675,6 @@
         vault.push({ id: "PI-MED-" + (id++), ...item });
       });
 
-      // توليد أسئلة تحدٍ متوسطة وممتعة حول Pi Arena ونقاط السرعة (غير مكررة)
       for (let base = 20; base <= 60; base += 5) {
         for (let bonus = 5; bonus <= 25; bonus += 5) {
           const total = base + bonus;
@@ -706,7 +693,6 @@
         }
       }
 
-      // توليد أسئلة أرقام متتاليات متوسطة وسلسة (غير مكررة)
       for (let start = 5; start <= 29; start += 2) {
         for (let step = 3; step <= 12; step++) {
           const a = start;
@@ -742,26 +728,6 @@
 
     function saveUsedIds() {
       localStorage.setItem("pi_arena_used_q", JSON.stringify(Array.from(usedQuestionIds)));
-    }
-
-    function updateRemainingCountUI() {
-      const remaining = Math.max(0, questionVault.length - usedQuestionIds.size);
-      const el = document.getElementById("qCounter");
-      if (el) {
-        el.textContent = `الأسئلة المتبقية بدون تكرار: ${remaining.toLocaleString()} / ${questionVault.length.toLocaleString()}`;
-      }
-    }
-
-    function resetQuestionPool() {
-      usedQuestionIds.clear();
-      saveUsedIds();
-      updateRemainingCountUI();
-      const area = document.getElementById("questionArea");
-      area.style.display = "block";
-      document.getElementById("qCategory").textContent = "تم التصفير";
-      document.getElementById("qText").textContent = "🔄 تم تصفير سجل الأسئلة بنجاح! اضغط على (ادر العجله لسؤال التحدي) لبدء جولة جديدة.";
-      document.getElementById("qOptions").innerHTML = "";
-      document.getElementById("qFeedback").textContent = "";
     }
 
     function syncPointsUI() {
@@ -867,12 +833,13 @@
     }
 
     function pickNextUnusedQuestion() {
-      const available = questionVault.filter(q => !usedQuestionIds.has(q.id));
+      let available = questionVault.filter(q => !usedQuestionIds.has(q.id));
       if (available.length === 0) {
-        return null;
+        usedQuestionIds.clear();
+        saveUsedIds();
+        available = [...questionVault];
       }
 
-      // إعطاء أولوية أعلى لأسئلة Pi والأسئلة المتوسطة (حوالي 75% من الاختيارات)
       const piAndMediumPool = available.filter(q => q.id.startsWith("PI-MED-"));
       let chosen;
 
@@ -894,15 +861,6 @@
       const nextQ = pickNextUnusedQuestion();
       const area = document.getElementById("questionArea");
       area.style.display = "block";
-      updateRemainingCountUI();
-
-      if (!nextQ) {
-        document.getElementById("qCategory").textContent = "مكتمل";
-        document.getElementById("qText").textContent = "🏆 لقد أجبت على جميع الأسئلة في هذه الدورة دون تكرار!";
-        document.getElementById("qOptions").innerHTML = "";
-        document.getElementById("qFeedback").textContent = "اضغط على (تصفير سجل الأسئلة) لبدء دورة جديدة.";
-        return;
-      }
 
       isSpinning = true;
       const spinBtn = document.getElementById("spinQuestionBtn");
@@ -933,7 +891,6 @@
     function renderQuestion(qObj) {
       answeredCurrent = false;
       questionStartTime = performance.now();
-      updateRemainingCountUI();
 
       document.getElementById("qCategory").textContent = "التصنيف: " + qObj.category;
       document.getElementById("qRewardTag").textContent = "🎁 الجائزة الأساسية: +" + qObj.basePoints + " نقطة";
@@ -1016,7 +973,6 @@
 
     window.addEventListener("load", () => {
       syncPointsUI();
-      updateRemainingCountUI();
       authenticateUser();
     });
 

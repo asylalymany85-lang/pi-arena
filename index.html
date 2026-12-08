@@ -168,7 +168,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
       margin-top: 14px;
     }
@@ -223,17 +223,85 @@
       word-break: break-word;
     }
 
+    /* تصميم عجلة الحظ البصرية المتحركة */
     .wheel-box {
-      text-align: center;
-      padding: 12px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 0 4px;
+      position: relative;
+    }
+
+    .wheel-pointer {
+      width: 0;
+      height: 0;
+      border-left: 11px solid transparent;
+      border-right: 11px solid transparent;
+      border-top: 20px solid #f59e0b;
+      margin-bottom: -6px;
+      z-index: 5;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+    }
+
+    .wheel-disc {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 5px solid #f59e0b;
+      background: conic-gradient(
+        #7c3aed 0deg 60deg,
+        #059669 60deg 120deg,
+        #d97706 120deg 180deg,
+        #2563eb 180deg 240deg,
+        #db2777 240deg 300deg,
+        #475569 300deg 360deg
+      );
+      position: relative;
+      transition: transform 3.2s cubic-bezier(0.17, 0.84, 0.44, 1);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), inset 0 0 12px rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-center {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #120d1d;
+      border: 3px solid #f59e0b;
+      color: #f59e0b;
+      font-weight: 900;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+
+    .wheel-labels {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.73rem;
+      color: #cbd5e1;
+    }
+
+    .wheel-tag {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 3px 7px;
+      border-radius: 8px;
     }
 
     .wheel-result {
-      font-size: 1.15rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--accent);
       margin: 10px 0;
-      min-height: 28px;
+      min-height: 26px;
+      text-align: center;
     }
 
     .quiz-option {
@@ -345,13 +413,25 @@
     </div>
 
     <div class="grid">
-      <!-- عجلة الحظ -->
+      <!-- عجلة الحظ المتحركة -->
       <div class="card">
-        <h3>🎡 عجلة الحظ اليومية</h3>
-        <p>أدر العجلة واكسب نقاطاً إضافية داخل مجتمع الرواد.</p>
+        <h3>🎡 عجلة الحظ المتحركة</h3>
+        <p>شاهد العجلة تدور وتوقف على جائزتك في كل لفة.</p>
         <div class="wheel-box">
+          <div class="wheel-pointer"></div>
+          <div id="wheelDisc" class="wheel-disc">
+            <div class="wheel-center">π</div>
+          </div>
+          <div class="wheel-labels">
+            <span class="wheel-tag">+100</span>
+            <span class="wheel-tag">+50</span>
+            <span class="wheel-tag">+25</span>
+            <span class="wheel-tag">+15</span>
+            <span class="wheel-tag">+5</span>
+            <span class="wheel-tag">حظ أوفر</span>
+          </div>
           <div id="wheelResult" class="wheel-result">جاهز للدوران!</div>
-          <button class="btn-gold" onclick="spinWheel()">أدر العجلة الآن</button>
+          <button id="spinBtn" class="btn-gold" onclick="spinWheel()">أدر العجلة الآن</button>
         </div>
       </div>
 
@@ -387,6 +467,18 @@
     let sdkInitialized = false;
     let points = parseInt(localStorage.getItem("pi_arena_points") || "100", 10);
     let isAuthenticating = false;
+    let isSpinning = false;
+    let currentRotation = 0;
+
+    // 6 قطاعات متساوية (كل قطاع 60 درجة)
+    const wheelSlices = [
+      { label: "+100 نقطة", pts: 100 },
+      { label: "+50 نقطة", pts: 50 },
+      { label: "+25 نقطة", pts: 25 },
+      { label: "+15 نقطة", pts: 15 },
+      { label: "+5 نقاط", pts: 5 },
+      { label: "حظ أوفر في اللفة القادمة", pts: 0 }
+    ];
 
     function syncPointsUI() {
       document.getElementById("userPoints").textContent = points;
@@ -421,7 +513,6 @@
       }
     }
 
-    // STEP 2: إرسال accessToken إلى خادم App Studio الرسمي للتحقق وتوثيق الجلسة
     async function exchangeTokenWithAppStudio(accessToken) {
       const response = await fetch(APP_STUDIO_LOGIN_URL, {
         method: "POST",
@@ -442,7 +533,6 @@
       return data;
     }
 
-    // STEP 1 & STEP 2: تهيئة Pi SDK ثم المصادقة ثم تبادل التوكن مع App Studio
     async function authenticateUser() {
       if (isAuthenticating) return;
       isAuthenticating = true;
@@ -479,7 +569,6 @@
       }
     }
 
-    // الشحن الفوري التجريبي دون انتظار خادم موافقة خارجي
     function instantDemoTopUp(piAmount, rewardPoints, packName) {
       points += rewardPoints;
       syncPointsUI();
@@ -498,13 +587,38 @@
       authenticateUser();
     });
 
-    // منطق الألعاب التفاعلية
+    // دوران العجلة البصري وتحديد النتيجة بعد التوقف
     function spinWheel() {
-      const prizes = [10, 25, 50, 5, 100, 15];
-      const won = prizes[Math.floor(Math.random() * prizes.length)];
-      points += won;
-      syncPointsUI();
-      document.getElementById("wheelResult").textContent = "🎉 ربحت +" + won + " نقطة!";
+      if (isSpinning) return;
+      isSpinning = true;
+
+      const spinBtn = document.getElementById("spinBtn");
+      const disc = document.getElementById("wheelDisc");
+      const resultEl = document.getElementById("wheelResult");
+
+      spinBtn.disabled = true;
+      resultEl.textContent = "🎡 العجلة تدور الآن...";
+
+      const sliceIndex = Math.floor(Math.random() * wheelSlices.length);
+      const chosen = wheelSlices[sliceIndex];
+      const sliceAngle = sliceIndex * 60 + 30;
+      const extraSpins = 5 * 360;
+      const targetAngle = extraSpins + (360 - sliceAngle);
+
+      currentRotation += targetAngle;
+      disc.style.transform = `rotate(${currentRotation}deg)`;
+
+      setTimeout(() => {
+        if (chosen.pts > 0) {
+          points += chosen.pts;
+          syncPointsUI();
+          resultEl.textContent = "🎉 مبروك! ربحت +" + chosen.pts + " نقطة!";
+        } else {
+          resultEl.textContent = "😅 حظ أوفر في اللفة القادمة (0 نقطة)";
+        }
+        spinBtn.disabled = false;
+        isSpinning = false;
+      }, 3250);
     }
 
     function answerQuiz(isCorrect) {

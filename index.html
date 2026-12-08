@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pi Arena — منصة الترفيه والتحدي</title>
-  <!-- تحميل Pi SDK أولاً كما يطلب توثيق Pi و App Studio -->
+  <!-- STEP 1: تحميل Pi SDK أولاً كما يطلب توثيق App Studio -->
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
@@ -23,427 +23,440 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at top, #24163f, var(--bg-dark));
+      background: radial-gradient(circle at top, #281945 0%, var(--bg-dark) 65%);
       color: var(--text);
       min-height: 100vh;
-      padding: 16px;
-    }
-
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
+      padding-bottom: 40px;
     }
 
     header {
+      background: rgba(29, 21, 46, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.25);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .pi-badge {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #120d1d;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .user-pill {
+      background: rgba(124, 58, 237, 0.22);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .status-dot.online {
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    .auth-card {
       background: var(--bg-card);
-      border: 1px solid rgba(168, 85, 247, 0.25);
+      border: 1px solid rgba(168, 85, 247, 0.3);
       border-radius: 18px;
       padding: 18px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .auth-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
     }
 
-    .brand h1 {
-      font-size: 1.5rem;
-      color: var(--primary-light);
-    }
-
-    .brand p {
-      font-size: 0.88rem;
+    .auth-status {
+      font-size: 0.9rem;
       color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
     }
 
-    .auth-box {
+    .auth-status.ok {
+      color: #6ee7b7;
+    }
+
+    .auth-status.err {
+      color: #fca5a5;
+    }
+
+    .btn-row {
       display: flex;
-      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .badge {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .badge.ok {
-      color: var(--success);
-      border-color: rgba(16, 185, 129, 0.4);
-      background: rgba(16, 185, 129, 0.12);
-    }
-
     button {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: #fff;
       border: none;
       border-radius: 12px;
-      padding: 10px 16px;
+      padding: 11px 16px;
       font-size: 0.92rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
-    button:hover {
-      transform: translateY(-1px);
-      opacity: 0.95;
+    button:active {
+      transform: scale(0.97);
     }
 
-    button.secondary {
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .tab-btn {
-      background: var(--bg-card);
-      color: var(--muted);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 10px 8px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
       color: #fff;
-      border-color: var(--primary-light);
+      flex: 1;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #120d1d;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 16px;
-      display: none;
+      border-radius: 16px;
+      padding: 16px;
     }
 
-    .card.active {
-      display: block;
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #e9d5ff;
     }
 
-    .status-log {
-      background: rgba(0, 0, 0, 0.28);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      max-height: 130px;
-      overflow-y: auto;
-      margin-top: 10px;
-      line-height: 1.6;
-    }
-
-    .chat-box {
-      height: 220px;
-      overflow-y: auto;
-      background: rgba(0, 0, 0, 0.25);
-      border-radius: 12px;
-      padding: 12px;
+    .card p {
+      font-size: 0.85rem;
+      color: var(--muted);
       margin-bottom: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      line-height: 1.45;
     }
 
-    .msg {
-      background: rgba(124, 58, 237, 0.18);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-    }
-
-    .row {
-      display: flex;
-      gap: 8px;
-    }
-
-    input, select {
-      flex: 1;
-      background: rgba(0, 0, 0, 0.35);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.92rem;
+    .wheel-box {
+      text-align: center;
+      padding: 12px 0;
     }
 
     .wheel-result {
-      margin: 14px 0;
-      padding: 14px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 10px 0;
+      min-height: 28px;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: right;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      margin-bottom: 8px;
+      padding: 10px 12px;
+    }
+
+    .quiz-option:hover {
+      background: rgba(124, 58, 237, 0.35);
+    }
+
+    .chat-box {
+      background: rgba(18, 13, 29, 0.75);
       border-radius: 12px;
+      padding: 10px;
+      max-height: 140px;
+      overflow-y: auto;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .chat-msg {
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .points-bar {
+      display: flex;
+      justify-content: space-between;
       background: rgba(245, 158, 11, 0.14);
       border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fde68a;
-      font-weight: 600;
-    }
-
-    .gift-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .gift-item {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .gift-item span {
-      display: block;
-      font-size: 1.6rem;
-      margin-bottom: 6px;
-    }
-
-    @media (max-width: 560px) {
-      .tabs {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .gift-grid {
-        grid-template-columns: 1fr;
-      }
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <h1>Pi Arena</h1>
-        <p>منصة الترفيه والألعاب التفاعلية داخل منظومة Pi</p>
-      </div>
-      <div class="auth-box">
-        <span id="authBadge" class="badge">غير مسجل الدخول</span>
-        <button id="loginBtn" onclick="authenticatePi()">تسجيل الدخول عبر Pi</button>
-        <button class="secondary" onclick="sendTokenToAppStudio(true)">إرسال التوكن لـ App Studio</button>
-      </div>
-    </header>
+  <header>
+    <div class="brand">
+      <span class="pi-badge">π</span>
+      <span>Pi Arena</span>
+    </div>
+    <div class="user-pill">
+      <span id="statusDot" class="status-dot"></span>
+      <span id="headerUser">ضيف (غير مسجل)</span>
+    </div>
+  </header>
 
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('chat', this)">الدردشة</button>
-      <button class="tab-btn" onclick="switchTab('trivia', this)">تحدي الأسئلة</button>
-      <button class="tab-btn" onclick="switchTab('wheel', this)">عجلة الحظ</button>
-      <button class="tab-btn" onclick="switchTab('gifts', this)">الهدايا الرقمية</button>
+  <div class="container">
+    <div class="auth-card">
+      <div class="auth-title">
+        <span>🔐 مصادقة Pi Network و App Studio</span>
+      </div>
+      <div id="authStatus" class="auth-status">
+        جاري تهيئة Pi SDK والاتصال بخادم التحقق...
+      </div>
+      <div class="btn-row">
+        <button id="loginBtn" class="btn-primary" onclick="authenticateUser()">
+          تسجيل الدخول عبر Pi
+        </button>
+      </div>
     </div>
 
-    <!-- تبويب الدردشة -->
-    <section id="chat" class="card active">
-      <h3>غرفة دردشة Pi Arena</h3>
+    <div class="points-bar">
+      <span>🏆 رصيدك في الساحة: <span id="userPoints">100</span> نقطة</span>
+      <span>⚡ الغرف النشطة: 12</span>
+    </div>
+
+    <div class="grid">
+      <!-- عجلة الحظ -->
+      <div class="card">
+        <h3>🎡 عجلة الحظ اليومية</h3>
+        <p>أدر العجلة واكسب نقاطاً إضافية داخل مجتمع الرواد.</p>
+        <div class="wheel-box">
+          <div id="wheelResult" class="wheel-result">جاهز للدوران!</div>
+          <button class="btn-gold" onclick="spinWheel()">أدر العجلة الآن</button>
+        </div>
+      </div>
+
+      <!-- تحدي المعلومات -->
+      <div class="card">
+        <h3>🧠 تحدي الرواد السريع</h3>
+        <p id="quizQuestion">ما هي العملة الأساسية في شبكة Pi Network؟</p>
+        <div id="quizOptions">
+          <button class="quiz-option" onclick="answerQuiz(true)">عملة Pi (π)</button>
+          <button class="quiz-option" onclick="answerQuiz(false)">عملة ورقية تقليدية</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- غرفة الدردشة المباشرة -->
+    <div class="card" style="margin-top: 14px;">
+      <h3>💬 ساحة الدردشة المباشرة</h3>
       <div id="chatBox" class="chat-box">
-        <div class="msg"><strong>النظام:</strong> أهلاً بك في Pi Arena! سجل دخولك بـ Pi للبدء.</div>
+        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> أهلاً بالجميع في Pi Arena! 🚀</div>
+        <div class="chat-msg"><strong>Noor_Pi:</strong> بالتوفيق في التحديات اليومية ✨</div>
       </div>
-      <div class="row">
-        <input id="chatInput" type="text" placeholder="اكتب رسالتك هنا..." />
-        <button onclick="sendMessage()">إرسال</button>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="اكتب رسالتك للرواد..." />
+        <button class="btn-primary" style="flex: 0 0 auto;" onclick="sendChat()">إرسال</button>
       </div>
-    </section>
-
-    <!-- تبويب تحدي الأسئلة -->
-    <section id="trivia" class="card">
-      <h3>تحدي الأسئلة السريعة</h3>
-      <p id="questionText" style="margin: 12px 0;">ما هي العملة الأساسية في شبكة Pi Network؟</p>
-      <div class="row" style="flex-wrap: wrap;">
-        <button class="secondary" onclick="answerTrivia(false)">BTC</button>
-        <button onclick="answerTrivia(true)">Pi</button>
-        <button class="secondary" onclick="answerTrivia(false)">ETH</button>
-      </div>
-      <p id="triviaResult" style="margin-top: 12px; color: var(--muted);"></p>
-    </section>
-
-    <!-- تبويب عجلة الحظ -->
-    <section id="wheel" class="card">
-      <h3>عجلة الحظ اليومية</h3>
-      <p style="color: var(--muted); margin-top: 6px;">جرّب حظك واجمع نقاط التفاعل داخل المنصة.</p>
-      <div id="wheelResult" class="wheel-result">النتيجة: اضغط على "لف العجلة" للبدء</div>
-      <button onclick="spinWheel()">لف العجلة</button>
-    </section>
-
-    <!-- تبويب الهدايا الرقمية -->
-    <section id="gifts" class="card">
-      <h3>الهدايا الرقمية</h3>
-      <p style="color: var(--muted); margin-top: 6px;">إرسال هدايا رقمية تفاعلية (وضع تجريبي/محاكاة).</p>
-      <div class="gift-grid">
-        <div class="gift-item">
-          <span>🏆</span>
-          <div>كأس التميز</div>
-          <small style="color: var(--accent);">0.01 Pi</small><br /><br />
-          <button onclick="sendGift('كأس التميز', '0.01')">إرسال</button>
-        </div>
-        <div class="gift-item">
-          <span>🚀</span>
-          <div>صاروخ الحظ</div>
-          <small style="color: var(--accent);">0.05 Pi</small><br /><br />
-          <button onclick="sendGift('صاروخ الحظ', '0.05')">إرسال</button>
-        </div>
-        <div class="gift-item">
-          <span>👑</span>
-          <div>تاج الأبطال</div>
-          <small style="color: var(--accent);">0.10 Pi</small><br /><br />
-          <button onclick="sendGift('تاج الأبطال', '0.10')">إرسال</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- سجل حالة التكامل مع Pi SDK و App Studio -->
-    <div class="card active" style="margin-top: 12px;">
-      <strong>حالة الربط مع Pi SDK & App Studio:</strong>
-      <div id="statusLog" class="status-log">جاري تهيئة Pi SDK...</div>
     </div>
   </div>
 
   <script>
-    let currentAuth = null;
-
-    function logStatus(msg) {
-      const box = document.getElementById("statusLog");
-      const time = new Date().toLocaleTimeString("ar-EG");
-      box.innerHTML += `<div>[${time}] ${msg}</div>`;
-      box.scrollTop = box.scrollHeight;
-    }
-
-    // تهيئة Pi SDK عند تحميل الصفحة
-    window.addEventListener("DOMContentLoaded", () => {
-      if (window.Pi && typeof window.Pi.init === "function") {
-        window.Pi.init({ version: "2.0", sandbox: false });
-        logStatus("تم تهيئة Pi SDK بنجاح.");
-        // محاولة تسجيل الدخول تلقائياً عند الفتح داخل متصفح Pi
-        authenticatePi(true);
-      } else {
-        logStatus("تنبيه: Pi SDK غير متاح (قد تكون تفتح الرابط خارج Pi Browser).");
-      }
-    });
+    const APP_STUDIO_LOGIN_URL = "https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login";
+    let sessionToken = null;
+    let verifiedUser = null;
+    let points = 100;
+    let isAuthenticating = false;
 
     function onIncompletePaymentFound(payment) {
-      logStatus("تم العثور على معاملة غير مكتملة: " + (payment.identifier || ""));
+      console.log("Incomplete payment found:", payment);
     }
 
-    // مصادقة المستخدم عبر Pi والحصول على accessToken
-    async function authenticatePi(silent = false) {
-      if (!window.Pi || typeof window.Pi.authenticate !== "function") {
-        if (!silent) {
-          logStatus("تعذر تنفيذ Pi.authenticate؛ افتح التطبيق داخل Pi Browser.");
-        }
-        return;
+    function updateUIStatus(message, type = "normal", username = null) {
+      const statusEl = document.getElementById("authStatus");
+      const headerUserEl = document.getElementById("headerUser");
+      const dotEl = document.getElementById("statusDot");
+
+      statusEl.textContent = message;
+      statusEl.className = "auth-status" + (type === "ok" ? " ok" : type === "err" ? " err" : "");
+
+      if (username) {
+        headerUserEl.textContent = "@" + username;
+        dotEl.classList.add("online");
       }
+    }
+
+    // STEP 2: إرسال accessToken إلى خادم App Studio الرسمي للتحقق وتوثيق الجلسة
+    async function exchangeTokenWithAppStudio(accessToken) {
+      const response = await fetch(APP_STUDIO_LOGIN_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ accessToken: accessToken })
+      });
+
+      if (!response.ok) {
+        const errText = await response.text();
+        throw new Error("فشل رد App Studio (" + response.status + "): " + errText);
+      }
+
+      const data = await response.json();
+      sessionToken = data.sessionToken;
+      verifiedUser = data.user;
+      return data;
+    }
+
+    // STEP 1 & STEP 2: تهيئة Pi SDK ثم المصادقة ثم تبادل التوكن مع App Studio
+    async function authenticateUser() {
+      if (isAuthenticating) return;
+      isAuthenticating = true;
 
       try {
-        const scopes = ["username", "payments"];
-        const authResult = await window.Pi.authenticate(scopes, onIncompletePaymentFound);
-        currentAuth = authResult;
+        if (!window.Pi) {
+          updateUIStatus("يرجى فتح التطبيق من داخل متصفح Pi Browser لإتمام المصادقة.", "err");
+          isAuthenticating = false;
+          return;
+        }
 
-        const badge = document.getElementById("authBadge");
-        badge.textContent = "مرحباً، @" + (authResult.user?.username || "مستخدم Pi");
-        badge.classList.add("ok");
+        updateUIStatus("جاري الاتصال بمحفظة وحساب Pi...", "normal");
 
-        logStatus("تم تسجيل الدخول بنجاح للمستخدم: " + (authResult.user?.username || ""));
-        sendTokenToAppStudio(false);
-      } catch (err) {
-        logStatus("فشل تسجيل الدخول: " + (err?.message || err));
+        // Await Pi.init({ version: "2.0" }) بدون sandbox كما هو مطلوب
+        await window.Pi.init({ version: "2.0" });
+
+        // استدعاء Pi.authenticate للحصول على accessToken
+        const authResult = await window.Pi.authenticate(["username"], onIncompletePaymentFound);
+        const accessToken = authResult.accessToken;
+
+        if (!accessToken) {
+          throw new Error("لم يتم استلام accessToken من متصفح Pi.");
+        }
+
+        updateUIStatus("تم استلام التوكن، جاري التوثيق مع App Studio...", "normal");
+
+        // إرسال التوكن إلى App Studio backend
+        const studioSession = await exchangeTokenWithAppStudio(accessToken);
+        const verifiedUsername = studioSession?.user?.username || "Pioneer";
+
+        updateUIStatus(
+          "تم التحقق بنجاح مع App Studio! أهلاً بك @" + verifiedUsername,
+          "ok",
+          verifiedUsername
+        );
+      } catch (error) {
+        console.error("Pi Auth Error:", error);
+        updateUIStatus(
+          "تعذر إكمال المصادقة تلقائياً. اضغط على زر (تسجيل الدخول عبر Pi) للمحاولة مرة أخرى. (" + error.message + ")",
+          "err"
+        );
+      } finally {
+        isAuthenticating = false;
       }
     }
 
-    // إرسال accessToken وبيانات المصادقة إلى App Studio
-    function sendTokenToAppStudio(manual) {
-      if (!currentAuth || !currentAuth.accessToken) {
-        if (manual) {
-          logStatus("لا يوجد accessToken بعد؛ اضغط على (تسجيل الدخول عبر Pi) أولاً.");
-        }
-        return;
-      }
-
-      const payload = {
-        type: "PI_AUTH_SUCCESS",
-        source: "pi-arena",
-        accessToken: currentAuth.accessToken,
-        user: currentAuth.user || null
-      };
-
-      try {
-        if (window.parent && window.parent !== window) {
-          window.parent.postMessage(payload, "*");
-        }
-        if (window.opener) {
-          window.opener.postMessage(payload, "*");
-        }
-        window.postMessage(payload, "*");
-        logStatus("تم إرسال accessToken إلى App Studio بنجاح.");
-      } catch (e) {
-        logStatus("حدث خطأ أثناء إرسال accessToken: " + e.message);
-      }
-    }
-
-    // الاستماع لأي طلب تحقق من App Studio والرد عليه بالتوكن إذا كان متوفراً
-    window.addEventListener("message", (event) => {
-      if (!currentAuth || !currentAuth.accessToken) return;
-      if (event.data && (event.data.type === "REQUEST_PI_AUTH" || event.data.type === "VERIFY_APP")) {
-        sendTokenToAppStudio(false);
-      }
+    // تشغيل المصادقة تلقائياً عند تحميل الصفحة
+    window.addEventListener("load", () => {
+      authenticateUser();
     });
 
-    function switchTab(tabId, btn) {
-      document.querySelectorAll(".card").forEach((c) => {
-        if (c.id) c.classList.remove("active");
-      });
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      document.getElementById(tabId).classList.add("active");
-      btn.classList.add("active");
+    // منطق الألعاب التفاعلية
+    function spinWheel() {
+      const prizes = [10, 25, 50, 5, 100, 15];
+      const won = prizes[Math.floor(Math.random() * prizes.length)];
+      points += won;
+      document.getElementById("userPoints").textContent = points;
+      document.getElementById("wheelResult").textContent = "🎉 ربحت +" + won + " نقطة!";
     }
 
-    function sendMessage() {
+    function answerQuiz(isCorrect) {
+      if (isCorrect) {
+        points += 20;
+        document.getElementById("userPoints").textContent = points;
+        document.getElementById("quizQuestion").textContent = "✅ إجابة صحيحة! حصلت على +20 نقطة.";
+      } else {
+        document.getElementById("quizQuestion").textContent = "❌ إجابة غير صحيحة، حاول في التحدي القادم!";
+      }
+    }
+
+    function sendChat() {
       const input = document.getElementById("chatInput");
       const text = input.value.trim();
       if (!text) return;
-      const sender = currentAuth?.user?.username ? "@" + currentAuth.user.username : "زائر";
-      const chatBox = document.getElementById("chatBox");
-      const div = document.createElement("div");
-      div.className = "msg";
-      div.innerHTML = `<strong>${sender}:</strong> ${text}`;
-      chatBox.appendChild(div);
-      chatBox.scrollTop = chatBox.scrollHeight;
+
+      const sender = verifiedUser?.username ? "@" + verifiedUser.username : "ضيف";
+      const box = document.getElementById("chatBox");
+      const msgDiv = document.createElement("div");
+      msgDiv.className = "chat-msg";
+      msgDiv.innerHTML = "<strong>" + sender + ":</strong> " + text.replace(/</g, "&lt;");
+      box.appendChild(msgDiv);
+      box.scrollTop = box.scrollHeight;
       input.value = "";
-    }
-
-    function answerTrivia(isCorrect) {
-      const res = document.getElementById("triviaResult");
-      if (isCorrect) {
-        res.style.color = "var(--success)";
-        res.textContent = "إجابة صحيحة! أحسنت يا بطل.";
-      } else {
-        res.style.color = "var(--danger)";
-        res.textContent = "إجابة غير صحيحة، حاول مرة أخرى!";
-      }
-    }
-
-    function spinWheel() {
-      const prizes = ["50 نقطة تفاعل", "شارة لاعب نشط", "محاولة إضافية", "100 نقطة تفاعل", "تحية خاصة من Pi Arena"];
-      const pick = prizes[Math.floor(Math.random() * prizes.length)];
-      document.getElementById("wheelResult").textContent = "النتيجة: ربحت " + pick + " 🎉";
-    }
-
-    function sendGift(giftName, amount) {
-      const user = currentAuth?.user?.username ? "@" + currentAuth.user.username : "مستخدم";
-      logStatus(`تمت محاكاة إرسال هدية (${giftName}) بقيمة ${amount} Pi بواسطة ${user}.`);
-      alert(`تم تجهيز هدية "${giftName}" (${amount} Pi) بنجاح!`);
     }
   </script>
 </body>

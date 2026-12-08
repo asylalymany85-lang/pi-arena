@@ -418,7 +418,7 @@
     <div class="card">
       <span class="pi-focus-badge">π أغلب الأسئلة حول Pi • مستوى متوازن • خلط إجابات</span>
       <h3>🎯 عجلة الأسئلة السريعة — الأسرع يربح!</h3>
-      <p>أدر العجلة لاختيار سؤال تحدٍ متوازن لا يتكرر، مع خلط عشوائي لمكان الإجابة الصحيحة في كل مرة.</p>
+      <p>أدر العجلة لاختيار سؤال تحدٍ متوازن لا يتكرر، مع خلط عشوائي لمكان الإجابة الصحيحة وخصم تصاعدي عند الخطأ.</p>
 
       <div class="wheel-box">
         <div class="wheel-pointer"></div>
@@ -469,7 +469,7 @@
       <h3>💬 ساحة الدردشة المباشرة</h3>
       <div id="chatBox" class="chat-box">
         <div class="chat-msg"><strong>Pioneer_Yemen:</strong> أسئلة Pi ممتعة وسريعة — من يسبق؟ ⚡</div>
-        <div class="chat-msg"><strong>Noor_Pi:</strong> الخيارات تتغير مكانها كل جولة، ركّزوا! 🎯</div>
+        <div class="chat-msg"><strong>Noor_Pi:</strong> انتبهوا من خصم الأخطاء المتتالية، ركّزوا قبل الضغط! 🎯</div>
       </div>
       <div class="chat-input-row">
         <input type="text" id="chatInput" placeholder="اكتب رسالتك للرواد..." />
@@ -484,6 +484,7 @@
     let verifiedUser = null;
     let sdkInitialized = false;
     let points = parseInt(localStorage.getItem("pi_arena_points") || "100", 10);
+    let wrongStreak = 0;
     let isAuthenticating = false;
     let isSpinning = false;
     let currentRotation = 0;
@@ -731,6 +732,7 @@
     }
 
     function syncPointsUI() {
+      if (points < 0) points = 0;
       document.getElementById("userPoints").textContent = points;
       localStorage.setItem("pi_arena_points", String(points));
     }
@@ -928,6 +930,12 @@
       }, 100);
     }
 
+    function getPenaltyByStreak(streak) {
+      if (streak === 1) return 10;
+      if (streak === 2) return 20;
+      return 35;
+    }
+
     function submitAnswer(chosenIndex, clickedBtn) {
       if (answeredCurrent || !activeQuestion) return;
       answeredCurrent = true;
@@ -943,6 +951,8 @@
       const feedback = document.getElementById("qFeedback");
 
       if (chosenIndex === currentCorrectIndex) {
+        wrongStreak = 0;
+
         let speedBonus = 0;
         if (elapsedSec <= 3.0) speedBonus = 25;
         else if (elapsedSec <= 5.5) speedBonus = 15;
@@ -961,13 +971,18 @@
         feedback.textContent =
           `✅ إجابة صحيحة في ${formattedSec}s! ربحت +${totalEarned} نقطة (${activeQuestion.basePoints} أساسية + ${speedBonus} سرعة). ${fastestNote}`;
       } else {
+        wrongStreak += 1;
+        const penalty = getPenaltyByStreak(wrongStreak);
+        points -= penalty;
+        syncPointsUI();
+
         clickedBtn.style.background = "rgba(239, 68, 68, 0.35)";
         if (allBtns[currentCorrectIndex]) {
           allBtns[currentCorrectIndex].style.background = "rgba(16, 185, 129, 0.25)";
         }
         feedback.style.color = "#fca5a5";
         feedback.textContent =
-          `❌ إجابة غير صحيحة في ${formattedSec}s! لم تُحتسب نقاط هذه الجولة — ادر العجله لسؤال التحدي التالي.`;
+          `❌ إجابة غير صحيحة في ${formattedSec}s! تم خصم -${penalty} نقطة (خطأ متتالي رقم ${wrongStreak}) — ادر العجله لسؤال التحدي التالي.`;
       }
     }
 

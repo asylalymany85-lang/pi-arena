@@ -202,11 +202,11 @@
       font-weight: 700;
     }
 
-    .hard-badge {
+    .pi-focus-badge {
       display: inline-block;
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(168, 85, 247, 0.18);
+      color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.4);
       font-size: 0.75rem;
       padding: 3px 9px;
       border-radius: 999px;
@@ -418,14 +418,14 @@
 
     <div class="points-bar">
       <span>🏆 رصيدك في الساحة: <span id="userPoints">100</span> نقطة</span>
-      <span>🔥 تحديات صعبة بدون تكرار</span>
+      <span>⚡ الأسرع يربح النقاط</span>
     </div>
 
-    <!-- عجلة الأسئلة الصعبة -->
+    <!-- عجلة الأسئلة -->
     <div class="card">
-      <span class="hard-badge">🔥 مستوى صعب + بدون تكرار + خلط إجابات</span>
-      <h3>🎯 عجلة الأسئلة الصعبة — الأسرع يربح!</h3>
-      <p>أدر العجلة لاختيار سؤال صعب جديد لا يتكرر، مع خلط عشوائي لمكان الإجابة الصحيحة في كل مرة.</p>
+      <span class="pi-focus-badge">π أغلب الأسئلة حول Pi • مستوى متوازن • خلط إجابات</span>
+      <h3>🎯 عجلة الأسئلة السريعة — الأسرع يربح!</h3>
+      <p>أدر العجلة لاختيار سؤال تحدٍ متوازن لا يتكرر، مع خلط عشوائي لمكان الإجابة الصحيحة في كل مرة.</p>
 
       <div class="wheel-box">
         <div class="wheel-pointer"></div>
@@ -434,7 +434,7 @@
         </div>
         <div class="btn-row" style="margin-top: 12px; justify-content: center;">
           <button id="spinQuestionBtn" class="btn-gold" onclick="spinQuestionWheel()">
-            🎡 أدر العجلة لسؤال صعب جديد
+            🎡 ادر العجله لسؤال التحدي
           </button>
           <button id="resetPoolBtn" class="btn-subtle" onclick="resetQuestionPool()">
             🔄 تصفير سجل الأسئلة
@@ -445,11 +445,11 @@
       <div id="questionArea" class="question-box" style="display: none;">
         <div class="meta-line">
           <span id="qCategory">التصنيف: —</span>
-          <span id="qCounter">الأسئلة المتبقية في الدورة: —</span>
+          <span id="qCounter">الأسئلة المتبقية بدون تكرار: —</span>
         </div>
         <div class="timer-bar">
           <span id="qTimer">⏱️ الوقت: 0.0 ثانية</span>
-          <span id="qRewardTag">🎁 الجائزة الأساسية: +45 نقطة</span>
+          <span id="qRewardTag">🎁 الجائزة الأساسية: +35 نقطة</span>
         </div>
         <div id="qText" class="q-text"></div>
         <div id="qOptions"></div>
@@ -479,8 +479,8 @@
     <div class="card">
       <h3>💬 ساحة الدردشة المباشرة</h3>
       <div id="chatBox" class="chat-box">
-        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> أسئلة صعبة وسريعة — من يثبت أنه الأسرع؟ 🔥</div>
-        <div class="chat-msg"><strong>Noor_Pi:</strong> الخيارات تتغير مكانها كل مرة، انتبهوا! ⚡</div>
+        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> أسئلة Pi ممتعة وسريعة — من يسبق؟ ⚡</div>
+        <div class="chat-msg"><strong>Noor_Pi:</strong> الخيارات تتغير مكانها كل جولة، ركّزوا! 🎯</div>
       </div>
       <div class="chat-input-row">
         <input type="text" id="chatInput" placeholder="اكتب رسالتك للرواد..." />
@@ -499,167 +499,231 @@
     let isSpinning = false;
     let currentRotation = 0;
 
-    // مولّد أسئلة صعبة متنوعة (أكثر من 2,000 سؤال فريد غير مكرر في الدورة)
-    function buildHardQuestionVault() {
+    // بنك أسئلة متوازن (أغلبه حول Pi Network و App Studio و PiNet + أسئلة عامة متوسطة غير مكررة)
+    function buildBalancedQuestionVault() {
       const vault = [];
-      let idCounter = 1;
+      let id = 1;
 
-      // 1. أسئلة معرفة صعبة ومتخصصة (علوم، تقنية، تاريخ، لغة، بلوكتشين)
-      const hardCurated = [
+      const piAndMediumQuestions = [
         {
-          category: "أمن وتقنية البلوكتشين",
-          q: "لماذا يُمنع إرسال مفاتيح API السرية (Secret Keys) أو العبارات السرية مباشرة من كود الواجهة الأمامية في المتصفح؟",
+          category: "مجتمع Pi Network",
+          q: "ما هو الدور الأساسي للرائد (Pioneer) في دعم شبكة Pi يومياً؟",
           options: [
-            "لأن كود المتصفح ظاهر للمستخدم ويمكن سرقة المفاتيح واستغلال الصلاحيات",
-            "لأن المتصفح يحذف أي نص يزيد عن 10 أحرف تلقائياً",
-            "لأن البلوكتشين لا يقبل الطلبات إلا من المتصفحات القديمة"
+            "التفاعل المستمر ودعم التطبيقات والمجتمع داخل النظام البيئي",
+            "إبقاء الهاتف مطفأ طوال اليوم",
+            "مشاركة عبارة الأمان مع الغرباء"
           ],
           correct: 0,
-          basePoints: 50
+          basePoints: 35
         },
         {
-          category: "هندسة الويب والتطبيقات",
-          q: "ما الدور الأساسي لآلية CORS في واجهات البرمجة (APIs) عند الاتصال من نطاق مختلف؟",
+          category: "منصة App Studio",
+          q: "ما الذي يتيحه App Studio لمطوري تطبيقات Pi عند بناء ونشر تطبيقاتهم؟",
           options: [
-            "تحديد النطاقات المسموح لها بالوصول إلى الموارد وفق سياسة أمان المتصفح",
-            "تشفير قرص التخزين الصلب داخل هاتف المستخدم",
-            "زيادة سرعة المعالج المركزي بمضاعفة عدد الأنوية"
+            "إدارة إعدادات التطبيق وربط المصادقة ونشره ضمن النظام البيئي",
+            "تغيير كلمات مرور محافظ المستخدمين",
+            "إلغاء الحاجة إلى اختبار التطبيق"
           ],
           correct: 0,
-          basePoints: 50
+          basePoints: 40
         },
         {
-          category: "العلوم والفيزياء",
-          q: "أي من الظواهر التالية تفسّر انحناء الضوء عند انتقاله مائلاً بين وسطين مختلفين في الكثافة الضوئية؟",
+          category: "متصفح Pi Browser",
+          q: "لماذا يُفضل فتح تطبيقات Pi داخل Pi Browser بدلاً من متصفح عادي خارجي؟",
           options: [
-            "انكسار الضوء نتيجة تغير سرعته بين الوسطين",
-            "التأثير الكهروضوئي الناتج عن المجال المغناطيسي",
-            "الاستقطاب المغناطيسي للموجات الصوتية"
+            "لأن Pi SDK ومصادقة حساب Pi يعملان مباشرة داخل بيئة المتصفح",
+            "لأنه يحذف جميع الإشعارات تلقائياً",
+            "لأنه يوقف اتصال الإنترنت"
           ],
           correct: 0,
-          basePoints: 45
+          basePoints: 35
         },
         {
-          category: "تاريخ الحضارات والعلوم",
-          q: "من هو العالم المسلم الذي وضع أسس علم الجبر وله مؤلف 'الكتاب المختصر في حساب الجبر والمقابلة'؟",
+          category: "بوابة PiNet",
+          q: "ما الفائدة من إتاحة التطبيق عبر رابط PiNet الخاص بالتطبيق؟",
           options: [
-            "محمد بن موسى الخوارزمي",
-            "ابن الهيثم",
-            "أبو بكر الرازي"
+            "تسهيل وصول المستخدمين واستعراض التطبيق بسرعة عبر رابط الويب",
+            "إخفاء التطبيق عن جميع الزوار",
+            "تعطيل أزرار التفاعل داخل الصفحة"
           ],
           correct: 0,
-          basePoints: 45
+          basePoints: 35
         },
         {
-          category: "اللغة والبلاغة العربية",
-          q: "ما إعراب كلمة 'الكتابَ' في قولنا: 'قرأتُ الكتابَ كاملاً'؟",
+          category: "أمان حساب Pi",
+          q: "ما هو التصرف الصحيح إذا طُلب منك إدخال عبارة المرور السرية (Passphrase) في موقع غير موثوق؟",
           options: [
-            "مفعول به منصوب وعلامة نصبه الفتحة الظاهرة",
-            "فاعل مرفوع وعلامة رفعه الضمة الظاهرة",
-            "مضاف إليه مجرور وعلامة جره الكسرة"
+            "عدم إدخالها نهائياً لأن العبارة السرية ملكك وحدك",
+            "إدخالها لتسريع الحصول على نقاط مجانية",
+            "إرسالها في رسالة عامة للدردشة"
           ],
           correct: 0,
-          basePoints: 45
+          basePoints: 40
         },
         {
-          category: "الفضاء والفلك",
-          q: "ما هو الكوكب الذي يُعرف بكثافته المنخفضة جداً مقارنة بالماء ويشتهر بنظام حلقاته الواسع والواضح؟",
+          category: "تحديات Pi Arena",
+          q: "كيف تُحسب نقاط السرعة في عجلة الأسئلة السريعة داخل Pi Arena؟",
           options: [
-            "زحل",
-            "عطارد",
-            "المريخ"
+            "كلما كانت إجابتك الصحيحة أسرع زادت مكافأة السرعة المضافة",
+            "تُمنح فقط عند الانتظار لأكثر من دقيقة",
+            "تُخصم النقاط عند الإجابة الصحيحة"
           ],
           correct: 0,
-          basePoints: 45
+          basePoints: 35
         },
         {
-          category: "قواعد البيانات وتخزين المتصفح",
-          q: "ما الفرق الجوهري بين localStorage و sessionStorage في متصفح الويب؟",
+          category: "نظام Pi SDK",
+          q: "أي نطاق (Scope) يُستخدم عادة عند طلب اسم المستخدم في Pi.authenticate؟",
           options: [
-            "localStorage يبقى محفوظاً حتى بعد إغلاق المتصفح بينما sessionStorage يرتبط بالجلسة/التبويب",
-            "sessionStorage يخزن الملفات على الخادم السحابي بينما localStorage يحذف كل دقيقة",
-            "لا يوجد أي فرق بينهما مطلقاً"
+            "username",
+            "password_reset",
+            "delete_account"
           ],
           correct: 0,
-          basePoints: 50
+          basePoints: 40
         },
         {
-          category: "منطق وشبكات الحاسوب",
-          q: "ما وظيفة بروتوكول HTTPS مقارنة بـ HTTP؟",
+          category: "تطوير تطبيقات Pi",
+          q: "لماذا نحتاج أحياناً للضغط على زر تحديث الصفحة (🔄) بعد رفع تعديل جديد على GitHub؟",
           options: [
-            "تشفير البيانات المتبادلة بين العميل والخادم والتحقق من هوية الخادم عبر TLS/SSL",
-            "تحويل الصور إلى ملفات صوتية تلقائياً",
-            "إلغاء الحاجة إلى اتصال الإنترنت"
+            "لتجاوز النسخة المخزنة مؤقتاً في الكاش وتحميل أحدث نسخة",
+            "لإلغاء ربط النطاق بالمرة",
+            "لتفريغ بطارية الهاتف"
           ],
           correct: 0,
-          basePoints: 45
+          basePoints: 30
+        },
+        {
+          category: "تجربة المستخدم في Pi",
+          q: "ما الذي يجعل تطبيق الألعاب والتحديات جذاباً لرواد Pi على المدى الطويل؟",
+          options: [
+            "سرعة الاستجابة، وضوح النتائج، والتحديات المتجددة الممتعة",
+            "كثرة النوافذ المعلّقة والأخطاء",
+            "صعوبة فهم الأزرار الأساسية"
+          ],
+          correct: 0,
+          basePoints: 35
+        },
+        {
+          category: "ثقافة Pi والويب 3",
+          q: "ما المقصود بالنظام البيئي (Ecosystem) في شبكة Pi Network؟",
+          options: [
+            "مجموعة التطبيقات والخدمات والأدوات التي تعمل وتتكامل داخل الشبكة",
+            "نوع واحد فقط من شاشات الهواتف",
+            "مجلد صور داخل الهاتف"
+          ],
+          correct: 0,
+          basePoints: 40
+        },
+        {
+          category: "معرفة عامة متوسطة",
+          q: "أي من الأجرام السماوية يُعد أقرب نجم إلى كوكب الأرض؟",
+          options: [
+            "الشمس",
+            "القمر",
+            "المشتري"
+          ],
+          correct: 0,
+          basePoints: 30
+        },
+        {
+          category: "معرفة عامة متوسطة",
+          q: "كم عدد القارات المأهولة والمتعارف عليها في العالم؟",
+          options: [
+            "7 قارات",
+            "4 قارات",
+            "10 قارات"
+          ],
+          correct: 0,
+          basePoints: 30
+        },
+        {
+          category: "تقنية متوسطة",
+          q: "ما المقصود بكلمة Responsive في تصميم مواقع وتطبيقات الويب؟",
+          options: [
+            "تكيّف التصميم والشاشة تلقائياً مع مختلف أحجام الهواتف والشاشات",
+            "حذف الصور عند فتح الموقع من الجوال",
+            "تشغيل الموقع دون شاشة"
+          ],
+          correct: 0,
+          basePoints: 35
+        },
+        {
+          category: "منطق متوازن",
+          q: "إذا بدأت جولة تحدٍ عند الثانية 0 ووقفت عند الثانية 4.5، فكم المدة المستغرقة؟",
+          options: [
+            "4.5 ثانية",
+            "45 ثانية",
+            "0.45 ثانية"
+          ],
+          correct: 0,
+          basePoints: 30
+        },
+        {
+          category: "حساب خفيف متوازن",
+          q: "إذا كان لديك 120 نقطة وربحت 45 نقطة ثم أضفت 35 نقطة، فكم يصبح المجموع؟",
+          options: [
+            "200 نقطة",
+            "180 نقطة",
+            "215 نقطة"
+          ],
+          correct: 0,
+          basePoints: 35
+        },
+        {
+          category: "حساب خفيف متوازن",
+          q: "ما ناتج (15 × 4) + 20 ؟",
+          options: [
+            "80",
+            "60",
+            "100"
+          ],
+          correct: 0,
+          basePoints: 35
         }
       ];
 
-      hardCurated.forEach(item => {
-        vault.push({ id: "CUR-" + (idCounter++), ...item });
+      piAndMediumQuestions.forEach(item => {
+        vault.push({ id: "PI-MED-" + (id++), ...item });
       });
 
-      // 2. توليد مسائل حسابية ومنطقية صعبة متنوعة (~1,200 سؤال فريد)
-      for (let a = 13; a <= 37; a++) {
-        for (let b = 7; b <= 28; b++) {
-          const product = a * b;
-          const wrong1 = product + (a % 2 === 0 ? 14 : -12);
-          const wrong2 = product + (b * 2);
+      // توليد أسئلة تحدٍ متوسطة وممتعة حول Pi Arena ونقاط السرعة (غير مكررة)
+      for (let base = 20; base <= 60; base += 5) {
+        for (let bonus = 5; bonus <= 25; bonus += 5) {
+          const total = base + bonus;
           vault.push({
-            id: "MATH-MUL-" + (idCounter++),
-            category: "حساب ذهني متقدم",
-            q: `احسب بدقة ناتج الضرب: ${a} × ${b} = ؟`,
+            id: "PI-PTS-" + (id++),
+            category: "حساب نقاط تحدي Pi",
+            q: `في تحدي Pi Arena، إذا كانت نقاط السؤال الأساسية ${base} ومكافأة السرعة ${bonus}، فكم مجموع النقاط المكتسبة؟`,
             options: [
-              String(product),
-              String(wrong1),
-              String(wrong2)
+              `${total} نقطة`,
+              `${total + 10} نقطة`,
+              `${Math.max(5, total - 10)} نقطة`
             ],
             correct: 0,
-            basePoints: 45
+            basePoints: 35
           });
         }
       }
 
-      // 3. توليد أسئلة متتاليات عددية صعبة (~900 سؤال فريد)
-      for (let start = 3; start <= 32; start++) {
-        for (let step = 4; step <= 33; step++) {
-          const n1 = start;
-          const n2 = n1 + step;
-          const n3 = n2 + step;
-          const n4 = n3 + step;
-          const ans = n4 + step;
+      // توليد أسئلة أرقام متتاليات متوسطة وسلسة (غير مكررة)
+      for (let start = 5; start <= 29; start += 2) {
+        for (let step = 3; step <= 12; step++) {
+          const a = start;
+          const b = a + step;
+          const c = b + step;
+          const d = c + step;
           vault.push({
-            id: "SEQ-" + (idCounter++),
-            category: "منطق ومتتاليات صعبة",
-            q: `أكمل المتتالية الحسابية التالية: ${n1} ، ${n2} ، ${n3} ، ${n4} ، ؟`,
+            id: "SEQ-MED-" + (id++),
+            category: "تحدي الذكاء السريع",
+            q: `ما الرقم التالي في السلسلة: ${a} ، ${b} ، ${c} ، ؟`,
             options: [
-              String(ans),
-              String(ans + step),
-              String(ans - Math.max(2, Math.floor(step / 2)))
+              String(d),
+              String(d + step),
+              String(d - 2)
             ],
             correct: 0,
-            basePoints: 55
-          });
-        }
-      }
-
-      // 4. توليد معادلات جبرية سريعة وصعبة (~600 سؤال فريد)
-      for (let x = 4; x <= 28; x++) {
-        for (let coeff = 2; coeff <= 25; coeff++) {
-          const bonusAdd = (x * 3) + 5;
-          const total = coeff * x + bonusAdd;
-          vault.push({
-            id: "ALG-" + (idCounter++),
-            category: "جبر وتحليل سريع",
-            q: `إذا كان (${coeff} × س) + ${bonusAdd} = ${total} ، فما قيمة (س)؟`,
-            options: [
-              String(x),
-              String(x + 2),
-              String(Math.max(1, x - 2))
-            ],
-            correct: 0,
-            basePoints: 60
+            basePoints: 35
           });
         }
       }
@@ -667,7 +731,7 @@
       return vault;
     }
 
-    const questionVault = buildHardQuestionVault();
+    const questionVault = buildBalancedQuestionVault();
     let usedQuestionIds = new Set(JSON.parse(localStorage.getItem("pi_arena_used_q") || "[]"));
 
     let activeQuestion = null;
@@ -695,7 +759,7 @@
       const area = document.getElementById("questionArea");
       area.style.display = "block";
       document.getElementById("qCategory").textContent = "تم التصفير";
-      document.getElementById("qText").textContent = "🔄 تم تصفير سجل الأسئلة المستخدمة بنجاح! أدر العجلة لبدء جولة جديدة.";
+      document.getElementById("qText").textContent = "🔄 تم تصفير سجل الأسئلة بنجاح! اضغط على (ادر العجله لسؤال التحدي) لبدء جولة جديدة.";
       document.getElementById("qOptions").innerHTML = "";
       document.getElementById("qFeedback").textContent = "";
     }
@@ -807,7 +871,17 @@
       if (available.length === 0) {
         return null;
       }
-      const chosen = available[Math.floor(Math.random() * available.length)];
+
+      // إعطاء أولوية أعلى لأسئلة Pi والأسئلة المتوسطة (حوالي 75% من الاختيارات)
+      const piAndMediumPool = available.filter(q => q.id.startsWith("PI-MED-"));
+      let chosen;
+
+      if (piAndMediumPool.length > 0 && Math.random() < 0.75) {
+        chosen = piAndMediumPool[Math.floor(Math.random() * piAndMediumPool.length)];
+      } else {
+        chosen = available[Math.floor(Math.random() * available.length)];
+      }
+
       usedQuestionIds.add(chosen.id);
       saveUsedIds();
       return chosen;
@@ -826,7 +900,7 @@
         document.getElementById("qCategory").textContent = "مكتمل";
         document.getElementById("qText").textContent = "🏆 لقد أجبت على جميع الأسئلة في هذه الدورة دون تكرار!";
         document.getElementById("qOptions").innerHTML = "";
-        document.getElementById("qFeedback").textContent = "اضغط على (تصفير سجل الأسئلة) لبدء دورة جديدة من البداية.";
+        document.getElementById("qFeedback").textContent = "اضغط على (تصفير سجل الأسئلة) لبدء دورة جديدة.";
         return;
       }
 
@@ -837,7 +911,7 @@
 
       spinBtn.disabled = true;
       feedback.style.color = "#cbd5e1";
-      feedback.textContent = "🎡 العجلة تدور لاختيار تحدٍ صعب جديد...";
+      feedback.textContent = "🎡 العجلة تدور لاختيار سؤال التحدي...";
       document.getElementById("qCategory").textContent = "التصنيف: " + nextQ.category;
       document.getElementById("qText").textContent = "جاري تحضير السؤال...";
       document.getElementById("qOptions").innerHTML = "";
@@ -864,14 +938,13 @@
       document.getElementById("qCategory").textContent = "التصنيف: " + qObj.category;
       document.getElementById("qRewardTag").textContent = "🎁 الجائزة الأساسية: +" + qObj.basePoints + " نقطة";
       document.getElementById("qText").textContent = qObj.q;
-      document.getElementById("qFeedback").textContent = "⚡ أجب بدقة وسرعة — مكان الإجابة مخلوط عشوائياً!";
+      document.getElementById("qFeedback").textContent = "⚡ أجب بأسرع وقت — مكان الإجابة مخلوط عشوائياً!";
 
       const mappedOptions = qObj.options.map((text, index) => ({
         text: text,
         isCorrect: index === qObj.correct
       }));
 
-      // خلط عشوائي كامل لمكان الإجابة الصحيحة في كل مرة
       for (let i = mappedOptions.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [mappedOptions[i], mappedOptions[j]] = [mappedOptions[j], mappedOptions[i]];
@@ -905,7 +978,7 @@
 
       const elapsedSec = (performance.now() - questionStartTime) / 1000;
       const formattedSec = elapsedSec.toFixed(2);
-      const rivalSec = (2.4 + Math.random() * 4.2).toFixed(2);
+      const rivalSec = (2.2 + Math.random() * 4.0).toFixed(2);
 
       const allBtns = document.querySelectorAll(".q-option");
       allBtns.forEach(b => (b.disabled = true));
@@ -914,8 +987,8 @@
 
       if (chosenIndex === currentCorrectIndex) {
         let speedBonus = 0;
-        if (elapsedSec <= 3.0) speedBonus = 30;
-        else if (elapsedSec <= 5.5) speedBonus = 20;
+        if (elapsedSec <= 3.0) speedBonus = 25;
+        else if (elapsedSec <= 5.5) speedBonus = 15;
         else if (elapsedSec <= 8.5) speedBonus = 10;
 
         const totalEarned = activeQuestion.basePoints + speedBonus;
@@ -937,7 +1010,7 @@
         }
         feedback.style.color = "#fca5a5";
         feedback.textContent =
-          `❌ إجابة غير صحيحة في ${formattedSec}s! لم تُحتسب نقاط هذه الجولة — أدر العجلة لسؤال صعب جديد.`;
+          `❌ إجابة غير صحيحة في ${formattedSec}s! لم تُحتسب نقاط هذه الجولة — ادر العجله لسؤال التحدي التالي.`;
       }
     }
 

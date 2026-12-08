@@ -110,9 +110,6 @@
       font-size: 1.05rem;
       font-weight: 700;
       margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
 
     .auth-status {
@@ -166,22 +163,16 @@
       color: #120d1d;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-    }
-
     .card {
       background: var(--bg-card);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       padding: 16px;
+      margin-bottom: 14px;
     }
 
     .card h3 {
-      font-size: 1rem;
+      font-size: 1.05rem;
       margin-bottom: 6px;
       color: #e9d5ff;
     }
@@ -223,13 +214,12 @@
       word-break: break-word;
     }
 
-    /* تصميم عجلة الحظ البصرية المتحركة */
+    /* عجلة الأسئلة المتحركة */
     .wheel-box {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 8px 0 4px;
-      position: relative;
+      padding: 6px 0 10px;
     }
 
     .wheel-pointer {
@@ -240,12 +230,11 @@
       border-top: 20px solid #f59e0b;
       margin-bottom: -6px;
       z-index: 5;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
     }
 
     .wheel-disc {
-      width: 170px;
-      height: 170px;
+      width: 165px;
+      height: 165px;
       border-radius: 50%;
       border: 5px solid #f59e0b;
       background: conic-gradient(
@@ -254,68 +243,76 @@
         #d97706 120deg 180deg,
         #2563eb 180deg 240deg,
         #db2777 240deg 300deg,
-        #475569 300deg 360deg
+        #0891b2 300deg 360deg
       );
-      position: relative;
-      transition: transform 3.2s cubic-bezier(0.17, 0.84, 0.44, 1);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), inset 0 0 12px rgba(255, 255, 255, 0.2);
+      transition: transform 2.6s cubic-bezier(0.17, 0.84, 0.44, 1);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .wheel-center {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: #120d1d;
       border: 3px solid #f59e0b;
       color: #f59e0b;
       font-weight: 900;
-      font-size: 0.85rem;
+      font-size: 0.95rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 3;
     }
 
-    .wheel-labels {
+    .question-box {
+      background: rgba(18, 13, 29, 0.82);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .timer-bar {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 10px;
-      font-size: 0.73rem;
-      color: #cbd5e1;
-    }
-
-    .wheel-tag {
-      background: rgba(255, 255, 255, 0.06);
-      padding: 3px 7px;
-      border-radius: 8px;
-    }
-
-    .wheel-result {
-      font-size: 1rem;
-      font-weight: 800;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
       color: var(--accent);
-      margin: 10px 0;
-      min-height: 26px;
-      text-align: center;
     }
 
-    .quiz-option {
+    .q-text {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .q-option {
       display: block;
       width: 100%;
       text-align: right;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.07);
       color: var(--text);
       margin-bottom: 8px;
       padding: 10px 12px;
+      border-radius: 10px;
     }
 
-    .quiz-option:hover {
-      background: rgba(124, 58, 237, 0.35);
+    .q-option:hover:not(:disabled) {
+      background: rgba(124, 58, 237, 0.4);
+    }
+
+    .q-feedback {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #cbd5e1;
     }
 
     .chat-box {
@@ -391,11 +388,39 @@
 
     <div class="points-bar">
       <span>🏆 رصيدك في الساحة: <span id="userPoints">100</span> نقطة</span>
-      <span>⚡ الغرف النشطة: 12</span>
+      <span>⚡ الأسرع يربح النقاط</span>
+    </div>
+
+    <!-- عجلة الأسئلة السريعة -->
+    <div class="card">
+      <h3>🎯 عجلة الأسئلة السريعة — الأسرع يربح!</h3>
+      <p>أدر العجلة لاختيار سؤال جديد، ثم أجب بأسرع وقت ممكن لتحصل على نقاط السؤال + مكافأة السرعة.</p>
+
+      <div class="wheel-box">
+        <div class="wheel-pointer"></div>
+        <div id="wheelDisc" class="wheel-disc">
+          <div class="wheel-center">π</div>
+        </div>
+        <div style="margin-top: 12px;">
+          <button id="spinQuestionBtn" class="btn-gold" onclick="spinQuestionWheel()">
+            🎡 أدر العجلة واطرح سؤالاً
+          </button>
+        </div>
+      </div>
+
+      <div id="questionArea" class="question-box" style="display: none;">
+        <div class="timer-bar">
+          <span id="qTimer">⏱️ الوقت: 0.0 ثانية</span>
+          <span id="qRewardTag">🎁 الجائزة: +30 نقطة</span>
+        </div>
+        <div id="qText" class="q-text"></div>
+        <div id="qOptions"></div>
+        <div id="qFeedback" class="q-feedback"></div>
+      </div>
     </div>
 
     <!-- قسم الشحن الفوري التجريبي -->
-    <div class="card" style="margin-bottom: 14px;">
+    <div class="card">
       <span class="mode-badge">⚡ وضع الشحن التجريبي الفوري (Test Arena Mode)</span>
       <h3>💎 شحن نقاط الساحة</h3>
       <p>احصل على نقاط إضافية فوراً لتجربة التحديات والألعاب داخل Pi Arena بدون أي انتظار.</p>
@@ -412,46 +437,12 @@
       </div>
     </div>
 
-    <div class="grid">
-      <!-- عجلة الحظ المتحركة -->
-      <div class="card">
-        <h3>🎡 عجلة الحظ المتحركة</h3>
-        <p>شاهد العجلة تدور وتوقف على جائزتك في كل لفة.</p>
-        <div class="wheel-box">
-          <div class="wheel-pointer"></div>
-          <div id="wheelDisc" class="wheel-disc">
-            <div class="wheel-center">π</div>
-          </div>
-          <div class="wheel-labels">
-            <span class="wheel-tag">+100</span>
-            <span class="wheel-tag">+50</span>
-            <span class="wheel-tag">+25</span>
-            <span class="wheel-tag">+15</span>
-            <span class="wheel-tag">+5</span>
-            <span class="wheel-tag">حظ أوفر</span>
-          </div>
-          <div id="wheelResult" class="wheel-result">جاهز للدوران!</div>
-          <button id="spinBtn" class="btn-gold" onclick="spinWheel()">أدر العجلة الآن</button>
-        </div>
-      </div>
-
-      <!-- تحدي المعلومات -->
-      <div class="card">
-        <h3>🧠 تحدي الرواد السريع</h3>
-        <p id="quizQuestion">ما هي العملة الأساسية في شبكة Pi Network؟</p>
-        <div id="quizOptions">
-          <button class="quiz-option" onclick="answerQuiz(true)">عملة Pi (π)</button>
-          <button class="quiz-option" onclick="answerQuiz(false)">عملة ورقية تقليدية</button>
-        </div>
-      </div>
-    </div>
-
     <!-- غرفة الدردشة المباشرة -->
-    <div class="card" style="margin-top: 14px;">
+    <div class="card">
       <h3>💬 ساحة الدردشة المباشرة</h3>
       <div id="chatBox" class="chat-box">
-        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> أهلاً بالجميع في Pi Arena! 🚀</div>
-        <div class="chat-msg"><strong>Noor_Pi:</strong> بالتوفيق في التحديات اليومية ✨</div>
+        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> من الأسرع في عجلة الأسئلة اليوم؟ ⚡</div>
+        <div class="chat-msg"><strong>Noor_Pi:</strong> جاهزة للتحدي والإجابة السريعة! 🔥</div>
       </div>
       <div class="chat-input-row">
         <input type="text" id="chatInput" placeholder="اكتب رسالتك للرواد..." />
@@ -470,15 +461,49 @@
     let isSpinning = false;
     let currentRotation = 0;
 
-    // 6 قطاعات متساوية (كل قطاع 60 درجة)
-    const wheelSlices = [
-      { label: "+100 نقطة", pts: 100 },
-      { label: "+50 نقطة", pts: 50 },
-      { label: "+25 نقطة", pts: 25 },
-      { label: "+15 نقطة", pts: 15 },
-      { label: "+5 نقاط", pts: 5 },
-      { label: "حظ أوفر في اللفة القادمة", pts: 0 }
+    const questionBank = [
+      {
+        q: "ما هو الاسم الرسمي للمتصفح المخصص لتطبيقات Pi Network؟",
+        options: ["Pi Browser", "Pi Wallet Chrome", "Pi Node App"],
+        correct: 0,
+        basePoints: 30
+      },
+      {
+        q: "أي من هذه الميزات تساعد على وصول المستخدمين إلى تطبيقك عبر PiNet؟",
+        options: ["نشر التطبيق في App Studio", "إغلاق الوصول الخارجي", "حذف صفحة التطبيق"],
+        correct: 0,
+        basePoints: 35
+      },
+      {
+        q: "ما الذي يمنحك مكافأة إضافية في عجلة الأسئلة السريعة؟",
+        options: ["الإجابة الصحيحة بأسرع وقت", "الانتظار حتى نهاية الوقت", "تجاهل السؤال"],
+        correct: 0,
+        basePoints: 40
+      },
+      {
+        q: "أين يُنصح بحفظ المفتاح الخاص (Private Key) للمحفظة؟",
+        options: ["في مكان آمن وسري جداً", "في الدردشة العامة", "نشره في الكود المفتوح"],
+        correct: 0,
+        basePoints: 30
+      },
+      {
+        q: "ما الهدف الرئيسي من إنشاء غرف وتحديات تفاعلية في Pi Arena؟",
+        options: ["زيادة تفاعل الرواد ومتعة اللعب", "إبطاء تحميل الصفحة", "إخفاء النقاط"],
+        correct: 0,
+        basePoints: 25
+      },
+      {
+        q: "ما الذي يظهر عند إتمام عملية شحن النقاط في وضع التجربة؟",
+        options: ["إضافة النقاط فوراً وتحديث الرصيد", "توقف الصفحة للأبد", "حذف حساب المستخدم"],
+        correct: 0,
+        basePoints: 25
+      }
     ];
+
+    let activeQuestion = null;
+    let questionStartTime = 0;
+    let timerInterval = null;
+    let answeredCurrent = false;
 
     function syncPointsUI() {
       document.getElementById("userPoints").textContent = points;
@@ -582,54 +607,111 @@
         "! أُضيفت +" + rewardPoints + " نقطة (محاكاة " + piAmount + " Test-Pi | مرجع: " + txRef + ").";
     }
 
+    function spinQuestionWheel() {
+      if (isSpinning) return;
+      isSpinning = true;
+      clearInterval(timerInterval);
+
+      const spinBtn = document.getElementById("spinQuestionBtn");
+      const disc = document.getElementById("wheelDisc");
+      const area = document.getElementById("questionArea");
+      const feedback = document.getElementById("qFeedback");
+
+      spinBtn.disabled = true;
+      area.style.display = "block";
+      feedback.textContent = "🎡 العجلة تدور لاختيار السؤال...";
+      document.getElementById("qText").textContent = "جاري اختيار السؤال...";
+      document.getElementById("qOptions").innerHTML = "";
+
+      const idx = Math.floor(Math.random() * questionBank.length);
+      activeQuestion = questionBank[idx];
+
+      const sliceAngle = idx * 60 + 30;
+      currentRotation += 4 * 360 + (360 - sliceAngle);
+      disc.style.transform = "rotate(" + currentRotation + "deg)";
+
+      setTimeout(() => {
+        renderQuestion(activeQuestion);
+        spinBtn.disabled = false;
+        isSpinning = false;
+      }, 2650);
+    }
+
+    function renderQuestion(qObj) {
+      answeredCurrent = false;
+      questionStartTime = performance.now();
+
+      document.getElementById("qRewardTag").textContent = "🎁 الجائزة الأساسية: +" + qObj.basePoints + " نقطة";
+      document.getElementById("qText").textContent = qObj.q;
+      document.getElementById("qFeedback").textContent = "⚡ أجب بأسرع وقت للحصول على مكافأة السرعة!";
+
+      const optionsContainer = document.getElementById("qOptions");
+      optionsContainer.innerHTML = "";
+
+      qObj.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "q-option";
+        btn.textContent = opt;
+        btn.onclick = () => submitAnswer(i, btn);
+        optionsContainer.appendChild(btn);
+      });
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (answeredCurrent) return;
+        const elapsedSec = ((performance.now() - questionStartTime) / 1000).toFixed(1);
+        document.getElementById("qTimer").textContent = "⏱️ الوقت: " + elapsedSec + " ثانية";
+      }, 100);
+    }
+
+    function submitAnswer(chosenIndex, clickedBtn) {
+      if (answeredCurrent || !activeQuestion) return;
+      answeredCurrent = true;
+      clearInterval(timerInterval);
+
+      const elapsedSec = (performance.now() - questionStartTime) / 1000;
+      const formattedSec = elapsedSec.toFixed(2);
+      const rivalSec = (1.8 + Math.random() * 3.7).toFixed(2);
+
+      const allBtns = document.querySelectorAll(".q-option");
+      allBtns.forEach(b => (b.disabled = true));
+
+      const feedback = document.getElementById("qFeedback");
+
+      if (chosenIndex === activeQuestion.correct) {
+        let speedBonus = 0;
+        if (elapsedSec <= 2.5) speedBonus = 25;
+        else if (elapsedSec <= 4.5) speedBonus = 15;
+        else if (elapsedSec <= 7.0) speedBonus = 5;
+
+        const totalEarned = activeQuestion.basePoints + speedBonus;
+        points += totalEarned;
+        syncPointsUI();
+
+        const fastestNote = elapsedSec < parseFloat(rivalSec)
+          ? "🏆 كنت الأسرع من المنافس (" + rivalSec + "s)!"
+          : "⏱️ سرعة المنافس كانت (" + rivalSec + "s).";
+
+        clickedBtn.style.background = "rgba(16, 185, 129, 0.35)";
+        feedback.style.color = "#6ee7b7";
+        feedback.textContent =
+          "✅ إجابة صحيحة في " + formattedSec + "s! ربحت +" + totalEarned +
+          " نقطة (" + activeQuestion.basePoints + " أساسية + " + speedBonus + " سرعة). " + fastestNote;
+      } else {
+        clickedBtn.style.background = "rgba(239, 68, 68, 0.35)";
+        if (allBtns[activeQuestion.correct]) {
+          allBtns[activeQuestion.correct].style.background = "rgba(16, 185, 129, 0.25)";
+        }
+        feedback.style.color = "#fca5a5";
+        feedback.textContent =
+          "❌ إجابة غير صحيحة في " + formattedSec + "s! لم تُحتسب نقاط هذه الجولة — أدر العجلة لسؤال جديد.";
+      }
+    }
+
     window.addEventListener("load", () => {
       syncPointsUI();
       authenticateUser();
     });
-
-    // دوران العجلة البصري وتحديد النتيجة بعد التوقف
-    function spinWheel() {
-      if (isSpinning) return;
-      isSpinning = true;
-
-      const spinBtn = document.getElementById("spinBtn");
-      const disc = document.getElementById("wheelDisc");
-      const resultEl = document.getElementById("wheelResult");
-
-      spinBtn.disabled = true;
-      resultEl.textContent = "🎡 العجلة تدور الآن...";
-
-      const sliceIndex = Math.floor(Math.random() * wheelSlices.length);
-      const chosen = wheelSlices[sliceIndex];
-      const sliceAngle = sliceIndex * 60 + 30;
-      const extraSpins = 5 * 360;
-      const targetAngle = extraSpins + (360 - sliceAngle);
-
-      currentRotation += targetAngle;
-      disc.style.transform = `rotate(${currentRotation}deg)`;
-
-      setTimeout(() => {
-        if (chosen.pts > 0) {
-          points += chosen.pts;
-          syncPointsUI();
-          resultEl.textContent = "🎉 مبروك! ربحت +" + chosen.pts + " نقطة!";
-        } else {
-          resultEl.textContent = "😅 حظ أوفر في اللفة القادمة (0 نقطة)";
-        }
-        spinBtn.disabled = false;
-        isSpinning = false;
-      }, 3250);
-    }
-
-    function answerQuiz(isCorrect) {
-      if (isCorrect) {
-        points += 20;
-        syncPointsUI();
-        document.getElementById("quizQuestion").textContent = "✅ إجابة صحيحة! حصلت على +20 نقطة.";
-      } else {
-        document.getElementById("quizQuestion").textContent = "❌ إجابة غير صحيحة، حاول في التحدي القادم!";
-      }
-    }
 
     function sendChat() {
       const input = document.getElementById("chatInput");

@@ -315,6 +315,10 @@
       justify-content: center;
     }
 
+    .wheel-disc.locked {
+      filter: grayscale(0.75) brightness(0.65);
+    }
+
     .wheel-center {
       width: 42px;
       height: 42px;
@@ -327,6 +331,26 @@
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .spin-fee-pill {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #fcd34d;
+      font-weight: 700;
+    }
+
+    .lock-banner {
+      margin-top: 10px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.5;
     }
 
     .question-box {
@@ -507,7 +531,7 @@
     <!-- عجلة الأسئلة -->
     <div class="card">
       <h3>🎯 عجلة الأسئلة السريعة — الأسرع يربح!</h3>
-      <p>أدر العجلة لاختيار سؤال تحدٍ متوازن لا يتكرر، مع خلط عشوائي لمكان الإجابة الصحيحة وصعوبة تتصاعد كلما كسبت أكثر.</p>
+      <p>يُخصم رسم ثابت لدوران العجلة عند كل لفة (سواء كسبت أو خسرت)، مع صعوبة تتصاعد كلما كسبت أكثر.</p>
 
       <div class="wheel-box">
         <div class="wheel-pointer"></div>
@@ -518,6 +542,12 @@
           <button id="spinQuestionBtn" class="btn-gold" onclick="spinQuestionWheel()">
             🎡 ادر العجله لسؤال التحدي
           </button>
+        </div>
+        <div id="spinFeeLabel" class="spin-fee-pill">
+          🎟️ رسم دوران العجلة: 5 نقاط لكل لفة
+        </div>
+        <div id="wheelLockBanner" class="lock-banner" style="display: none;">
+          🔒 العجلة مقفلة في الوضع الحقيقي — اشحن نقاطك أولاً لإضافتها إلى رصيدك وفتح اللعب.
         </div>
       </div>
 
@@ -538,7 +568,7 @@
     <!-- شحن النقاط حسب الوضع المختار -->
     <div class="card">
       <h3 id="topUpTitle">💎 شحن نقاط اللعب الحقيقي</h3>
-      <p id="topUpDesc">اشحن نقاط اللعب الحقيقي (1,000 نقطة مقابل 0.02 Pi) للدخول في التحديات واستبدال الأرباح كل 5 ساعات.</p>
+      <p id="topUpDesc">اشحن نقاط اللعب الحقيقي (1,000 نقطة مقابل 0.02 Pi) لفتح العجلة واستبدال الأرباح كل 5 ساعات.</p>
       <div id="topUpActions" class="pay-pack"></div>
       <div id="paymentStatus" class="pay-log">
         الرصيد الحقيقي منفصل تماماً عن الرصيد التجريبي.
@@ -563,8 +593,8 @@
     <div class="card">
       <h3>💬 ساحة الدردشة المباشرة</h3>
       <div id="chatBox" class="chat-box">
-        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> وضع اللعب الحقيقي والتجريبي صاروا منفصلين! ⚡</div>
-        <div class="chat-msg"><strong>Noor_Pi:</strong> كل ما كسبت أكثر، الصعوبة تزيد عليك — خلونا نشوف الأبطال! 🎯</div>
+        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> رسم دوران ثابت 5 نقاط — كذا اللعب له وزن حقيقي! ⚡</div>
+        <div class="chat-msg"><strong>Noor_Pi:</strong> يُخصم الرسم أول ما تدور العجلة سواء كسبت أو خسرت 🎯</div>
       </div>
       <div class="chat-input-row">
         <input type="text" id="chatInput" placeholder="اكتب رسالتك للرواد..." />
@@ -578,6 +608,7 @@
     const FIVE_HOURS_MS = 5 * 60 * 60 * 1000;
     const CLAIM_COST_POINTS = 1000;
     const CLAIM_REWARD_PI = 0.01;
+    const SPIN_FEE_POINTS = 5;
     const MAX_DEMO_USES_PER_PACK = 2;
 
     let sessionToken = null;
@@ -628,7 +659,32 @@
       }
     }
 
-    // خوارزمية الصعوبة التكيفية: كلما كسب اللاعب أكثر، تزداد الصعوبة وتضيق مهلة السرعة ويزيد الخصم
+    function canAffordSpin() {
+      return getCurrentPoints() >= SPIN_FEE_POINTS;
+    }
+
+    function syncWheelLockUI() {
+      const hasEnough = canAffordSpin();
+      const spinBtn = document.getElementById("spinQuestionBtn");
+      const disc = document.getElementById("wheelDisc");
+      const banner = document.getElementById("wheelLockBanner");
+
+      if (!isSpinning) {
+        spinBtn.disabled = !hasEnough;
+      }
+      disc.classList.toggle("locked", !hasEnough);
+
+      if (!hasEnough) {
+        banner.style.display = "block";
+        banner.textContent =
+          gameMode === "real"
+            ? `🔒 العجلة مقفلة في الوضع الحقيقي — تحتاج إلى ${SPIN_FEE_POINTS} نقاط على الأقل لدفع رسم الدوران بعد الشحن.`
+            : `🔒 رصيدك التجريبي أقل من رسم الدوران (${SPIN_FEE_POINTS} نقاط).`;
+      } else {
+        banner.style.display = "none";
+      }
+    }
+
     function getAdaptiveDifficulty() {
       const earned = getCurrentEarnedTotal();
 
@@ -687,6 +743,7 @@
       document.getElementById("modeLabel").textContent = gameMode === "real" ? "حقيقي" : "تجريبي";
       document.getElementById("activePoints").textContent = getCurrentPoints();
       document.getElementById("claimedPi").textContent = claimedPi.toFixed(2);
+      document.getElementById("spinFeeLabel").textContent = `🎟️ رسم دوران العجلة: ${SPIN_FEE_POINTS} نقاط لكل لفة`;
 
       const realBtn = document.getElementById("realModeBtn");
       const demoBtn = document.getElementById("demoModeBtn");
@@ -697,6 +754,7 @@
       document.getElementById("difficultyInfo").textContent =
         `📊 خوارزمية الصعوبة: ${diff.label} (أرباحك التراكمية: ${diff.earned} نقطة) — مهلة السرعة القصوى: ${diff.fastWindow}s.`;
 
+      syncWheelLockUI();
       renderTopUpSection();
       updateCooldownUI();
     }
@@ -706,6 +764,8 @@
       gameMode = newMode;
       localStorage.setItem("pi_arena_mode", gameMode);
       wrongStreak = 0;
+      clearInterval(timerInterval);
+      document.getElementById("questionArea").style.display = "none";
       syncAllUI();
     }
 
@@ -716,7 +776,7 @@
 
       if (gameMode === "real") {
         titleEl.textContent = "💎 شحن نقاط اللعب الحقيقي";
-        descEl.textContent = "اشحن نقاطاً حقيقية من محفظة Pi (مثال: 0.02 Pi مقابل 1,000 نقطة) للتنافس واستبدال الأرباح كل 5 ساعات.";
+        descEl.textContent = "اشحن نقاطاً حقيقية من محفظة Pi (مثال: 0.02 Pi مقابل 1,000 نقطة) لفتح العجلة واستبدال الأرباح كل 5 ساعات.";
         actionsEl.innerHTML = `
           <button class="btn-emerald" onclick="realPiTopUp(0.02, 1000, 'باقة 1,000 نقطة')">
             شحن حقيقي: 1,000 نقطة مقابل 0.02 Pi
@@ -745,7 +805,6 @@
     async function realPiTopUp(piAmount, ptsAmount, packName) {
       const logEl = document.getElementById("paymentStatus");
 
-      // إذا كان Pi SDK متاحاً داخل Pi Browser، نطلب دفع Pi حقيقي؛ وإلا نوضح للمستخدم البيئة
       if (window.Pi && typeof window.Pi.createPayment === "function") {
         try {
           if (!sdkInitialized) {
@@ -769,7 +828,7 @@
                 setCurrentPoints(getCurrentPoints() + ptsAmount);
                 syncAllUI();
                 logEl.textContent =
-                  `✅ تم شحن +${ptsAmount} نقطة حقيقية مقابل ${piAmount} Pi (TX: ${txid.slice(0, 10)}...).`;
+                  `✅ تم شحن +${ptsAmount} نقطة حقيقية مقابل ${piAmount} Pi — العجلة الحقيقية مفتوحة الآن!`;
               },
               onCancel: function () {
                 logEl.textContent = "⚠️ تم إلغاء عملية الشحن من المحفظة.";
@@ -1146,7 +1205,6 @@
       const piPool = available.filter(q => q.id.startsWith("PI-MED-"));
       const seqPool = available.filter(q => q.id.startsWith("SEQ-MED-"));
 
-      // كلما ارتفع مستوى اللاعب، تزيد نسبة أسئلة المتتاليات والمنطق
       const seqChance = diff.level === 1 ? 0.25 : diff.level === 2 ? 0.45 : diff.level === 3 ? 0.65 : 0.8;
       let chosen;
 
@@ -1165,6 +1223,16 @@
 
     function spinQuestionWheel() {
       if (isSpinning) return;
+
+      if (!canAffordSpin()) {
+        syncWheelLockUI();
+        return;
+      }
+
+      // خصم رسم الدوران الثابت فوراً سواء كسب اللاعب أو خسر لاحقاً
+      setCurrentPoints(getCurrentPoints() - SPIN_FEE_POINTS);
+      syncAllUI();
+
       clearInterval(timerInterval);
 
       const nextQ = pickNextUnusedQuestion();
@@ -1178,7 +1246,7 @@
 
       spinBtn.disabled = true;
       feedback.style.color = "#cbd5e1";
-      feedback.textContent = "🎡 العجلة تدور لاختيار سؤال التحدي...";
+      feedback.textContent = `🎡 تم خصم رسم الدوران (-${SPIN_FEE_POINTS} نقاط) — العجلة تدور...`;
       document.getElementById("qCategory").textContent = "التصنيف: " + nextQ.category;
       document.getElementById("qText").textContent = "جاري تحضير السؤال...";
       document.getElementById("qOptions").innerHTML = "";
@@ -1192,7 +1260,7 @@
 
       setTimeout(() => {
         renderQuestion(activeQuestion);
-        spinBtn.disabled = false;
+        spinBtn.disabled = !canAffordSpin();
         isSpinning = false;
       }, 2450);
     }
@@ -1261,9 +1329,11 @@
         else if (elapsedSec <= diff.midWindow) speedBonus = 15;
         else if (elapsedSec <= diff.midWindow + 2.5) speedBonus = 5;
 
-        const totalEarned = activeQuestion.basePoints + speedBonus;
-        setCurrentPoints(getCurrentPoints() + totalEarned);
-        addCurrentEarnedTotal(totalEarned);
+        const grossEarned = activeQuestion.basePoints + speedBonus;
+        const netGain = grossEarned - SPIN_FEE_POINTS;
+
+        setCurrentPoints(getCurrentPoints() + grossEarned);
+        addCurrentEarnedTotal(grossEarned);
         syncAllUI();
 
         const fastestNote = elapsedSec < parseFloat(rivalSec)
@@ -1273,10 +1343,12 @@
         clickedBtn.style.background = "rgba(16, 185, 129, 0.35)";
         feedback.style.color = "#6ee7b7";
         feedback.textContent =
-          `✅ إجابة صحيحة في ${formattedSec}s! ربحت +${totalEarned} نقطة (${activeQuestion.basePoints} أساسية + ${speedBonus} سرعة). ${fastestNote}`;
+          `✅ إجابة صحيحة في ${formattedSec}s! ربحت +${grossEarned} نقطة (صافي بعد خصم رسم اللفة ${SPIN_FEE_POINTS}: +${netGain}). ${fastestNote}`;
       } else {
         wrongStreak += 1;
         const penalty = diff.basePenalty + (wrongStreak - 1) * 10;
+        const totalLostThisSpin = SPIN_FEE_POINTS + penalty;
+
         setCurrentPoints(getCurrentPoints() - penalty);
         syncAllUI();
 
@@ -1286,7 +1358,7 @@
         }
         feedback.style.color = "#fca5a5";
         feedback.textContent =
-          `❌ إجابة غير صحيحة في ${formattedSec}s! تم خصم -${penalty} نقطة (خطأ متتالي رقم ${wrongStreak}) — ادر العجله لسؤال التحدي التالي.`;
+          `❌ إجابة غير صحيحة في ${formattedSec}s! خُصم رسم اللفة (-${SPIN_FEE_POINTS}) + خصم الخطأ (-${penalty}) = -${totalLostThisSpin} نقطة (خطأ متتالي رقم ${wrongStreak}).`;
       }
     }
 

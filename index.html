@@ -353,6 +353,74 @@
       line-height: 1.5;
     }
 
+    .slots-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .slot-reel {
+      background: rgba(18, 13, 29, 0.9);
+      border: 2px solid rgba(168, 85, 247, 0.45);
+      border-radius: 14px;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.55);
+    }
+
+    .jackpot-note {
+      font-size: 0.78rem;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px dashed rgba(245, 158, 11, 0.4);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .bet-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(18, 13, 29, 0.7);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .bet-value-box {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #fcd34d;
+    }
+
+    .bet-plus-btn {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #120d1d;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      border-radius: 10px;
+    }
+
+    .bet-reset-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
     .question-box {
       background: rgba(18, 13, 29, 0.85);
       border: 1px solid rgba(168, 85, 247, 0.35);
@@ -492,12 +560,12 @@
         <span class="dev-pill">🛠️ قيد التطوير المستمر</span>
       </div>
       <p class="hero-desc">
-        مساحة تفاعلية لرواد Pi تجمع بين الدردشة وتحديات السرعة، وقريباً ستنضم ألعاب تنافسية أكثر وميكات وسلوتات رهان نقاط داخل الساحة.
+        مساحة تفاعلية لرواد Pi تجمع بين الدردشة وتحديات السرعة، ومع سلوتات رهان النقاط (من 5 حتى 100 نقطة) وجائزة كبرى نادرة جداً.
       </p>
       <div class="upcoming-tags">
         <span class="mini-tag">💬 دردشة مباشرة</span>
-        <span class="mini-tag">⚔️ ألعاب تنافسية قادمة</span>
-        <span class="mini-tag">🎰 ميكات وسلوتات رهان نقاط قريباً</span>
+        <span class="mini-tag">🎰 سلوتات رهان (5 ← 100)</span>
+        <span class="mini-tag">👑 جائزة كبرى شبه معدومة (10x)</span>
       </div>
 
       <div class="mode-switcher">
@@ -565,6 +633,45 @@
       </div>
     </div>
 
+    <!-- سلوتات رهان النقاط -->
+    <div class="card">
+      <h3>🎰 سلوتات رهان النقاط (من 5 حتى 100 نقطة)</h3>
+      <p>ابدأ برهان 5 نقاط واضغط (+) لرفع الرهان (10 ← 25 ← 50 ← 100). تطابق 3 رموز يمنح 3x، ورمزان يمنحان 1.5x.</p>
+
+      <div class="slots-board">
+        <div id="reel1" class="slot-reel">π</div>
+        <div id="reel2" class="slot-reel">⚡</div>
+        <div id="reel3" class="slot-reel">💎</div>
+      </div>
+
+      <div class="jackpot-note">
+        👑 <strong>الجائزة الكبرى (👑 👑 👑):</strong> مضاعف <strong>10x</strong> من رهانك الحالي، واحتمال ظهورها مضبوط ليكون <strong>نادراً جداً (0.5% فقط)</strong> لحماية اقتصاد الساحة.
+      </div>
+
+      <div class="bet-controls">
+        <div class="bet-value-box">
+          🎲 الرهان الحالي: <span id="currentBetDisplay">5</span> نقطة (الحد الأقصى: 100)
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button class="bet-reset-btn" onclick="resetBetToMin()">بداية (5)</button>
+          <button id="increaseBetBtn" class="bet-plus-btn" onclick="increaseSlotBet()" title="رفع الرهان">+</button>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="spinSlotsBtn" class="btn-primary" onclick="spinSlotsGame()">
+          🎰 ابدأ لفة السلوتات
+        </button>
+      </div>
+
+      <div id="slotsLockBanner" class="lock-banner" style="display: none;">
+        🔒 السلوتات مقفلة — تأكد من توفر رصيد كافٍ للرهان الحالي في الوضع المختار.
+      </div>
+      <div id="slotsLog" class="pay-log">
+        جاهز للعب — اختر رهانك وابدأ اللفة.
+      </div>
+    </div>
+
     <!-- شحن النقاط حسب الوضع المختار -->
     <div class="card">
       <h3 id="topUpTitle">💎 شحن نقاط اللعب الحقيقي</h3>
@@ -593,8 +700,8 @@
     <div class="card">
       <h3>💬 ساحة الدردشة المباشرة</h3>
       <div id="chatBox" class="chat-box">
-        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> رسم دوران ثابت 5 نقاط — كذا اللعب له وزن حقيقي! ⚡</div>
-        <div class="chat-msg"><strong>Noor_Pi:</strong> يُخصم الرسم أول ما تدور العجلة سواء كسبت أو خسرت 🎯</div>
+        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> جائزة كبرى 10x على 👑👑👑 لكن فرصتها شبه معدومة! 👑</div>
+        <div class="chat-msg"><strong>Noor_Pi:</strong> هيك الحماس يبقى موجود بدون ما ينهار الرصيد 🎯</div>
       </div>
       <div class="chat-input-row">
         <input type="text" id="chatInput" placeholder="اكتب رسالتك للرواد..." />
@@ -611,6 +718,11 @@
     const SPIN_FEE_POINTS = 5;
     const MAX_DEMO_USES_PER_PACK = 2;
 
+    const BET_LADDER = [5, 10, 25, 50, 100];
+    const REGULAR_SYMBOLS = ["π", "⚡", "💎", "🔥", "🎯"];
+    const JACKPOT_SYMBOL = "👑";
+    const JACKPOT_PROBABILITY = 0.005; // 0.5% فقط — نادرة جداً / شبه معدومة
+
     let sessionToken = null;
     let verifiedUser = null;
     let sdkInitialized = false;
@@ -624,10 +736,143 @@
     let lastClaimTime = parseInt(localStorage.getItem("pi_arena_last_claim") || "0", 10);
     let demoUsage = JSON.parse(localStorage.getItem("pi_arena_demo_usage") || '{"starter":0,"vip":0}');
 
+    let betIndex = 0;
+    let isSlotsSpinning = false;
     let wrongStreak = 0;
     let isAuthenticating = false;
     let isSpinning = false;
     let currentRotation = 0;
+
+    function getCurrentBet() {
+      return BET_LADDER[betIndex] || 5;
+    }
+
+    function increaseSlotBet() {
+      if (isSlotsSpinning) return;
+      if (betIndex < BET_LADDER.length - 1) {
+        betIndex += 1;
+        syncSlotsUI();
+      }
+    }
+
+    function resetBetToMin() {
+      if (isSlotsSpinning) return;
+      betIndex = 0;
+      syncSlotsUI();
+    }
+
+    function syncSlotsUI() {
+      const currentBet = getCurrentBet();
+      document.getElementById("currentBetDisplay").textContent = currentBet;
+      document.getElementById("increaseBetBtn").disabled = isSlotsSpinning || betIndex >= BET_LADDER.length - 1;
+
+      const canAffordBet = getCurrentPoints() >= currentBet;
+      const spinSlotsBtn = document.getElementById("spinSlotsBtn");
+      const lockBanner = document.getElementById("slotsLockBanner");
+
+      if (!isSlotsSpinning) {
+        spinSlotsBtn.disabled = !canAffordBet;
+      }
+
+      if (!canAffordBet) {
+        lockBanner.style.display = "block";
+        lockBanner.textContent =
+          gameMode === "real"
+            ? `🔒 رصيدك الحقيقي (${getCurrentPoints()}) أقل من الرهان المحدد (${currentBet} نقاط) — اشحن أولاً أو قلل الرهان.`
+            : `🔒 رصيدك التجريبي (${getCurrentPoints()}) أقل من الرهان المحدد (${currentBet} نقاط).`;
+      } else {
+        lockBanner.style.display = "none";
+      }
+    }
+
+    function generateSlotOutcome() {
+      // خوارزمية الجائزة الكبرى شبه المعدومة (0.5%)
+      if (Math.random() < JACKPOT_PROBABILITY) {
+        return {
+          reels: [JACKPOT_SYMBOL, JACKPOT_SYMBOL, JACKPOT_SYMBOL],
+          outcome: "jackpot"
+        };
+      }
+
+      const s1 = REGULAR_SYMBOLS[Math.floor(Math.random() * REGULAR_SYMBOLS.length)];
+      const s2 = REGULAR_SYMBOLS[Math.floor(Math.random() * REGULAR_SYMBOLS.length)];
+      let s3 = REGULAR_SYMBOLS[Math.floor(Math.random() * REGULAR_SYMBOLS.length)];
+
+      // منع ظهور 👑 بالصدفة في اللفات العادية حتى يبقى التاج حكر الجائزة الكبرى النادرة
+      if (s1 === JACKPOT_SYMBOL) s1 = "π";
+      if (s2 === JACKPOT_SYMBOL) s2 = "⚡";
+      if (s3 === JACKPOT_SYMBOL) s3 = "💎";
+
+      return {
+        reels: [s1, s2, s3],
+        outcome: "normal"
+      };
+    }
+
+    function spinSlotsGame() {
+      if (isSlotsSpinning) return;
+      const betAmount = getCurrentBet();
+
+      if (getCurrentPoints() < betAmount) {
+        syncSlotsUI();
+        return;
+      }
+
+      setCurrentPoints(getCurrentPoints() - betAmount);
+      syncAllUI();
+
+      isSlotsSpinning = true;
+      syncSlotsUI();
+
+      const reel1 = document.getElementById("reel1");
+      const reel2 = document.getElementById("reel2");
+      const reel3 = document.getElementById("reel3");
+      const logEl = document.getElementById("slotsLog");
+
+      const visualPool = [...REGULAR_SYMBOLS, JACKPOT_SYMBOL];
+      logEl.textContent = `🎰 جاري دوران السلوتات برهان ${betAmount} نقطة...`;
+
+      let ticks = 0;
+      const anim = setInterval(() => {
+        reel1.textContent = visualPool[Math.floor(Math.random() * visualPool.length)];
+        reel2.textContent = visualPool[Math.floor(Math.random() * visualPool.length)];
+        reel3.textContent = visualPool[Math.floor(Math.random() * visualPool.length)];
+        ticks += 1;
+
+        if (ticks >= 10) {
+          clearInterval(anim);
+
+          const result = generateSlotOutcome();
+          const [s1, s2, s3] = result.reels;
+
+          reel1.textContent = s1;
+          reel2.textContent = s2;
+          reel3.textContent = s3;
+
+          if (result.outcome === "jackpot") {
+            const payout = betAmount * 10;
+            setCurrentPoints(getCurrentPoints() + payout);
+            addCurrentEarnedTotal(payout - betAmount);
+            logEl.textContent = `👑🔥 الجائزة الكبرى النادرة جداً! (👑 👑 👑) ربحت +${payout} نقطة (10x رهان ${betAmount})!`;
+          } else if (s1 === s2 && s2 === s3) {
+            const payout = betAmount * 3;
+            setCurrentPoints(getCurrentPoints() + payout);
+            addCurrentEarnedTotal(payout - betAmount);
+            logEl.textContent = `🎉 تطابق ثلاثي (${s1} ${s2} ${s3})! ربحت +${payout} نقطة (3x رهان ${betAmount}).`;
+          } else if (s1 === s2 || s2 === s3 || s1 === s3) {
+            const payout = Math.round(betAmount * 1.5);
+            setCurrentPoints(getCurrentPoints() + payout);
+            addCurrentEarnedTotal(Math.max(0, payout - betAmount));
+            logEl.textContent = `✨ تطابق رمزين! عاد لك +${payout} نقطة (1.5x رهان ${betAmount}).`;
+          } else {
+            logEl.textContent = `❌ لم يتطابق الرمز (${s1} ${s2} ${s3}) — خسرت رهان ${betAmount} نقطة.`;
+          }
+
+          isSlotsSpinning = false;
+          syncAllUI();
+        }
+      }, 95);
+    }
 
     function getCurrentPoints() {
       return gameMode === "real" ? realPoints : demoPoints;
@@ -755,6 +1000,7 @@
         `📊 خوارزمية الصعوبة: ${diff.label} (أرباحك التراكمية: ${diff.earned} نقطة) — مهلة السرعة القصوى: ${diff.fastWindow}s.`;
 
       syncWheelLockUI();
+      syncSlotsUI();
       renderTopUpSection();
       updateCooldownUI();
     }
@@ -1229,7 +1475,6 @@
         return;
       }
 
-      // خصم رسم الدوران الثابت فوراً سواء كسب اللاعب أو خسر لاحقاً
       setCurrentPoints(getCurrentPoints() - SPIN_FEE_POINTS);
       syncAllUI();
 

@@ -260,6 +260,22 @@
       line-height: 1.45;
     }
 
+    .game-balance-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+      padding: 9px 12px;
+      border-radius: 11px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
     .pay-pack {
       display: flex;
       flex-direction: column;
@@ -560,12 +576,12 @@
         <span class="dev-pill">🛠️ قيد التطوير المستمر</span>
       </div>
       <p class="hero-desc">
-        مساحة تفاعلية لرواد Pi تجمع بين الدردشة وتحديات السرعة، ومع سلوتات رهان النقاط (من 5 حتى 100 نقطة) وجائزة كبرى نادرة جداً.
+        مساحة تفاعلية لرواد Pi تجمع بين الدردشة وتحديات السرعة، ومع سلوتات رهان النقاط (من 5 حتى 100 نقطة) وجائزة كبرى.
       </p>
       <div class="upcoming-tags">
         <span class="mini-tag">💬 دردشة مباشرة</span>
         <span class="mini-tag">🎰 سلوتات رهان (5 ← 100)</span>
-        <span class="mini-tag">👑 جائزة كبرى شبه معدومة (10x)</span>
+        <span class="mini-tag">👑 جائزة كبرى (10x)</span>
       </div>
 
       <div class="mode-switcher">
@@ -600,6 +616,11 @@
     <div class="card">
       <h3>🎯 عجلة الأسئلة السريعة — الأسرع يربح!</h3>
       <p>يُخصم رسم ثابت لدوران العجلة عند كل لفة (سواء كسبت أو خسرت)، مع صعوبة تتصاعد كلما كسبت أكثر.</p>
+
+      <div class="game-balance-strip">
+        <span>💼 رصيدك الآن: <strong id="wheelGameBalance">0</strong> نقطة</span>
+        <span>الوضع: <strong id="wheelModeBadge">حقيقي</strong></span>
+      </div>
 
       <div class="wheel-box">
         <div class="wheel-pointer"></div>
@@ -638,6 +659,11 @@
       <h3>🎰 سلوتات رهان النقاط (من 5 حتى 100 نقطة)</h3>
       <p>ابدأ برهان 5 نقاط واضغط (+) لرفع الرهان (10 ← 25 ← 50 ← 100). تطابق 3 رموز يمنح 3x، ورمزان يمنحان 1.5x.</p>
 
+      <div class="game-balance-strip">
+        <span>💼 رصيدك الآن: <strong id="slotsGameBalance">0</strong> نقطة</span>
+        <span>الوضع: <strong id="slotsModeBadge">حقيقي</strong></span>
+      </div>
+
       <div class="slots-board">
         <div id="reel1" class="slot-reel">π</div>
         <div id="reel2" class="slot-reel">⚡</div>
@@ -645,7 +671,7 @@
       </div>
 
       <div class="jackpot-note">
-        👑 <strong>الجائزة الكبرى (👑 👑 👑):</strong> مضاعف <strong>10x</strong> من رهانك الحالي، واحتمال ظهورها مضبوط ليكون <strong>نادراً جداً (0.5% فقط)</strong> لحماية اقتصاد الساحة.
+        👑 <strong>الجائزة الكبرى (👑 👑 👑):</strong> مضاعف <strong>10x</strong> من رهانك الحالي عند اجتماع التاج الثلاثي.
       </div>
 
       <div class="bet-controls">
@@ -700,8 +726,8 @@
     <div class="card">
       <h3>💬 ساحة الدردشة المباشرة</h3>
       <div id="chatBox" class="chat-box">
-        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> جائزة كبرى 10x على 👑👑👑 لكن فرصتها شبه معدومة! 👑</div>
-        <div class="chat-msg"><strong>Noor_Pi:</strong> هيك الحماس يبقى موجود بدون ما ينهار الرصيد 🎯</div>
+        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> رصيدك صار ظاهر داخل كل لعبة مباشرة! 💼</div>
+        <div class="chat-msg"><strong>Noor_Pi:</strong> كذا تشوف نقاطك بوضوح وأنت ترفع الرهان أو تدور العجلة 🎯</div>
       </div>
       <div class="chat-input-row">
         <input type="text" id="chatInput" placeholder="اكتب رسالتك للرواد..." />
@@ -721,7 +747,7 @@
     const BET_LADDER = [5, 10, 25, 50, 100];
     const REGULAR_SYMBOLS = ["π", "⚡", "💎", "🔥", "🎯"];
     const JACKPOT_SYMBOL = "👑";
-    const JACKPOT_PROBABILITY = 0.005; // 0.5% فقط — نادرة جداً / شبه معدومة
+    const JACKPOT_PROBABILITY = 0.005;
 
     let sessionToken = null;
     let verifiedUser = null;
@@ -786,7 +812,6 @@
     }
 
     function generateSlotOutcome() {
-      // خوارزمية الجائزة الكبرى شبه المعدومة (0.5%)
       if (Math.random() < JACKPOT_PROBABILITY) {
         return {
           reels: [JACKPOT_SYMBOL, JACKPOT_SYMBOL, JACKPOT_SYMBOL],
@@ -794,11 +819,10 @@
         };
       }
 
-      const s1 = REGULAR_SYMBOLS[Math.floor(Math.random() * REGULAR_SYMBOLS.length)];
-      const s2 = REGULAR_SYMBOLS[Math.floor(Math.random() * REGULAR_SYMBOLS.length)];
+      let s1 = REGULAR_SYMBOLS[Math.floor(Math.random() * REGULAR_SYMBOLS.length)];
+      let s2 = REGULAR_SYMBOLS[Math.floor(Math.random() * REGULAR_SYMBOLS.length)];
       let s3 = REGULAR_SYMBOLS[Math.floor(Math.random() * REGULAR_SYMBOLS.length)];
 
-      // منع ظهور 👑 بالصدفة في اللفات العادية حتى يبقى التاج حكر الجائزة الكبرى النادرة
       if (s1 === JACKPOT_SYMBOL) s1 = "π";
       if (s2 === JACKPOT_SYMBOL) s2 = "⚡";
       if (s3 === JACKPOT_SYMBOL) s3 = "💎";
@@ -853,7 +877,7 @@
             const payout = betAmount * 10;
             setCurrentPoints(getCurrentPoints() + payout);
             addCurrentEarnedTotal(payout - betAmount);
-            logEl.textContent = `👑🔥 الجائزة الكبرى النادرة جداً! (👑 👑 👑) ربحت +${payout} نقطة (10x رهان ${betAmount})!`;
+            logEl.textContent = `👑🔥 الجائزة الكبرى! (👑 👑 👑) ربحت +${payout} نقطة (10x رهان ${betAmount})!`;
           } else if (s1 === s2 && s2 === s3) {
             const payout = betAmount * 3;
             setCurrentPoints(getCurrentPoints() + payout);
@@ -985,8 +1009,15 @@
     }
 
     function syncAllUI() {
-      document.getElementById("modeLabel").textContent = gameMode === "real" ? "حقيقي" : "تجريبي";
-      document.getElementById("activePoints").textContent = getCurrentPoints();
+      const modeText = gameMode === "real" ? "حقيقي" : "تجريبي";
+      const currentPts = getCurrentPoints();
+
+      document.getElementById("modeLabel").textContent = modeText;
+      document.getElementById("activePoints").textContent = currentPts;
+      document.getElementById("wheelGameBalance").textContent = currentPts;
+      document.getElementById("slotsGameBalance").textContent = currentPts;
+      document.getElementById("wheelModeBadge").textContent = modeText;
+      document.getElementById("slotsModeBadge").textContent = modeText;
       document.getElementById("claimedPi").textContent = claimedPi.toFixed(2);
       document.getElementById("spinFeeLabel").textContent = `🎟️ رسم دوران العجلة: ${SPIN_FEE_POINTS} نقاط لكل لفة`;
 

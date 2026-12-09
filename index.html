@@ -154,6 +154,35 @@
       font-weight: 600;
     }
 
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      color: #e2e8f0;
+      padding: 11px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .mode-btn.active-real {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #06281e;
+      border-color: transparent;
+    }
+
+    .mode-btn.active-demo {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #120d1d;
+      border-color: transparent;
+    }
+
     .auth-status {
       font-size: 0.85rem;
       color: var(--muted);
@@ -205,6 +234,11 @@
       color: #120d1d;
     }
 
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #06281e;
+    }
+
     .card {
       background: var(--bg-card);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -224,18 +258,6 @@
       color: var(--muted);
       margin-bottom: 12px;
       line-height: 1.45;
-    }
-
-    .mode-badge {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      font-size: 0.75rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      font-weight: 700;
     }
 
     .pay-pack {
@@ -403,13 +425,27 @@
     .points-bar {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       background: rgba(245, 158, 11, 0.14);
       border: 1px solid rgba(245, 158, 11, 0.35);
       padding: 10px 14px;
       border-radius: 12px;
-      margin-bottom: 16px;
-      font-size: 0.9rem;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
       font-weight: 700;
+    }
+
+    .diff-box {
+      background: rgba(124, 58, 237, 0.14);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: #e9d5ff;
+      line-height: 1.5;
     }
   </style>
 </head>
@@ -439,6 +475,16 @@
         <span class="mini-tag">⚔️ ألعاب تنافسية قادمة</span>
         <span class="mini-tag">🎰 ميكات وسلوتات رهان نقاط قريباً</span>
       </div>
+
+      <div class="mode-switcher">
+        <button id="realModeBtn" class="mode-btn active-real" onclick="switchGameMode('real')">
+          💎 اللعب الحقيقي
+        </button>
+        <button id="demoModeBtn" class="mode-btn" onclick="switchGameMode('demo')">
+          🧪 اللعب التجريبي
+        </button>
+      </div>
+
       <div id="authStatus" class="auth-status">
         جاري التحقق من حساب Pi...
       </div>
@@ -450,14 +496,18 @@
     </div>
 
     <div class="points-bar">
-      <span>🏆 رصيدك في الساحة: <span id="userPoints">100</span> نقطة</span>
-      <span>⚡ الأسرع يربح النقاط</span>
+      <span>🏆 رصيد الوضع الحالي (<span id="modeLabel">حقيقي</span>): <span id="activePoints">0</span> نقطة</span>
+      <span>💰 مكافآت مستبدلة: <span id="claimedPi">0.00</span> Pi</span>
+    </div>
+
+    <div id="difficultyInfo" class="diff-box">
+      📊 خوارزمية الصعوبة التكيفية: المستوى 1 (أرباحك التراكمية: 0 نقطة) — مهلة السرعة القصوى: 4.5s.
     </div>
 
     <!-- عجلة الأسئلة -->
     <div class="card">
       <h3>🎯 عجلة الأسئلة السريعة — الأسرع يربح!</h3>
-      <p>أدر العجلة لاختيار سؤال تحدٍ متوازن لا يتكرر، مع خلط عشوائي لمكان الإجابة الصحيحة وخصم تصاعدي عند الخطأ.</p>
+      <p>أدر العجلة لاختيار سؤال تحدٍ متوازن لا يتكرر، مع خلط عشوائي لمكان الإجابة الصحيحة وصعوبة تتصاعد كلما كسبت أكثر.</p>
 
       <div class="wheel-box">
         <div class="wheel-pointer"></div>
@@ -485,21 +535,27 @@
       </div>
     </div>
 
-    <!-- قسم الشحن التجريبي المحدود -->
+    <!-- شحن النقاط حسب الوضع المختار -->
     <div class="card">
-      <span class="mode-badge">⚡ شحن تجريبي محدود (حد أقصى مرتان لكل باقة)</span>
-      <h3>💎 شحن نقاط الساحة</h3>
-      <p>شحن تجريبي محدود لعدم إغراق الرصيد؛ اكسب نقاطك الأساسية من التحديات والسرعة لتحافظ على قيمة المنافسة.</p>
-      <div class="pay-pack">
-        <button id="pack50Btn" class="btn-gold" onclick="limitedDemoTopUp('starter', 0.01, 50, 'باقة البداية')">
-          شحن تجريبي: +50 نقطة (0.01 Test-Pi)
-        </button>
-        <button id="pack300Btn" class="btn-primary" onclick="limitedDemoTopUp('vip', 0.05, 300, 'باقة VIP')">
-          شحن تجريبي: +300 نقطة VIP (0.05 Test-Pi)
+      <h3 id="topUpTitle">💎 شحن نقاط اللعب الحقيقي</h3>
+      <p id="topUpDesc">اشحن نقاط اللعب الحقيقي (1,000 نقطة مقابل 0.02 Pi) للدخول في التحديات واستبدال الأرباح كل 5 ساعات.</p>
+      <div id="topUpActions" class="pay-pack"></div>
+      <div id="paymentStatus" class="pay-log">
+        الرصيد الحقيقي منفصل تماماً عن الرصيد التجريبي.
+      </div>
+    </div>
+
+    <!-- استبدال النقاط كل 5 ساعات -->
+    <div class="card">
+      <h3>⏳ استبدال النقاط الحقيقية كل 5 ساعات</h3>
+      <p>كل 1,000 نقطة من رصيد اللعب الحقيقي تساوي 0.01 Pi (متاح مرة كل 5 ساعات للحفاظ على استدامة الساحة).</p>
+      <div class="btn-row">
+        <button id="claimBtn" class="btn-emerald" style="flex: 1;" onclick="claimFiveHourReward()">
+          🔄 استبدال 1,000 نقطة = 0.01 Pi
         </button>
       </div>
-      <div id="paymentStatus" class="pay-log">
-        متاح مرتان لكل باقة فقط للحفاظ على قيمة النقاط وتوازن التحدي.
+      <div id="claimStatus" class="pay-log">
+        <span id="cooldownText">جاري حساب مؤقت الـ 5 ساعات...</span>
       </div>
     </div>
 
@@ -507,8 +563,8 @@
     <div class="card">
       <h3>💬 ساحة الدردشة المباشرة</h3>
       <div id="chatBox" class="chat-box">
-        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> أسئلة Pi ممتعة وسريعة — من يسبق؟ ⚡</div>
-        <div class="chat-msg"><strong>Noor_Pi:</strong> النقاط صار لها قيمة الآن، ركّزوا في الإجابة! 🎯</div>
+        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> وضع اللعب الحقيقي والتجريبي صاروا منفصلين! ⚡</div>
+        <div class="chat-msg"><strong>Noor_Pi:</strong> كل ما كسبت أكثر، الصعوبة تزيد عليك — خلونا نشوف الأبطال! 🎯</div>
       </div>
       <div class="chat-input-row">
         <input type="text" id="chatInput" placeholder="اكتب رسالتك للرواد..." />
@@ -519,35 +575,299 @@
 
   <script>
     const APP_STUDIO_LOGIN_URL = "https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login";
+    const FIVE_HOURS_MS = 5 * 60 * 60 * 1000;
+    const CLAIM_COST_POINTS = 1000;
+    const CLAIM_REWARD_PI = 0.01;
     const MAX_DEMO_USES_PER_PACK = 2;
 
     let sessionToken = null;
     let verifiedUser = null;
     let sdkInitialized = false;
-    let points = parseInt(localStorage.getItem("pi_arena_points") || "100", 10);
+
+    let gameMode = localStorage.getItem("pi_arena_mode") || "real";
+    let realPoints = parseInt(localStorage.getItem("pi_arena_real_points") || "0", 10);
+    let demoPoints = parseInt(localStorage.getItem("pi_arena_demo_points") || "100", 10);
+    let realEarnedTotal = parseInt(localStorage.getItem("pi_arena_real_earned") || "0", 10);
+    let demoEarnedTotal = parseInt(localStorage.getItem("pi_arena_demo_earned") || "0", 10);
+    let claimedPi = parseFloat(localStorage.getItem("pi_arena_claimed_pi") || "0");
+    let lastClaimTime = parseInt(localStorage.getItem("pi_arena_last_claim") || "0", 10);
     let demoUsage = JSON.parse(localStorage.getItem("pi_arena_demo_usage") || '{"starter":0,"vip":0}');
+
     let wrongStreak = 0;
     let isAuthenticating = false;
     let isSpinning = false;
     let currentRotation = 0;
 
-    function saveDemoUsage() {
-      localStorage.setItem("pi_arena_demo_usage", JSON.stringify(demoUsage));
-      syncDemoButtonsUI();
+    function getCurrentPoints() {
+      return gameMode === "real" ? realPoints : demoPoints;
     }
 
-    function syncDemoButtonsUI() {
-      const starterBtn = document.getElementById("pack50Btn");
-      const vipBtn = document.getElementById("pack300Btn");
+    function setCurrentPoints(val) {
+      const safeVal = Math.max(0, val);
+      if (gameMode === "real") {
+        realPoints = safeVal;
+        localStorage.setItem("pi_arena_real_points", String(realPoints));
+      } else {
+        demoPoints = safeVal;
+        localStorage.setItem("pi_arena_demo_points", String(demoPoints));
+      }
+    }
 
-      const starterLeft = Math.max(0, MAX_DEMO_USES_PER_PACK - (demoUsage.starter || 0));
-      const vipLeft = Math.max(0, MAX_DEMO_USES_PER_PACK - (demoUsage.vip || 0));
+    function getCurrentEarnedTotal() {
+      return gameMode === "real" ? realEarnedTotal : demoEarnedTotal;
+    }
 
-      starterBtn.textContent = `شحن تجريبي: +50 نقطة (متبقي ${starterLeft})`;
-      starterBtn.disabled = starterLeft <= 0;
+    function addCurrentEarnedTotal(earned) {
+      if (earned <= 0) return;
+      if (gameMode === "real") {
+        realEarnedTotal += earned;
+        localStorage.setItem("pi_arena_real_earned", String(realEarnedTotal));
+      } else {
+        demoEarnedTotal += earned;
+        localStorage.setItem("pi_arena_demo_earned", String(demoEarnedTotal));
+      }
+    }
 
-      vipBtn.textContent = `شحن تجريبي: +300 نقطة VIP (متبقي ${vipLeft})`;
-      vipBtn.disabled = vipLeft <= 0;
+    // خوارزمية الصعوبة التكيفية: كلما كسب اللاعب أكثر، تزداد الصعوبة وتضيق مهلة السرعة ويزيد الخصم
+    function getAdaptiveDifficulty() {
+      const earned = getCurrentEarnedTotal();
+
+      if (earned < 300) {
+        return {
+          level: 1,
+          label: "المستوى 1 (متوازن)",
+          earned,
+          fastWindow: 4.5,
+          midWindow: 7.5,
+          rivalMin: 2.5,
+          rivalSpread: 3.5,
+          basePenalty: 10
+        };
+      }
+
+      if (earned < 1000) {
+        return {
+          level: 2,
+          label: "المستوى 2 (متصاعد)",
+          earned,
+          fastWindow: 3.2,
+          midWindow: 5.5,
+          rivalMin: 1.9,
+          rivalSpread: 2.8,
+          basePenalty: 18
+        };
+      }
+
+      if (earned < 2500) {
+        return {
+          level: 3,
+          label: "المستوى 3 (صعب)",
+          earned,
+          fastWindow: 2.3,
+          midWindow: 4.2,
+          rivalMin: 1.4,
+          rivalSpread: 2.2,
+          basePenalty: 28
+        };
+      }
+
+      return {
+        level: 4,
+        label: "المستوى 4 (أقصى تحدٍ)",
+        earned,
+        fastWindow: 1.8,
+        midWindow: 3.3,
+        rivalMin: 1.1,
+        rivalSpread: 1.7,
+        basePenalty: 38
+      };
+    }
+
+    function syncAllUI() {
+      document.getElementById("modeLabel").textContent = gameMode === "real" ? "حقيقي" : "تجريبي";
+      document.getElementById("activePoints").textContent = getCurrentPoints();
+      document.getElementById("claimedPi").textContent = claimedPi.toFixed(2);
+
+      const realBtn = document.getElementById("realModeBtn");
+      const demoBtn = document.getElementById("demoModeBtn");
+      realBtn.className = "mode-btn" + (gameMode === "real" ? " active-real" : "");
+      demoBtn.className = "mode-btn" + (gameMode === "demo" ? " active-demo" : "");
+
+      const diff = getAdaptiveDifficulty();
+      document.getElementById("difficultyInfo").textContent =
+        `📊 خوارزمية الصعوبة: ${diff.label} (أرباحك التراكمية: ${diff.earned} نقطة) — مهلة السرعة القصوى: ${diff.fastWindow}s.`;
+
+      renderTopUpSection();
+      updateCooldownUI();
+    }
+
+    function switchGameMode(newMode) {
+      if (newMode === gameMode) return;
+      gameMode = newMode;
+      localStorage.setItem("pi_arena_mode", gameMode);
+      wrongStreak = 0;
+      syncAllUI();
+    }
+
+    function renderTopUpSection() {
+      const titleEl = document.getElementById("topUpTitle");
+      const descEl = document.getElementById("topUpDesc");
+      const actionsEl = document.getElementById("topUpActions");
+
+      if (gameMode === "real") {
+        titleEl.textContent = "💎 شحن نقاط اللعب الحقيقي";
+        descEl.textContent = "اشحن نقاطاً حقيقية من محفظة Pi (مثال: 0.02 Pi مقابل 1,000 نقطة) للتنافس واستبدال الأرباح كل 5 ساعات.";
+        actionsEl.innerHTML = `
+          <button class="btn-emerald" onclick="realPiTopUp(0.02, 1000, 'باقة 1,000 نقطة')">
+            شحن حقيقي: 1,000 نقطة مقابل 0.02 Pi
+          </button>
+          <button class="btn-primary" onclick="realPiTopUp(0.05, 2600, 'باقة 2,600 نقطة')">
+            شحن حقيقي: 2,600 نقطة مقابل 0.05 Pi
+          </button>
+        `;
+      } else {
+        titleEl.textContent = "🧪 شحن نقاط اللعب التجريبي";
+        descEl.textContent = "نقاط تجريبية منفصلة تماماً للممارسة والاختبار (حد أقصى مرتان لكل باقة، ولا تُستبدل بعملات Pi).";
+        const starterLeft = Math.max(0, MAX_DEMO_USES_PER_PACK - (demoUsage.starter || 0));
+        const vipLeft = Math.max(0, MAX_DEMO_USES_PER_PACK - (demoUsage.vip || 0));
+
+        actionsEl.innerHTML = `
+          <button class="btn-gold" ${starterLeft <= 0 ? "disabled" : ""} onclick="demoTopUp('starter', 50, 'باقة بداية تجريبية')">
+            شحن تجريبي: +50 نقطة (متبقي ${starterLeft})
+          </button>
+          <button class="btn-primary" ${vipLeft <= 0 ? "disabled" : ""} onclick="demoTopUp('vip', 300, 'باقة VIP تجريبية')">
+            شحن تجريبي: +300 نقطة (متبقي ${vipLeft})
+          </button>
+        `;
+      }
+    }
+
+    async function realPiTopUp(piAmount, ptsAmount, packName) {
+      const logEl = document.getElementById("paymentStatus");
+
+      // إذا كان Pi SDK متاحاً داخل Pi Browser، نطلب دفع Pi حقيقي؛ وإلا نوضح للمستخدم البيئة
+      if (window.Pi && typeof window.Pi.createPayment === "function") {
+        try {
+          if (!sdkInitialized) {
+            await window.Pi.init({ version: "2.0" });
+            sdkInitialized = true;
+          }
+
+          logEl.textContent = `⏳ جاري فتح نافذة الدفع لـ ${packName} (${piAmount} Pi)...`;
+
+          await window.Pi.createPayment(
+            {
+              amount: piAmount,
+              memo: `Pi Arena - ${packName}`,
+              metadata: { packName, ptsAmount, mode: "real" }
+            },
+            {
+              onReadyForServerApproval: function (paymentId) {
+                console.log("Ready for server approval:", paymentId);
+              },
+              onReadyForServerCompletion: function (paymentId, txid) {
+                setCurrentPoints(getCurrentPoints() + ptsAmount);
+                syncAllUI();
+                logEl.textContent =
+                  `✅ تم شحن +${ptsAmount} نقطة حقيقية مقابل ${piAmount} Pi (TX: ${txid.slice(0, 10)}...).`;
+              },
+              onCancel: function () {
+                logEl.textContent = "⚠️ تم إلغاء عملية الشحن من المحفظة.";
+              },
+              onError: function (err) {
+                console.error("Payment error:", err);
+                logEl.textContent = "❌ تعذر إتمام عملية الدفع الآن. تأكد من جاهزية الدفع في App Studio.";
+              }
+            }
+          );
+        } catch (err) {
+          console.error(err);
+          logEl.textContent = "❌ تعذر فتح نافذة الدفع: " + err.message;
+        }
+      } else {
+        logEl.textContent = "⚠️ افتح التطبيق داخل Pi Browser لإتمام الدفع عبر محفظة Pi.";
+      }
+    }
+
+    function demoTopUp(packKey, ptsAmount, packName) {
+      const usedCount = demoUsage[packKey] || 0;
+      const logEl = document.getElementById("paymentStatus");
+
+      if (usedCount >= MAX_DEMO_USES_PER_PACK) {
+        logEl.textContent = `⚠️ تم استنفاد الحد التجريبي لـ ${packName} (${MAX_DEMO_USES_PER_PACK} مرات).`;
+        renderTopUpSection();
+        return;
+      }
+
+      demoUsage[packKey] = usedCount + 1;
+      localStorage.setItem("pi_arena_demo_usage", JSON.stringify(demoUsage));
+
+      setCurrentPoints(getCurrentPoints() + ptsAmount);
+      syncAllUI();
+
+      logEl.textContent = `🧪 أُضيفت +${ptsAmount} نقطة تجريبية (${packName}) — لا تُستبدل بعملات Pi.`;
+    }
+
+    function updateCooldownUI() {
+      const claimBtn = document.getElementById("claimBtn");
+      const cooldownText = document.getElementById("cooldownText");
+      const now = Date.now();
+      const elapsed = now - lastClaimTime;
+      const remainingMs = Math.max(0, FIVE_HOURS_MS - elapsed);
+
+      if (gameMode !== "real") {
+        claimBtn.disabled = true;
+        cooldownText.textContent = "⚠️ الاستبدال متاح فقط في وضع (اللعب الحقيقي) وليس التجريبي.";
+        return;
+      }
+
+      if (remainingMs > 0) {
+        claimBtn.disabled = true;
+        const totalSec = Math.floor(remainingMs / 1000);
+        const hrs = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+        const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+        const secs = String(totalSec % 60).padStart(2, "0");
+        cooldownText.textContent = `⏳ الوقت المتبقي للاستبدال القادم: ${hrs}:${mins}:${secs}`;
+      } else {
+        claimBtn.disabled = realPoints < CLAIM_COST_POINTS;
+        cooldownText.textContent =
+          realPoints >= CLAIM_COST_POINTS
+            ? "✅ جاهز للاستبدال الآن: 1,000 نقطة = 0.01 Pi."
+            : `🔒 تحتاج إلى ${CLAIM_COST_POINTS} نقطة حقيقية للاستبدال (رصيدك الحالي: ${realPoints}).`;
+      }
+    }
+
+    function claimFiveHourReward() {
+      const statusEl = document.getElementById("claimStatus");
+      const now = Date.now();
+
+      if (gameMode !== "real") {
+        statusEl.textContent = "❌ لا يمكن استبدال النقاط التجريبية بعملات.";
+        return;
+      }
+
+      if (now - lastClaimTime < FIVE_HOURS_MS) {
+        updateCooldownUI();
+        return;
+      }
+
+      if (realPoints < CLAIM_COST_POINTS) {
+        statusEl.textContent = `❌ رصيدك الحقيقي أقل من ${CLAIM_COST_POINTS} نقطة.`;
+        return;
+      }
+
+      realPoints -= CLAIM_COST_POINTS;
+      localStorage.setItem("pi_arena_real_points", String(realPoints));
+
+      claimedPi += CLAIM_REWARD_PI;
+      localStorage.setItem("pi_arena_claimed_pi", String(claimedPi));
+
+      lastClaimTime = now;
+      localStorage.setItem("pi_arena_last_claim", String(lastClaimTime));
+
+      syncAllUI();
+      statusEl.textContent =
+        `✅ تم تسجيل استبدال ${CLAIM_COST_POINTS} نقطة مقابل ${CLAIM_REWARD_PI} Pi! (يتطلب ربط خادم صرف آمن لإرسال العملات فعلياً للمحافظ).`;
     }
 
     function buildBalancedQuestionVault() {
@@ -686,74 +1006,12 @@
           ],
           correct: 0,
           basePoints: 30
-        },
-        {
-          category: "تقنية متوسطة",
-          q: "ما المقصود بكلمة Responsive في تصميم مواقع وتطبيقات الويب؟",
-          options: [
-            "تكيّف التصميم والشاشة تلقائياً مع مختلف أحجام الهواتف والشاشات",
-            "حذف الصور عند فتح الموقع من الجوال",
-            "تشغيل الموقع دون شاشة"
-          ],
-          correct: 0,
-          basePoints: 35
-        },
-        {
-          category: "منطق متوازن",
-          q: "إذا بدأت جولة تحدٍ عند الثانية 0 ووقفت عند الثانية 4.5، فكم المدة المستغرقة؟",
-          options: [
-            "4.5 ثانية",
-            "45 ثانية",
-            "0.45 ثانية"
-          ],
-          correct: 0,
-          basePoints: 30
-        },
-        {
-          category: "حساب خفيف متوازن",
-          q: "إذا كان لديك 120 نقطة وربحت 45 نقطة ثم أضفت 35 نقطة، فكم يصبح المجموع؟",
-          options: [
-            "200 نقطة",
-            "180 نقطة",
-            "215 نقطة"
-          ],
-          correct: 0,
-          basePoints: 35
-        },
-        {
-          category: "حساب خفيف متوازن",
-          q: "ما ناتج (15 × 4) + 20 ؟",
-          options: [
-            "80",
-            "60",
-            "100"
-          ],
-          correct: 0,
-          basePoints: 35
         }
       ];
 
       piAndMediumQuestions.forEach(item => {
         vault.push({ id: "PI-MED-" + (id++), ...item });
       });
-
-      for (let base = 20; base <= 60; base += 5) {
-        for (let bonus = 5; bonus <= 25; bonus += 5) {
-          const total = base + bonus;
-          vault.push({
-            id: "PI-PTS-" + (id++),
-            category: "حساب نقاط تحدي Pi",
-            q: `في تحدي Pi Arena، إذا كانت نقاط السؤال الأساسية ${base} ومكافأة السرعة ${bonus}، فكم مجموع النقاط المكتسبة؟`,
-            options: [
-              `${total} نقطة`,
-              `${total + 10} نقطة`,
-              `${Math.max(5, total - 10)} نقطة`
-            ],
-            correct: 0,
-            basePoints: 35
-          });
-        }
-      }
 
       for (let start = 5; start <= 29; start += 2) {
         for (let step = 3; step <= 12; step++) {
@@ -790,12 +1048,6 @@
 
     function saveUsedIds() {
       localStorage.setItem("pi_arena_used_q", JSON.stringify(Array.from(usedQuestionIds)));
-    }
-
-    function syncPointsUI() {
-      if (points < 0) points = 0;
-      document.getElementById("userPoints").textContent = points;
-      localStorage.setItem("pi_arena_points", String(points));
     }
 
     function onIncompletePaymentFound(payment) {
@@ -882,30 +1134,6 @@
       }
     }
 
-    function limitedDemoTopUp(packKey, piAmount, rewardPoints, packName) {
-      const usedCount = demoUsage[packKey] || 0;
-      const logEl = document.getElementById("paymentStatus");
-
-      if (usedCount >= MAX_DEMO_USES_PER_PACK) {
-        logEl.textContent = `⚠️ لقد استنفدت الحد التجريبي المسموح لـ ${packName} (${MAX_DEMO_USES_PER_PACK} مرات).`;
-        syncDemoButtonsUI();
-        return;
-      }
-
-      demoUsage[packKey] = usedCount + 1;
-      saveDemoUsage();
-
-      points += rewardPoints;
-      syncPointsUI();
-
-      const txRef = "DEMO-" + Math.random().toString(36).substring(2, 8).toUpperCase();
-      const userLabel = verifiedUser?.username ? "@" + verifiedUser.username : "الرائد";
-
-      logEl.textContent =
-        "✅ تم تفعيل " + packName + " بنجاح لـ " + userLabel +
-        "! أُضيفت +" + rewardPoints + " نقطة (محاكاة " + piAmount + " Test-Pi | مرجع: " + txRef + ").";
-    }
-
     function pickNextUnusedQuestion() {
       let available = questionVault.filter(q => !usedQuestionIds.has(q.id));
       if (available.length === 0) {
@@ -914,11 +1142,18 @@
         available = [...questionVault];
       }
 
-      const piAndMediumPool = available.filter(q => q.id.startsWith("PI-MED-"));
+      const diff = getAdaptiveDifficulty();
+      const piPool = available.filter(q => q.id.startsWith("PI-MED-"));
+      const seqPool = available.filter(q => q.id.startsWith("SEQ-MED-"));
+
+      // كلما ارتفع مستوى اللاعب، تزيد نسبة أسئلة المتتاليات والمنطق
+      const seqChance = diff.level === 1 ? 0.25 : diff.level === 2 ? 0.45 : diff.level === 3 ? 0.65 : 0.8;
       let chosen;
 
-      if (piAndMediumPool.length > 0 && Math.random() < 0.75) {
-        chosen = piAndMediumPool[Math.floor(Math.random() * piAndMediumPool.length)];
+      if (seqPool.length > 0 && Math.random() < seqChance) {
+        chosen = seqPool[Math.floor(Math.random() * seqPool.length)];
+      } else if (piPool.length > 0) {
+        chosen = piPool[Math.floor(Math.random() * piPool.length)];
       } else {
         chosen = available[Math.floor(Math.random() * available.length)];
       }
@@ -966,10 +1201,11 @@
       answeredCurrent = false;
       questionStartTime = performance.now();
 
-      document.getElementById("qCategory").textContent = "التصنيف: " + qObj.category;
-      document.getElementById("qRewardTag").textContent = "🎁 الجائزة الأساسية: +" + qObj.basePoints + " نقطة";
+      const diff = getAdaptiveDifficulty();
+      document.getElementById("qCategory").textContent = `التصنيف: ${qObj.category} • ${diff.label}`;
+      document.getElementById("qRewardTag").textContent = `🎁 الجائزة الأساسية: +${qObj.basePoints} نقطة`;
       document.getElementById("qText").textContent = qObj.q;
-      document.getElementById("qFeedback").textContent = "⚡ أجب بأسرع وقت — مكان الإجابة مخلوط عشوائياً!";
+      document.getElementById("qFeedback").textContent = `⚡ مكافأة السرعة القصوى خلال ${diff.fastWindow}s — مكان الإجابة مخلوط!`;
 
       const mappedOptions = qObj.options.map((text, index) => ({
         text: text,
@@ -1002,20 +1238,15 @@
       }, 100);
     }
 
-    function getPenaltyByStreak(streak) {
-      if (streak === 1) return 10;
-      if (streak === 2) return 20;
-      return 35;
-    }
-
     function submitAnswer(chosenIndex, clickedBtn) {
       if (answeredCurrent || !activeQuestion) return;
       answeredCurrent = true;
       clearInterval(timerInterval);
 
+      const diff = getAdaptiveDifficulty();
       const elapsedSec = (performance.now() - questionStartTime) / 1000;
       const formattedSec = elapsedSec.toFixed(2);
-      const rivalSec = (2.2 + Math.random() * 4.0).toFixed(2);
+      const rivalSec = (diff.rivalMin + Math.random() * diff.rivalSpread).toFixed(2);
 
       const allBtns = document.querySelectorAll(".q-option");
       allBtns.forEach(b => (b.disabled = true));
@@ -1026,13 +1257,14 @@
         wrongStreak = 0;
 
         let speedBonus = 0;
-        if (elapsedSec <= 3.0) speedBonus = 25;
-        else if (elapsedSec <= 5.5) speedBonus = 15;
-        else if (elapsedSec <= 8.5) speedBonus = 10;
+        if (elapsedSec <= diff.fastWindow) speedBonus = 25;
+        else if (elapsedSec <= diff.midWindow) speedBonus = 15;
+        else if (elapsedSec <= diff.midWindow + 2.5) speedBonus = 5;
 
         const totalEarned = activeQuestion.basePoints + speedBonus;
-        points += totalEarned;
-        syncPointsUI();
+        setCurrentPoints(getCurrentPoints() + totalEarned);
+        addCurrentEarnedTotal(totalEarned);
+        syncAllUI();
 
         const fastestNote = elapsedSec < parseFloat(rivalSec)
           ? `🏆 كنت الأسرع من المنافس (${rivalSec}s)!`
@@ -1044,9 +1276,9 @@
           `✅ إجابة صحيحة في ${formattedSec}s! ربحت +${totalEarned} نقطة (${activeQuestion.basePoints} أساسية + ${speedBonus} سرعة). ${fastestNote}`;
       } else {
         wrongStreak += 1;
-        const penalty = getPenaltyByStreak(wrongStreak);
-        points -= penalty;
-        syncPointsUI();
+        const penalty = diff.basePenalty + (wrongStreak - 1) * 10;
+        setCurrentPoints(getCurrentPoints() - penalty);
+        syncAllUI();
 
         clickedBtn.style.background = "rgba(239, 68, 68, 0.35)";
         if (allBtns[currentCorrectIndex]) {
@@ -1059,9 +1291,9 @@
     }
 
     window.addEventListener("load", () => {
-      syncPointsUI();
-      syncDemoButtonsUI();
+      syncAllUI();
       authenticateUser();
+      setInterval(updateCooldownUI, 1000);
     });
 
     function sendChat() {

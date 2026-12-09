@@ -190,7 +190,7 @@
     }
 
     button:disabled {
-      opacity: 0.55;
+      opacity: 0.5;
       cursor: not-allowed;
     }
 
@@ -426,7 +426,6 @@
   </header>
 
   <div class="container">
-    <!-- بطاقة تعريف التطبيق وحالة التطوير -->
     <div class="hero-card">
       <div class="hero-top">
         <span class="hero-title">🎮 Pi Arena — ساحة الدردشة والتحديات</span>
@@ -486,21 +485,21 @@
       </div>
     </div>
 
-    <!-- قسم الشحن الفوري التجريبي -->
+    <!-- قسم الشحن التجريبي المحدود -->
     <div class="card">
-      <span class="mode-badge">⚡ وضع الشحن التجريبي الفوري (Test Arena Mode)</span>
+      <span class="mode-badge">⚡ شحن تجريبي محدود (حد أقصى مرتان لكل باقة)</span>
       <h3>💎 شحن نقاط الساحة</h3>
-      <p>احصل على نقاط إضافية فوراً لتجربة التحديات والألعاب داخل Pi Arena بدون أي انتظار.</p>
+      <p>شحن تجريبي محدود لعدم إغراق الرصيد؛ اكسب نقاطك الأساسية من التحديات والسرعة لتحافظ على قيمة المنافسة.</p>
       <div class="pay-pack">
-        <button class="btn-gold" onclick="instantDemoTopUp(0.01, 50, 'باقة البداية')">
-          شحن فوري: +50 نقطة (0.01 Test-Pi)
+        <button id="pack50Btn" class="btn-gold" onclick="limitedDemoTopUp('starter', 0.01, 50, 'باقة البداية')">
+          شحن تجريبي: +50 نقطة (0.01 Test-Pi)
         </button>
-        <button class="btn-primary" onclick="instantDemoTopUp(0.05, 300, 'باقة VIP')">
-          شحن فوري: +300 نقطة VIP (0.05 Test-Pi)
+        <button id="pack300Btn" class="btn-primary" onclick="limitedDemoTopUp('vip', 0.05, 300, 'باقة VIP')">
+          شحن تجريبي: +300 نقطة VIP (0.05 Test-Pi)
         </button>
       </div>
       <div id="paymentStatus" class="pay-log">
-        جاهز للشحن الفوري التجريبي — اختر الباقة أعلاه لإضافة النقاط مباشرة.
+        متاح مرتان لكل باقة فقط للحفاظ على قيمة النقاط وتوازن التحدي.
       </div>
     </div>
 
@@ -509,7 +508,7 @@
       <h3>💬 ساحة الدردشة المباشرة</h3>
       <div id="chatBox" class="chat-box">
         <div class="chat-msg"><strong>Pioneer_Yemen:</strong> أسئلة Pi ممتعة وسريعة — من يسبق؟ ⚡</div>
-        <div class="chat-msg"><strong>Noor_Pi:</strong> انتبهوا من خصم الأخطاء المتتالية، ركّزوا قبل الضغط! 🎯</div>
+        <div class="chat-msg"><strong>Noor_Pi:</strong> النقاط صار لها قيمة الآن، ركّزوا في الإجابة! 🎯</div>
       </div>
       <div class="chat-input-row">
         <input type="text" id="chatInput" placeholder="اكتب رسالتك للرواد..." />
@@ -520,14 +519,36 @@
 
   <script>
     const APP_STUDIO_LOGIN_URL = "https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login";
+    const MAX_DEMO_USES_PER_PACK = 2;
+
     let sessionToken = null;
     let verifiedUser = null;
     let sdkInitialized = false;
     let points = parseInt(localStorage.getItem("pi_arena_points") || "100", 10);
+    let demoUsage = JSON.parse(localStorage.getItem("pi_arena_demo_usage") || '{"starter":0,"vip":0}');
     let wrongStreak = 0;
     let isAuthenticating = false;
     let isSpinning = false;
     let currentRotation = 0;
+
+    function saveDemoUsage() {
+      localStorage.setItem("pi_arena_demo_usage", JSON.stringify(demoUsage));
+      syncDemoButtonsUI();
+    }
+
+    function syncDemoButtonsUI() {
+      const starterBtn = document.getElementById("pack50Btn");
+      const vipBtn = document.getElementById("pack300Btn");
+
+      const starterLeft = Math.max(0, MAX_DEMO_USES_PER_PACK - (demoUsage.starter || 0));
+      const vipLeft = Math.max(0, MAX_DEMO_USES_PER_PACK - (demoUsage.vip || 0));
+
+      starterBtn.textContent = `شحن تجريبي: +50 نقطة (متبقي ${starterLeft})`;
+      starterBtn.disabled = starterLeft <= 0;
+
+      vipBtn.textContent = `شحن تجريبي: +300 نقطة VIP (متبقي ${vipLeft})`;
+      vipBtn.disabled = vipLeft <= 0;
+    }
 
     function buildBalancedQuestionVault() {
       const vault = [];
@@ -861,13 +882,24 @@
       }
     }
 
-    function instantDemoTopUp(piAmount, rewardPoints, packName) {
+    function limitedDemoTopUp(packKey, piAmount, rewardPoints, packName) {
+      const usedCount = demoUsage[packKey] || 0;
+      const logEl = document.getElementById("paymentStatus");
+
+      if (usedCount >= MAX_DEMO_USES_PER_PACK) {
+        logEl.textContent = `⚠️ لقد استنفدت الحد التجريبي المسموح لـ ${packName} (${MAX_DEMO_USES_PER_PACK} مرات).`;
+        syncDemoButtonsUI();
+        return;
+      }
+
+      demoUsage[packKey] = usedCount + 1;
+      saveDemoUsage();
+
       points += rewardPoints;
       syncPointsUI();
 
       const txRef = "DEMO-" + Math.random().toString(36).substring(2, 8).toUpperCase();
       const userLabel = verifiedUser?.username ? "@" + verifiedUser.username : "الرائد";
-      const logEl = document.getElementById("paymentStatus");
 
       logEl.textContent =
         "✅ تم تفعيل " + packName + " بنجاح لـ " + userLabel +
@@ -1028,6 +1060,7 @@
 
     window.addEventListener("load", () => {
       syncPointsUI();
+      syncDemoButtonsUI();
       authenticateUser();
     });
 

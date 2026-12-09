@@ -96,23 +96,66 @@
       padding: 18px 16px;
     }
 
-    .auth-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(168, 85, 247, 0.3);
+    .hero-card {
+      background: linear-gradient(145deg, rgba(124, 58, 237, 0.22), rgba(29, 21, 46, 0.96));
+      border: 1px solid rgba(168, 85, 247, 0.35);
       border-radius: 18px;
       padding: 18px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     }
 
-    .auth-title {
-      font-size: 1.05rem;
-      font-weight: 700;
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
       margin-bottom: 8px;
     }
 
-    .auth-status {
+    .hero-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .dev-pill {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .hero-desc {
       font-size: 0.9rem;
+      color: #e2e8f0;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .upcoming-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .mini-tag {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e9d5ff;
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .auth-status {
+      font-size: 0.85rem;
       color: var(--muted);
       line-height: 1.5;
       margin-bottom: 12px;
@@ -188,18 +231,6 @@
       background: rgba(16, 185, 129, 0.16);
       color: #6ee7b7;
       border: 1px solid rgba(16, 185, 129, 0.35);
-      font-size: 0.75rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      font-weight: 700;
-    }
-
-    .pi-focus-badge {
-      display: inline-block;
-      background: rgba(168, 85, 247, 0.18);
-      color: #e9d5ff;
-      border: 1px solid rgba(168, 85, 247, 0.4);
       font-size: 0.75rem;
       padding: 3px 9px;
       border-radius: 999px;
@@ -395,12 +426,22 @@
   </header>
 
   <div class="container">
-    <div class="auth-card">
-      <div class="auth-title">
-        <span>🔐 مصادقة Pi Network و App Studio</span>
+    <!-- بطاقة تعريف التطبيق وحالة التطوير -->
+    <div class="hero-card">
+      <div class="hero-top">
+        <span class="hero-title">🎮 Pi Arena — ساحة الدردشة والتحديات</span>
+        <span class="dev-pill">🛠️ قيد التطوير المستمر</span>
+      </div>
+      <p class="hero-desc">
+        مساحة تفاعلية لرواد Pi تجمع بين الدردشة وتحديات السرعة، وقريباً ستنضم ألعاب تنافسية أكثر وميكات وسلوتات رهان نقاط داخل الساحة.
+      </p>
+      <div class="upcoming-tags">
+        <span class="mini-tag">💬 دردشة مباشرة</span>
+        <span class="mini-tag">⚔️ ألعاب تنافسية قادمة</span>
+        <span class="mini-tag">🎰 ميكات وسلوتات رهان نقاط قريباً</span>
       </div>
       <div id="authStatus" class="auth-status">
-        جاري تهيئة Pi SDK والاتصال بخادم التحقق...
+        جاري التحقق من حساب Pi...
       </div>
       <div class="btn-row">
         <button id="loginBtn" class="btn-primary" onclick="authenticateUser()">
@@ -416,7 +457,6 @@
 
     <!-- عجلة الأسئلة -->
     <div class="card">
-      <span class="pi-focus-badge">π أغلب الأسئلة حول Pi • مستوى متوازن • خلط إجابات</span>
       <h3>🎯 عجلة الأسئلة السريعة — الأسرع يربح!</h3>
       <p>أدر العجلة لاختيار سؤال تحدٍ متوازن لا يتكرر، مع خلط عشوائي لمكان الإجابة الصحيحة وخصم تصاعدي عند الخطأ.</p>
 
@@ -791,7 +831,7 @@
 
       try {
         await ensurePiInitialized();
-        updateUIStatus("جاري الاتصال بمحفظة وحساب Pi...", "normal");
+        updateUIStatus("جاري الاتصال بحساب Pi...", "normal");
 
         const authResult = await window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
         const accessToken = authResult.accessToken;
@@ -800,20 +840,20 @@
           throw new Error("لم يتم استلام accessToken من متصفح Pi.");
         }
 
-        updateUIStatus("تم استلام التوكن، جاري التوثيق مع App Studio...", "normal");
+        updateUIStatus("جاري تأكيد الجلسة...", "normal");
 
         const studioSession = await exchangeTokenWithAppStudio(accessToken);
         const verifiedUsername = studioSession?.user?.username || "Pioneer";
 
         updateUIStatus(
-          "تم التحقق بنجاح مع App Studio! أهلاً بك @" + verifiedUsername,
+          "تم التحقق بنجاح! أهلاً بك @" + verifiedUsername,
           "ok",
           verifiedUsername
         );
       } catch (error) {
         console.error("Pi Auth Error:", error);
         updateUIStatus(
-          "تعذر إكمال المصادقة تلقائياً. اضغط على زر (تسجيل الدخول عبر Pi) للمحاولة مرة أخرى. (" + error.message + ")",
+          "تعذر إكمال تسجيل الدخول تلقائياً. اضغط على زر (تسجيل الدخول عبر Pi) للمحاولة مرة أخرى.",
           "err"
         );
       } finally {

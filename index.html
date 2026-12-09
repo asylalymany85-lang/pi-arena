@@ -279,7 +279,49 @@
     .pay-pack {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+    }
+
+    .custom-topup-box {
+      background: rgba(18, 13, 29, 0.72);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .custom-topup-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .custom-topup-info {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #a7f3d0;
+      line-height: 1.5;
+    }
+
+    .plus-pill-btn {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #06281e;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      border-radius: 10px;
+    }
+
+    .reset-mini-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      border-radius: 10px;
     }
 
     .pay-log {
@@ -701,7 +743,7 @@
     <!-- شحن النقاط حسب الوضع المختار -->
     <div class="card">
       <h3 id="topUpTitle">💎 شحن نقاط اللعب الحقيقي</h3>
-      <p id="topUpDesc">اشحن نقاط اللعب الحقيقي (1,000 نقطة مقابل 0.02 Pi) لفتح العجلة واستبدال الأرباح كل 5 ساعات.</p>
+      <p id="topUpDesc">اختر مبلغ الشحن بـ Pi عبر زر (+) حتى حد أقصى 1,000 Pi لتحويله إلى نقاط حقيقية.</p>
       <div id="topUpActions" class="pay-pack"></div>
       <div id="paymentStatus" class="pay-log">
         الرصيد الحقيقي منفصل تماماً عن الرصيد التجريبي.
@@ -726,8 +768,8 @@
     <div class="card">
       <h3>💬 ساحة الدردشة المباشرة</h3>
       <div id="chatBox" class="chat-box">
-        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> رصيدك صار ظاهر داخل كل لعبة مباشرة! 💼</div>
-        <div class="chat-msg"><strong>Noor_Pi:</strong> كذا تشوف نقاطك بوضوح وأنت ترفع الرهان أو تدور العجلة 🎯</div>
+        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> صار تقدر تزود مبلغ الشحن بـ (+) لحد أقصى 1,000 Pi! 💎</div>
+        <div class="chat-msg"><strong>Noor_Pi:</strong> النقاط تنحسب قدامك مباشرة قبل ما تضغط شحن 🎯</div>
       </div>
       <div class="chat-input-row">
         <input type="text" id="chatInput" placeholder="اكتب رسالتك للرواد..." />
@@ -743,6 +785,9 @@
     const CLAIM_REWARD_PI = 0.01;
     const SPIN_FEE_POINTS = 5;
     const MAX_DEMO_USES_PER_PACK = 2;
+
+    const TOPUP_LADDER_PI = [0.02, 0.05, 0.1, 0.25, 0.5, 1, 5, 10, 25, 50, 100, 250, 500, 1000];
+    const POINTS_PER_ONE_PI = 50000;
 
     const BET_LADDER = [5, 10, 25, 50, 100];
     const REGULAR_SYMBOLS = ["π", "⚡", "💎", "🔥", "🎯"];
@@ -762,12 +807,33 @@
     let lastClaimTime = parseInt(localStorage.getItem("pi_arena_last_claim") || "0", 10);
     let demoUsage = JSON.parse(localStorage.getItem("pi_arena_demo_usage") || '{"starter":0,"vip":0}');
 
+    let topupStepIndex = 0;
     let betIndex = 0;
     let isSlotsSpinning = false;
     let wrongStreak = 0;
     let isAuthenticating = false;
     let isSpinning = false;
     let currentRotation = 0;
+
+    function getSelectedTopupPi() {
+      return TOPUP_LADDER_PI[topupStepIndex] || 0.02;
+    }
+
+    function getPointsForPi(piAmount) {
+      return Math.round(piAmount * POINTS_PER_ONE_PI);
+    }
+
+    function increaseTopupAmount() {
+      if (topupStepIndex < TOPUP_LADDER_PI.length - 1) {
+        topupStepIndex += 1;
+        renderTopUpSection();
+      }
+    }
+
+    function resetTopupAmount() {
+      topupStepIndex = 0;
+      renderTopUpSection();
+    }
 
     function getCurrentBet() {
       return BET_LADDER[betIndex] || 5;
@@ -804,8 +870,8 @@
         lockBanner.style.display = "block";
         lockBanner.textContent =
           gameMode === "real"
-            ? `🔒 رصيدك الحقيقي (${getCurrentPoints()}) أقل من الرهان المحدد (${currentBet} نقاط) — اشحن أولاً أو قلل الرهان.`
-            : `🔒 رصيدك التجريبي (${getCurrentPoints()}) أقل من الرهان المحدد (${currentBet} نقاط).`;
+            ? `🔒 رصيدك الحقيقي (${getCurrentPoints()}) أقل من الرهان المحدد (${currentBet} نقطة) — اشحن أولاً أو قلل الرهان.`
+            : `🔒 رصيدك التجريبي (${getCurrentPoints()}) أقل من الرهان المحدد (${currentBet} نقطة).`;
       } else {
         lockBanner.style.display = "none";
       }
@@ -1052,15 +1118,28 @@
       const actionsEl = document.getElementById("topUpActions");
 
       if (gameMode === "real") {
+        const selectedPi = getSelectedTopupPi();
+        const calculatedPts = getPointsForPi(selectedPi);
+        const isAtMax = topupStepIndex >= TOPUP_LADDER_PI.length - 1;
+
         titleEl.textContent = "💎 شحن نقاط اللعب الحقيقي";
-        descEl.textContent = "اشحن نقاطاً حقيقية من محفظة Pi (مثال: 0.02 Pi مقابل 1,000 نقطة) لفتح العجلة واستبدال الأرباح كل 5 ساعات.";
+        descEl.textContent = "استخدم زر (+) لزيادة مبلغ الشحن بـ Pi حتى حد أقصى 1,000 Pi، وستظهر النقاط المقابلة فوراً.";
         actionsEl.innerHTML = `
-          <button class="btn-emerald" onclick="realPiTopUp(0.02, 1000, 'باقة 1,000 نقطة')">
-            شحن حقيقي: 1,000 نقطة مقابل 0.02 Pi
-          </button>
-          <button class="btn-primary" onclick="realPiTopUp(0.05, 2600, 'باقة 2,600 نقطة')">
-            شحن حقيقي: 2,600 نقطة مقابل 0.05 Pi
-          </button>
+          <div class="custom-topup-box">
+            <div class="custom-topup-row">
+              <div class="custom-topup-info">
+                💰 مبلغ الشحن: <strong>${selectedPi} Pi</strong> (الحد الأقصى: 1,000 Pi)<br/>
+                ✨ النقاط المقابلة: <strong>+${calculatedPts.toLocaleString()} نقطة</strong>
+              </div>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <button class="reset-mini-btn" onclick="resetTopupAmount()">بداية</button>
+                <button class="plus-pill-btn" ${isAtMax ? "disabled" : ""} onclick="increaseTopupAmount()" title="زيادة مبلغ الشحن">+</button>
+              </div>
+            </div>
+            <button class="btn-emerald" style="width: 100%;" onclick="realPiTopUp(${selectedPi}, ${calculatedPts})">
+              شحن ${selectedPi} Pi والحصول على +${calculatedPts.toLocaleString()} نقطة
+            </button>
+          </div>
         `;
       } else {
         titleEl.textContent = "🧪 شحن نقاط اللعب التجريبي";
@@ -1079,8 +1158,13 @@
       }
     }
 
-    async function realPiTopUp(piAmount, ptsAmount, packName) {
+    async function realPiTopUp(piAmount, ptsAmount) {
       const logEl = document.getElementById("paymentStatus");
+
+      if (piAmount <= 0 || piAmount > 1000) {
+        logEl.textContent = "⚠️ مبلغ الشحن يجب أن يكون ضمن الحد الأقصى المسموح (حتى 1,000 Pi).";
+        return;
+      }
 
       if (window.Pi && typeof window.Pi.createPayment === "function") {
         try {
@@ -1089,13 +1173,13 @@
             sdkInitialized = true;
           }
 
-          logEl.textContent = `⏳ جاري فتح نافذة الدفع لـ ${packName} (${piAmount} Pi)...`;
+          logEl.textContent = `⏳ جاري فتح نافذة الدفع لـ (${piAmount} Pi)...`;
 
           await window.Pi.createPayment(
             {
               amount: piAmount,
-              memo: `Pi Arena - ${packName}`,
-              metadata: { packName, ptsAmount, mode: "real" }
+              memo: `Pi Arena Top-Up - ${piAmount} Pi`,
+              metadata: { piAmount, ptsAmount, mode: "real" }
             },
             {
               onReadyForServerApproval: function (paymentId) {
@@ -1105,7 +1189,7 @@
                 setCurrentPoints(getCurrentPoints() + ptsAmount);
                 syncAllUI();
                 logEl.textContent =
-                  `✅ تم شحن +${ptsAmount} نقطة حقيقية مقابل ${piAmount} Pi — العجلة الحقيقية مفتوحة الآن!`;
+                  `✅ تم شحن +${ptsAmount.toLocaleString()} نقطة حقيقية مقابل ${piAmount} Pi — العجلة والسلوتات مفتوحة الآن!`;
               },
               onCancel: function () {
                 logEl.textContent = "⚠️ تم إلغاء عملية الشحن من المحفظة.";

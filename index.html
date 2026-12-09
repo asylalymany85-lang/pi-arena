@@ -247,10 +247,38 @@
       margin-bottom: 14px;
     }
 
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
     .card h3 {
       font-size: 1.05rem;
-      margin-bottom: 6px;
       color: #e9d5ff;
+      margin: 0;
+    }
+
+    .help-q-btn {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(168, 85, 247, 0.2);
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      color: #f3e8ff;
+      font-size: 0.9rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .help-q-btn:hover {
+      background: rgba(168, 85, 247, 0.38);
     }
 
     .card p {
@@ -597,6 +625,94 @@
       color: #e9d5ff;
       line-height: 1.5;
     }
+
+    .footer-links-card {
+      background: rgba(29, 21, 46, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ghost-info-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      padding: 9px 13px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 4, 12, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #1d152e;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 18px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .modal-close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      border-radius: 9px;
+    }
+
+    .modal-body {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      line-height: 1.75;
+    }
+
+    .modal-body ul {
+      padding-right: 18px;
+      margin: 8px 0 12px;
+    }
+
+    .modal-body li {
+      margin-bottom: 6px;
+    }
   </style>
 </head>
 <body>
@@ -605,9 +721,12 @@
       <span class="pi-badge">π</span>
       <span>Pi Arena</span>
     </div>
-    <div class="user-pill">
-      <span id="statusDot" class="status-dot"></span>
-      <span id="headerUser">ضيف (غير مسجل)</span>
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <button class="help-q-btn" onclick="openInfoModal('privacy')" title="الخصوصية والإرشادات">؟</button>
+      <div class="user-pill">
+        <span id="statusDot" class="status-dot"></span>
+        <span id="headerUser">ضيف (غير مسجل)</span>
+      </div>
     </div>
   </header>
 
@@ -656,7 +775,10 @@
 
     <!-- عجلة الأسئلة -->
     <div class="card">
-      <h3>🎯 عجلة الأسئلة السريعة — الأسرع يربح!</h3>
+      <div class="card-head">
+        <h3>🎯 عجلة الأسئلة السريعة — الأسرع يربح!</h3>
+        <button class="help-q-btn" onclick="openInfoModal('wheel')" title="إرشادات العجلة">؟</button>
+      </div>
       <p>يُخصم رسم ثابت لدوران العجلة عند كل لفة (سواء كسبت أو خسرت)، مع صعوبة تتصاعد كلما كسبت أكثر.</p>
 
       <div class="game-balance-strip">
@@ -698,7 +820,10 @@
 
     <!-- سلوتات رهان النقاط -->
     <div class="card">
-      <h3>🎰 سلوتات رهان النقاط (من 5 حتى 100 نقطة)</h3>
+      <div class="card-head">
+        <h3>🎰 سلوتات رهان النقاط (من 5 حتى 100 نقطة)</h3>
+        <button class="help-q-btn" onclick="openInfoModal('slots')" title="إرشادات السلوتات">؟</button>
+      </div>
       <p>ابدأ برهان 5 نقاط واضغط (+) لرفع الرهان (10 ← 25 ← 50 ← 100). تطابق 3 رموز يمنح 3x، ورمزان يمنحان 1.5x.</p>
 
       <div class="game-balance-strip">
@@ -742,7 +867,10 @@
 
     <!-- شحن النقاط حسب الوضع المختار -->
     <div class="card">
-      <h3 id="topUpTitle">💎 شحن نقاط اللعب الحقيقي</h3>
+      <div class="card-head">
+        <h3 id="topUpTitle">💎 شحن نقاط اللعب الحقيقي</h3>
+        <button class="help-q-btn" onclick="openInfoModal('topup')" title="إرشادات الشحن">؟</button>
+      </div>
       <p id="topUpDesc">اختر مبلغ الشحن بـ Pi عبر زر (+) حتى حد أقصى 1,000 Pi لتحويله إلى نقاط حقيقية.</p>
       <div id="topUpActions" class="pay-pack"></div>
       <div id="paymentStatus" class="pay-log">
@@ -752,7 +880,10 @@
 
     <!-- استبدال النقاط كل 5 ساعات -->
     <div class="card">
-      <h3>⏳ استبدال النقاط الحقيقية كل 5 ساعات</h3>
+      <div class="card-head">
+        <h3>⏳ استبدال النقاط الحقيقية كل 5 ساعات</h3>
+        <button class="help-q-btn" onclick="openInfoModal('claim')" title="إرشادات الاستبدال">؟</button>
+      </div>
       <p>كل 1,000 نقطة من رصيد اللعب الحقيقي تساوي 0.01 Pi (متاح مرة كل 5 ساعات للحفاظ على استدامة الساحة).</p>
       <div class="btn-row">
         <button id="claimBtn" class="btn-emerald" style="flex: 1;" onclick="claimFiveHourReward()">
@@ -766,15 +897,35 @@
 
     <!-- غرفة الدردشة المباشرة -->
     <div class="card">
-      <h3>💬 ساحة الدردشة المباشرة</h3>
+      <div class="card-head">
+        <h3>💬 ساحة الدردشة المباشرة</h3>
+        <button class="help-q-btn" onclick="openInfoModal('chat')" title="إرشادات الدردشة">؟</button>
+      </div>
       <div id="chatBox" class="chat-box">
-        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> صار تقدر تزود مبلغ الشحن بـ (+) لحد أقصى 1,000 Pi! 💎</div>
-        <div class="chat-msg"><strong>Noor_Pi:</strong> النقاط تنحسب قدامك مباشرة قبل ما تضغط شحن 🎯</div>
+        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> أضفنا أزرار (؟) لكل قسم عشان تعرف التعليمات والخصوصية بضغطة واحدة! ❓</div>
+        <div class="chat-msg"><strong>Noor_Pi:</strong> ترتيب مرتب وخفيف وسهل لأي لاعب يدخل لأول مرة ✨</div>
       </div>
       <div class="chat-input-row">
         <input type="text" id="chatInput" placeholder="اكتب رسالتك للرواد..." />
         <button class="btn-primary" style="flex: 0 0 auto;" onclick="sendChat()">إرسال</button>
       </div>
+    </div>
+
+    <!-- شريط الإرشادات والخصوصية -->
+    <div class="footer-links-card">
+      <button class="ghost-info-btn" onclick="openInfoModal('guide')">📘 دليل الاستخدام السريع</button>
+      <button class="ghost-info-btn" onclick="openInfoModal('privacy')">🛡️ سياسة الخصوصية والأمان</button>
+    </div>
+  </div>
+
+  <!-- نافذة الإرشادات والخصوصية -->
+  <div id="infoModal" class="modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="modal-panel" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <span id="modalTitle" class="modal-title">الإرشادات</span>
+        <button class="modal-close-btn" onclick="closeInfoModal()">إغلاق ✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
     </div>
   </div>
 
@@ -793,6 +944,101 @@
     const REGULAR_SYMBOLS = ["π", "⚡", "💎", "🔥", "🎯"];
     const JACKPOT_SYMBOL = "👑";
     const JACKPOT_PROBABILITY = 0.005;
+
+    const INFO_CONTENT = {
+      wheel: {
+        title: "🎯 إرشادات عجلة الأسئلة السريعة",
+        html: `
+          <p>تعتمد هذه الجولة على سرعة التفكير ودقة الاختيار ضمن إطار زمني واضح:</p>
+          <ul>
+            <li>يُخصم رسم دوران ثابت قدره <strong>5 نقاط</strong> عند بدء كل لفة.</li>
+            <li>تُمنح مكافأة السرعة الأعلى كلما تم اختيار الإجابة الصحيحة خلال المهلة المحددة.</li>
+            <li>تتدرج صعوبة التحديات ومقدار خصم الخطأ المتتالي بناءً على تقدمك التراكمي.</li>
+          </ul>
+        `
+      },
+      slots: {
+        title: "🎰 إرشادات سلوتات رهان النقاط",
+        html: `
+          <p>تتيح السلوتات تحديد قيمة الرهان وإدارة الجولة قبل بدء الدوران:</p>
+          <ul>
+            <li>يبدأ الرهان من <strong>5 نقاط</strong> ويمكن رفعه عبر زر <strong>(+)</strong> حتى حد أقصى <strong>100 نقطة</strong>، أو إعادته إلى <strong>بداية (5)</strong>.</li>
+            <li>تُحتسب الجوائز وفق تطابق الرموز: <strong>1.5x</strong> لتطابق رمزين، و<strong>3x</strong> لتطابق ثلاثة رموز.</li>
+            <li>يمنح اجتماع التاج الثلاثي (<strong>👑 👑 👑</strong>) الجائزة الكبرى بمضاعف <strong>10x</strong> من قيمة الرهان الحالي.</li>
+          </ul>
+        `
+      },
+      topup: {
+        title: "💎 إرشادات شحن النقاط",
+        html: `
+          <p>يفصل التطبيق بين رصيد اللعب الحقيقي والرصيد التجريبي لضمان وضوح التجربة:</p>
+          <ul>
+            <li><strong>اللعب الحقيقي:</strong> يتيح زر <strong>(+)</strong> اختيار مبلغ الشحن بـ Pi حتى حد أقصى <strong>1,000 Pi</strong> وإتمامه عبر محفظة Pi.</li>
+            <li><strong>اللعب التجريبي:</strong> مخصص للتجربة والتدريب فقط، ورصيده غير قابل للاستبدال بعملات Pi.</li>
+          </ul>
+        `
+      },
+      claim: {
+        title: "⏳ إرشادات استبدال النقاط",
+        html: `
+          <p>تُدار عمليات الاستبدال وفق ضوابط زمنية تحافظ على توازن المنصة:</p>
+          <ul>
+            <li>يتاح الاستبدال حصراً في وضع <strong>اللعب الحقيقي</strong> وعند بلوغ الحد المطلوب.</li>
+            <li>كل <strong>1,000 نقطة</strong> تقابل <strong>0.01 Pi</strong>، ويُسمح بالاستبدال مرة واحدة كل <strong>5 ساعات</strong>.</li>
+          </ul>
+        `
+      },
+      chat: {
+        title: "💬 إرشادات ساحة الدردشة",
+        html: `
+          <p>نحرص على أن تبقى المساحة التفاعلية آمنة ومناسبة لجميع الرواد:</p>
+          <ul>
+            <li>يرجى الالتزام باللباقة وتجنب الروابط غير الموثوقة أو الرسائل المتكررة.</li>
+            <li>يُحظر تماماً طلب أو مشاركة أي معلومات شخصية أو بيانات تخص المحفظة داخل الدردشة.</li>
+          </ul>
+        `
+      },
+      guide: {
+        title: "📘 دليل الاستخدام السريع لـ Pi Arena",
+        html: `
+          <p>خطوات بسيطة للاستفادة من خدمات المنصة بسلاسة:</p>
+          <ul>
+            <li>افتح التطبيق داخل <strong>Pi Browser</strong> وأكمل تسجيل الدخول لتفعيل حسابك.</li>
+            <li>اختر نمط اللعب المناسب (<strong>حقيقي</strong> أو <strong>تجريبي</strong>) من أعلى الصفحة.</li>
+            <li>راجع رصيدك الظاهر داخل بطاقة كل لعبة قبل رفع الرهان أو بدء التحدي.</li>
+          </ul>
+        `
+      },
+      privacy: {
+        title: "🛡️ سياسة الخصوصية والأمان",
+        html: `
+          <p>تلتزم منصة <strong>Pi Arena</strong> بحماية خصوصية المستخدمين والتعامل المسؤول مع البيانات التشغيلية:</p>
+          <ul>
+            <li><strong>البيانات المستخدمة:</strong> يُستخدم اسم المستخدم (`username`) وبيانات المصادقة والدفع اللازمة لتشغيل الحساب والخدمات داخل بيئة Pi.</li>
+            <li><strong>التخزين المحلي:</strong> تُحفظ بعض الإعدادات والبيانات التشغيلية محلياً على متصفح المستخدم لتحسين سرعة التجربة.</li>
+            <li><strong>أمان المحفظة:</strong> لا يطلب التطبيق تحت أي ظرف عبارة المرور السرية (Passphrase) أو المفاتيح الخاصة.</li>
+            <li><strong>التطوير المستمر:</strong> يخضع التطبيق للتحديث والتحسين المستمر، وقد يتم تعديل بعض التفاصيل التشغيلية بما يخدم جودة التجربة.</li>
+          </ul>
+        `
+      }
+    };
+
+    function openInfoModal(key) {
+      const item = INFO_CONTENT[key] || INFO_CONTENT.guide;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalBody").innerHTML = item.html;
+      document.getElementById("infoModal").classList.add("open");
+    }
+
+    function closeInfoModal() {
+      document.getElementById("infoModal").classList.remove("open");
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target.id === "infoModal") {
+        closeInfoModal();
+      }
+    }
 
     let sessionToken = null;
     let verifiedUser = null;

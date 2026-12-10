@@ -9,6 +9,8 @@
       --bg-main: #0f172a;
       --bg-card: #1e293b;
       --bg-item: #0f172a;
+      --bg-hint: #172554;
+      --border-hint: #1d4ed8;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #f59e0b;
@@ -60,8 +62,24 @@
       padding: 24px;
     }
 
+    .card h2 {
+      margin-top: 0;
+    }
+
+    .hint-box {
+      background-color: var(--bg-hint);
+      border: 1px solid var(--border-hint);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #dbeafe;
+    }
+
     .status-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
       margin: 16px 0 20px;
@@ -112,6 +130,10 @@
       background-color: transparent;
       color: var(--text-muted);
       border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-main);
     }
 
     .icon-btn {
@@ -265,10 +287,19 @@
     <section class="card">
       <h2 data-i18n="welcomeTitle">مرحباً بك في ساحة التحدي</h2>
       <p data-i18n="welcomeDesc">اختر لغتك أو عدّل تفضيلات اللعب من قائمة الإعدادات في أي وقت.</p>
+
+      <div id="rulesHintBox" class="hint-box" data-i18n="rulesHintText">
+        تلميح الجولة: تحقق من قيمة النقاط والمخاطرة قبل تأكيد الرهان أو بدء التحدي، ولا تتجاوز حدودك المحددة.
+      </div>
+
       <div class="status-row">
         <span data-i18n="currentLangLabel">اللغة الحالية:</span>
         <strong id="activeLangBadge">العربية</strong>
+        <span>|</span>
+        <span data-i18n="soundStatusLabel">الصوت:</span>
+        <strong id="activeSoundBadge">مفعّل</strong>
       </div>
+
       <button id="spinDemoBtn" class="btn-primary" type="button" data-i18n="spinWheel">
         أدر العجلة
       </button>
@@ -339,22 +370,27 @@
   <script>
     const STORAGE_KEY = "pi_arena_settings_v1";
 
-    const DEFAULT_SETTINGS = {
+    const DEFAULT_SETTINGS = Object.freeze({
       lang: "ar",
       soundEnabled: true,
       hintsEnabled: true
-    };
+    });
 
     const TRANSLATIONS = {
       ar: {
         dir: "rtl",
         langName: "العربية",
-        appTitle: "باي أرينا",
+        soundOn: "مفعّل",
+        soundOff: "مكتوم",
+        appTitle: "باي أرينا | Pi Arena",
         openSettings: "الإعدادات",
         welcomeTitle: "مرحباً بك في ساحة التحدي",
         welcomeDesc: "اختر لغتك أو عدّل تفضيلات اللعب من قائمة الإعدادات في أي وقت.",
+        rulesHintText: "تلميح الجولة: راجع قواعد النقاط والرهان قبل بدء التحدي لضمان تجربة واضحة ومنظمة.",
         currentLangLabel: "اللغة الحالية:",
+        soundStatusLabel: "الصوت:",
         spinWheel: "أدر العجلة",
+        spinFeedback: "تم تشغيل جولة العجلة بنجاح.",
         settingsTitle: "الإعدادات",
         languageLabel: "اللغة",
         languageDesc: "تغيير لغة الواجهة واتجاه الصفحة تلقائياً",
@@ -368,12 +404,17 @@
       en: {
         dir: "ltr",
         langName: "English",
+        soundOn: "On",
+        soundOff: "Muted",
         appTitle: "Pi Arena",
         openSettings: "Settings",
         welcomeTitle: "Welcome to the Arena",
         welcomeDesc: "Switch your language or adjust gameplay preferences from Settings anytime.",
+        rulesHintText: "Round Hint: Review points and wager rules before starting a challenge.",
         currentLangLabel: "Current Language:",
+        soundStatusLabel: "Sound:",
         spinWheel: "Spin Wheel",
+        spinFeedback: "Wheel round started successfully.",
         settingsTitle: "Settings",
         languageLabel: "Language",
         languageDesc: "Switch UI language and text direction automatically",
@@ -386,11 +427,31 @@
       }
     };
 
+    function sanitizeSettings(rawObj) {
+      const candidate = rawObj && typeof rawObj === "object" ? rawObj : {};
+      const validLang = Object.prototype.hasOwnProperty.call(TRANSLATIONS, candidate.lang)
+        ? candidate.lang
+        : DEFAULT_SETTINGS.lang;
+
+      return {
+        lang: validLang,
+        soundEnabled:
+          typeof candidate.soundEnabled === "boolean"
+            ? candidate.soundEnabled
+            : DEFAULT_SETTINGS.soundEnabled,
+        hintsEnabled:
+          typeof candidate.hintsEnabled === "boolean"
+            ? candidate.hintsEnabled
+            : DEFAULT_SETTINGS.hintsEnabled
+      };
+    }
+
     function loadSettings() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!window.localStorage) return { ...DEFAULT_SETTINGS };
+        const raw = window.localStorage.getItem(STORAGE_KEY);
         if (!raw) return { ...DEFAULT_SETTINGS };
-        return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+        return sanitizeSettings(JSON.parse(raw));
       } catch {
         return { ...DEFAULT_SETTINGS };
       }
@@ -398,7 +459,27 @@
 
     function saveSettings(settings) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+        if (!window.localStorage) return;
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitizeSettings(settings)));
+      } catch {}
+    }
+
+    function playToneIfEnabled(enabled) {
+      if (!enabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(520, ctx.currentTime);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.15);
       } catch {}
     }
 
@@ -409,22 +490,26 @@
       closeBtn: document.getElementById("closeSettingsBtn"),
       saveCloseBtn: document.getElementById("saveCloseBtn"),
       resetBtn: document.getElementById("resetSettingsBtn"),
+      spinBtn: document.getElementById("spinDemoBtn"),
+      hintBox: document.getElementById("rulesHintBox"),
       backdrop: document.getElementById("settingsBackdrop"),
       modal: document.getElementById("settingsModal"),
       langSelect: document.getElementById("languageSelect"),
       soundToggle: document.getElementById("soundToggle"),
       hintsToggle: document.getElementById("hintsToggle"),
-      activeLangBadge: document.getElementById("activeLangBadge")
+      activeLangBadge: document.getElementById("activeLangBadge"),
+      activeSoundBadge: document.getElementById("activeSoundBadge")
     };
 
-    function applyTranslations(lang) {
-      const dict = TRANSLATIONS[lang] || TRANSLATIONS.ar;
-      document.documentElement.lang = lang;
+    function applyTranslations(settings) {
+      const dict = TRANSLATIONS[settings.lang] || TRANSLATIONS.ar;
+      document.documentElement.lang = settings.lang;
       document.documentElement.dir = dict.dir;
+      document.title = dict.appTitle;
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
-        if (dict[key]) {
+        if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
           el.textContent = dict[key];
         }
       });
@@ -432,75 +517,112 @@
       if (elements.activeLangBadge) {
         elements.activeLangBadge.textContent = dict.langName;
       }
+
+      if (elements.activeSoundBadge) {
+        elements.activeSoundBadge.textContent = settings.soundEnabled ? dict.soundOn : dict.soundOff;
+      }
     }
 
-    function syncControlsWithState() {
-      elements.langSelect.value = currentSettings.lang;
-      elements.soundToggle.checked = Boolean(currentSettings.soundEnabled);
-      elements.hintsToggle.checked = Boolean(currentSettings.hintsEnabled);
+    function syncControlsWithState(settings) {
+      if (elements.langSelect) elements.langSelect.value = settings.lang;
+      if (elements.soundToggle) elements.soundToggle.checked = settings.soundEnabled;
+      if (elements.hintsToggle) elements.hintsToggle.checked = settings.hintsEnabled;
+      if (elements.hintBox) {
+        elements.hintBox.classList.toggle("hidden", !settings.hintsEnabled);
+      }
     }
 
-    function emitSettingsUpdate() {
+    function emitSettingsUpdate(settings) {
       document.dispatchEvent(
         new CustomEvent("piArenaSettingsChanged", {
-          detail: { ...currentSettings }
+          detail: { ...settings }
         })
       );
     }
 
     function applyAllSettings() {
-      applyTranslations(currentSettings.lang);
-      syncControlsWithState();
+      currentSettings = sanitizeSettings(currentSettings);
+      applyTranslations(currentSettings);
+      syncControlsWithState(currentSettings);
       saveSettings(currentSettings);
-      emitSettingsUpdate();
+      emitSettingsUpdate(currentSettings);
     }
 
     function openModal() {
-      syncControlsWithState();
+      if (!elements.backdrop) return;
+      syncControlsWithState(currentSettings);
       elements.backdrop.classList.remove("hidden");
       elements.backdrop.setAttribute("aria-hidden", "false");
     }
 
     function closeModal() {
+      if (!elements.backdrop) return;
       elements.backdrop.classList.add("hidden");
       elements.backdrop.setAttribute("aria-hidden", "true");
     }
 
-    elements.openBtn.addEventListener("click", openModal);
-    elements.closeBtn.addEventListener("click", closeModal);
-    elements.saveCloseBtn.addEventListener("click", closeModal);
+    if (elements.openBtn) elements.openBtn.addEventListener("click", openModal);
+    if (elements.closeBtn) elements.closeBtn.addEventListener("click", closeModal);
+    if (elements.saveCloseBtn) elements.saveCloseBtn.addEventListener("click", closeModal);
 
-    elements.backdrop.addEventListener("click", (event) => {
-      if (event.target === elements.backdrop) {
-        closeModal();
-      }
-    });
+    if (elements.backdrop) {
+      elements.backdrop.addEventListener("click", (event) => {
+        if (event.target === elements.backdrop) {
+          closeModal();
+        }
+      });
+    }
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !elements.backdrop.classList.contains("hidden")) {
+      if (
+        event.key === "Escape" &&
+        elements.backdrop &&
+        !elements.backdrop.classList.contains("hidden")
+      ) {
         closeModal();
       }
     });
 
-    elements.langSelect.addEventListener("change", (event) => {
-      currentSettings.lang = event.target.value;
-      applyAllSettings();
-    });
+    if (elements.langSelect) {
+      elements.langSelect.addEventListener("change", (event) => {
+        currentSettings.lang = event.target.value;
+        applyAllSettings();
+      });
+    }
 
-    elements.soundToggle.addEventListener("change", (event) => {
-      currentSettings.soundEnabled = event.target.checked;
-      applyAllSettings();
-    });
+    if (elements.soundToggle) {
+      elements.soundToggle.addEventListener("change", (event) => {
+        currentSettings.soundEnabled = event.target.checked;
+        applyAllSettings();
+        if (currentSettings.soundEnabled) {
+          playToneIfEnabled(true);
+        }
+      });
+    }
 
-    elements.hintsToggle.addEventListener("change", (event) => {
-      currentSettings.hintsEnabled = event.target.checked;
-      applyAllSettings();
-    });
+    if (elements.hintsToggle) {
+      elements.hintsToggle.addEventListener("change", (event) => {
+        currentSettings.hintsEnabled = event.target.checked;
+        applyAllSettings();
+      });
+    }
 
-    elements.resetBtn.addEventListener("click", () => {
-      currentSettings = { ...DEFAULT_SETTINGS };
-      applyAllSettings();
-    });
+    if (elements.resetBtn) {
+      elements.resetBtn.addEventListener("click", () => {
+        currentSettings = { ...DEFAULT_SETTINGS };
+        applyAllSettings();
+      });
+    }
+
+    if (elements.spinBtn) {
+      elements.spinBtn.addEventListener("click", () => {
+        const dict = TRANSLATIONS[currentSettings.lang] || TRANSLATIONS.ar;
+        playToneIfEnabled(currentSettings.soundEnabled);
+        if (elements.hintBox && currentSettings.hintsEnabled) {
+          elements.hintBox.textContent = dict.spinFeedback;
+        }
+      });
+    }
 
     applyAllSettings();
   </script>

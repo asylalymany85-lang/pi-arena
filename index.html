@@ -361,6 +361,50 @@
       font-weight: 800;
     }
 
+    /* شريط الرصيد الملاصق للسلوت */
+    .live-slot-wallet-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.22), rgba(245, 158, 11, 0.22));
+      border: 1.5px solid rgba(253, 224, 71, 0.65);
+      border-radius: 12px;
+      padding: 8px 11px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #fef08a;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .live-slot-wallet-bar.pulse-win {
+      transform: scale(1.02);
+      border-color: #34d399;
+      background: rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+    }
+
+    .live-slot-wallet-bar.pulse-loss {
+      transform: scale(0.99);
+      border-color: #f87171;
+      background: rgba(239, 68, 68, 0.28);
+      color: #fecaca;
+    }
+
+    .deck-balance-badge {
+      background: rgba(15, 10, 30, 0.85);
+      border: 1.5px solid rgba(52, 211, 153, 0.65);
+      color: #6ee7b7;
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
     .pay-pack {
       display: flex;
       flex-direction: column;
@@ -682,6 +726,20 @@
       border: 2px solid rgba(192, 132, 252, 0.45);
       border-radius: 16px;
       padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .arcade-deck-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .arcade-deck-controls {
       display: grid;
       grid-template-columns: auto 1fr auto;
       align-items: center;
@@ -1130,11 +1188,6 @@
       </div>
       <p id="slotsDesc">اضبط الرهان عبر (− / +) من 5 حتى 100 نقطة. تطابق شكلين يمنحك x1.5 وتطابق 3 أشكال يصل إلى الجائزة الكبرى 777 بقيمة x70.</p>
 
-      <div class="game-balance-strip">
-        <span id="slotsBalanceText">💼 رصيدك الآن: 0 نقطة</span>
-        <span id="slotsModeText">الوضع: حقيقي</span>
-      </div>
-
       <div class="arcade-slots-shell">
         <div class="paytable-strip">
           <div class="paytable-cell jackpot-cell"><span class="paytable-777">777</span><span class="paytable-mult">x70</span></div>
@@ -1149,6 +1202,12 @@
           <div class="paytable-cell pair-cell"><span id="pairPayLabel">2× شكلين</span><span class="paytable-mult">x1.5</span></div>
         </div>
 
+        <!-- رصيد اللعب المباشر ملاصق للبكرات -->
+        <div id="liveSlotWalletBar" class="live-slot-wallet-bar">
+          <span id="slotsBalanceText">💼 رصيدك الآن: 0 نقطة</span>
+          <span id="slotsModeText">الوضع: حقيقي</span>
+        </div>
+
         <div class="slots-board">
           <div id="reel1" class="slot-reel"></div>
           <div id="reel2" class="slot-reel"></div>
@@ -1161,20 +1220,27 @@
       </div>
 
       <div class="arcade-deck">
-        <div class="bet-step-group">
-          <button type="button" id="decreaseBetBtn" class="circle-step-btn" onclick="decreaseSlotBet()" title="Decrease Bet">−</button>
-          <span id="currentBetDisplay" class="bet-pill-readout">5</span>
-          <button type="button" id="increaseBetBtn" class="circle-step-btn" onclick="increaseSlotBet()" title="Increase Bet">+</button>
+        <div class="arcade-deck-top">
+          <span id="deckWalletInline" class="deck-balance-badge">💼 الرصيد: 0</span>
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <button type="button" id="resetBetBtn" class="bet-reset-btn" onclick="resetBetToMin()">بداية (5)</button>
+            <button type="button" id="fastToggleBtn" class="fast-toggle-btn" onclick="toggleFastSpin()">⚡ FAST</button>
+          </div>
         </div>
 
-        <div style="display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;">
-          <button type="button" id="resetBetBtn" class="bet-reset-btn" onclick="resetBetToMin()">بداية (5)</button>
-          <button type="button" id="fastToggleBtn" class="fast-toggle-btn" onclick="toggleFastSpin()">⚡ FAST</button>
-        </div>
+        <div class="arcade-deck-controls">
+          <div class="bet-step-group">
+            <button type="button" id="decreaseBetBtn" class="circle-step-btn" onclick="decreaseSlotBet()" title="Decrease Bet">−</button>
+            <span id="currentBetDisplay" class="bet-pill-readout">5</span>
+            <button type="button" id="increaseBetBtn" class="circle-step-btn" onclick="increaseSlotBet()" title="Increase Bet">+</button>
+          </div>
 
-        <button type="button" id="spinSlotsBtn" class="spin-green-btn" onclick="spinSlotsGame()">
-          SPIN
-        </button>
+          <div></div>
+
+          <button type="button" id="spinSlotsBtn" class="spin-green-btn" onclick="spinSlotsGame()">
+            SPIN
+          </button>
+        </div>
       </div>
 
       <div id="slotsLockBanner" class="lock-banner" style="display: none;"></div>
@@ -1354,6 +1420,7 @@
         wheelTitle: "🎯 عجلة الأسئلة السريعة — الأسرع يربح",
         wheelDesc: "يُخصم رسم ثابت لدوران العجلة عند كل لفة (سواء فزت أو خسرت)، مع صعوبة تتصاعد كلما زادت أرباحك.",
         balanceStrip: (pts) => `💼 رصيدك الآن: ${pts} نقطة`,
+        deckWallet: (pts) => `💼 الرصيد: ${pts}`,
         modeStrip: (mode) => `الوضع: ${mode}`,
         spinWheelBtn: "🎡 أدر العجلة لسؤال التحدي",
         spinFee: (fee) => `🎟️ رسم دوران العجلة: ${fee} نقاط لكل لفة`,
@@ -1428,6 +1495,7 @@
         wheelTitle: "🎯 Fast Trivia Wheel — Fastest Wins",
         wheelDesc: "A fixed spin fee is deducted per round (win or lose), with difficulty scaling as your earned points grow.",
         balanceStrip: (pts) => `💼 Current Balance: ${pts} pts`,
+        deckWallet: (pts) => `💼 Balance: ${pts}`,
         modeStrip: (mode) => `Mode: ${mode}`,
         spinWheelBtn: "🎡 Spin Wheel for Challenge",
         spinFee: (fee) => `🎟️ Wheel Spin Fee: ${fee} pts per spin`,
@@ -1502,6 +1570,7 @@
         wheelTitle: "🎯 Roue Quiz Rapide — Le Plus Rapide Gagne",
         wheelDesc: "Des frais fixes sont déduits à chaque tour (gagné ou perdu), avec une difficulté progressive.",
         balanceStrip: (pts) => `💼 Solde actuel : ${pts} pts`,
+        deckWallet: (pts) => `💼 Solde : ${pts}`,
         modeStrip: (mode) => `Mode : ${mode}`,
         spinWheelBtn: "🎡 Lancer la roue du défi",
         spinFee: (fee) => `🎟️ Frais de tour : ${fee} pts par tour`,
@@ -1788,7 +1857,6 @@
     let fastSpinEnabled = localStorage.getItem("pi_arena_fast_spin") === "on";
     let lastInfoModalKey = "guide";
 
-    // محرك الصوت للألعاب (Web Audio API)
     const PiArenaAudio = {
       ctx: null,
       ensureContext() {
@@ -1863,6 +1931,21 @@
       },
       { once: true }
     );
+
+    function pulseSlotWalletBar(kind) {
+      const bar = document.getElementById("liveSlotWalletBar");
+      if (!bar) return;
+      bar.classList.remove("pulse-win", "pulse-loss");
+      void bar.offsetWidth;
+      if (kind === "win") {
+        bar.classList.add("pulse-win");
+      } else if (kind === "loss") {
+        bar.classList.add("pulse-loss");
+      }
+      setTimeout(() => {
+        bar.classList.remove("pulse-win", "pulse-loss");
+      }, 650);
+    }
 
     function formatDurationHHMMSS(ms) {
       const safeMs = Math.max(0, ms);
@@ -2266,6 +2349,7 @@
       PiArenaAudio.spinStart();
       setCurrentPoints(getCurrentPoints() - betAmount);
       syncAllUI();
+      pulseSlotWalletBar("loss");
 
       isSlotsSpinning = true;
       syncSlotsUI();
@@ -2308,6 +2392,8 @@
           if (outcome.won) {
             setCurrentPoints(getCurrentPoints() + outcome.payout);
             addCurrentEarnedTotal(Math.max(0, outcome.payout - betAmount));
+            syncAllUI();
+            pulseSlotWalletBar("win");
 
             if (outcome.winType === "jackpot") {
               PiArenaAudio.jackpot();
@@ -2402,6 +2488,7 @@
       document.getElementById("claimedSummaryText").textContent = pack.claimedBar(claimedPi.toFixed(2));
       document.getElementById("wheelBalanceText").textContent = pack.balanceStrip(currentPts);
       document.getElementById("slotsBalanceText").textContent = pack.balanceStrip(currentPts);
+      document.getElementById("deckWalletInline").textContent = pack.deckWallet(currentPts);
       document.getElementById("wheelModeText").textContent = pack.modeStrip(modeText);
       document.getElementById("slotsModeText").textContent = pack.modeStrip(modeText);
       document.getElementById("spinFeeLabel").textContent = pack.spinFee(SPIN_FEE_POINTS);

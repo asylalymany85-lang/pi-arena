@@ -122,10 +122,11 @@
     }
 
     .hero-subtitle {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: #d8b4fe;
       margin-bottom: 8px;
+      line-height: 1.5;
     }
 
     .dev-pill {
@@ -624,17 +625,6 @@
       font-weight: 700;
     }
 
-    .diff-box {
-      background: rgba(124, 58, 237, 0.14);
-      border: 1px solid rgba(168, 85, 247, 0.35);
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 0.82rem;
-      color: #e9d5ff;
-      line-height: 1.5;
-    }
-
     .footer-links-card {
       background: rgba(29, 21, 46, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -745,7 +735,7 @@
         <span class="hero-title">Pi Arena — منصة الترفيه والتحدي</span>
         <span class="dev-pill">قيد التطوير المستمر</span>
       </div>
-      <div class="hero-subtitle">ساحة تفاعلية لرواد Pi Network</div>
+      <div class="hero-subtitle">ساحة تفاعلية لرواد باي نتورك. اللعب وربح عملات باي</div>
       <p class="hero-desc">
         تجمع بين الدردشة المباشرة، وعجلة الأسئلة السريعة وتحديات السرعة، وسلوتات رهان النقاط (من 5 حتى 100 نقطة) مع جائزة كبرى مضاعفة.
       </p>
@@ -779,10 +769,6 @@
     <div class="points-bar">
       <span>🏆 رصيد الوضع الحالي (<span id="modeLabel">حقيقي</span>): <span id="activePoints">0</span> نقطة</span>
       <span>💰 مكافآت مستبدلة: <span id="claimedPi">0.00</span> Pi</span>
-    </div>
-
-    <div id="difficultyInfo" class="diff-box">
-      📊 خوارزمية الصعوبة التكيفية: المستوى 1 (أرباحك التراكمية: 0 نقطة) — مهلة السرعة القصوى: 4.5s.
     </div>
 
     <!-- عجلة الأسئلة -->
@@ -1349,10 +1335,6 @@
       const demoBtn = document.getElementById("demoModeBtn");
       realBtn.className = "mode-btn" + (gameMode === "real" ? " active-real" : "");
       demoBtn.className = "mode-btn" + (gameMode === "demo" ? " active-demo" : "");
-
-      const diff = getAdaptiveDifficulty();
-      document.getElementById("difficultyInfo").textContent =
-        `📊 خوارزمية الصعوبة: ${diff.label} (أرباحك التراكمية: ${diff.earned} نقطة) — مهلة السرعة القصوى: ${diff.fastWindow}s.`;
 
       syncWheelLockUI();
       syncSlotsUI();

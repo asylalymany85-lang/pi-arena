@@ -97,8 +97,8 @@
     }
 
     .hero-card {
-      background: linear-gradient(145deg, rgba(124, 58, 237, 0.22), rgba(29, 21, 46, 0.96));
-      border: 1px solid rgba(168, 85, 247, 0.35);
+      background: linear-gradient(145deg, rgba(124, 58, 237, 0.24), rgba(29, 21, 46, 0.97));
+      border: 1px solid rgba(168, 85, 247, 0.38);
       border-radius: 18px;
       padding: 18px;
       margin-bottom: 16px;
@@ -111,47 +111,56 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .hero-title {
-      font-size: 1.15rem;
-      font-weight: 800;
+      font-size: 1.22rem;
+      font-weight: 900;
       color: #fff;
+      letter-spacing: 0.2px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #d8b4fe;
+      margin-bottom: 8px;
     }
 
     .dev-pill {
-      background: rgba(245, 158, 11, 0.18);
+      background: rgba(245, 158, 11, 0.16);
       color: #fcd34d;
       border: 1px solid rgba(245, 158, 11, 0.4);
       font-size: 0.75rem;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-weight: 700;
     }
 
     .hero-desc {
-      font-size: 0.9rem;
-      color: #e2e8f0;
-      line-height: 1.6;
-      margin-bottom: 12px;
+      font-size: 0.91rem;
+      color: #f1f5f9;
+      line-height: 1.7;
+      margin-bottom: 14px;
     }
 
     .upcoming-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     .mini-tag {
       background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #e9d5ff;
-      font-size: 0.76rem;
-      padding: 4px 10px;
-      border-radius: 10px;
-      font-weight: 600;
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      color: #f3e8ff;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 11px;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     .mode-switcher {
@@ -733,15 +742,17 @@
   <div class="container">
     <div class="hero-card">
       <div class="hero-top">
-        <span class="hero-title">🎮 Pi Arena — ساحة الدردشة والتحديات</span>
-        <span class="dev-pill">🛠️ قيد التطوير المستمر</span>
+        <span class="hero-title">Pi Arena — منصة الترفيه والتحدي</span>
+        <span class="dev-pill">قيد التطوير المستمر</span>
       </div>
+      <div class="hero-subtitle">ساحة تفاعلية لرواد Pi Network</div>
       <p class="hero-desc">
-        مساحة تفاعلية لرواد Pi تجمع بين الدردشة وتحديات السرعة، ومع سلوتات رهان النقاط (من 5 حتى 100 نقطة) وجائزة كبرى.
+        تجمع بين الدردشة المباشرة، وتحديات السرعة، وسلوتات رهان النقاط (من 5 حتى 100 نقطة) مع جائزة كبرى مضاعفة.
       </p>
       <div class="upcoming-tags">
         <span class="mini-tag">💬 دردشة مباشرة</span>
-        <span class="mini-tag">🎰 سلوتات رهان (5 ← 100)</span>
+        <span class="mini-tag">⚡ تحديات السرعة</span>
+        <span class="mini-tag">🎰 سلوتات (5 – 100)</span>
         <span class="mini-tag">👑 جائزة كبرى (10x)</span>
       </div>
 
@@ -776,10 +787,10 @@
     <!-- عجلة الأسئلة -->
     <div class="card">
       <div class="card-head">
-        <h3>🎯 عجلة الأسئلة السريعة — الأسرع يربح!</h3>
+        <h3>🎯 عجلة الأسئلة السريعة — الأسرع يربح</h3>
         <button type="button" class="help-q-btn" onclick="openInfoModal('wheel')" title="إرشادات العجلة">؟</button>
       </div>
-      <p>يُخصم رسم ثابت لدوران العجلة عند كل لفة (سواء كسبت أو خسرت)، مع صعوبة تتصاعد كلما كسبت أكثر.</p>
+      <p>يُخصم رسم ثابت لدوران العجلة عند كل لفة (سواء فزت أو خسرت)، مع صعوبة تتصاعد كلما زادت أرباحك.</p>
 
       <div class="game-balance-strip">
         <span>💼 رصيدك الآن: <strong id="wheelGameBalance">0</strong> نقطة</span>
@@ -793,7 +804,7 @@
         </div>
         <div style="margin-top: 12px;">
           <button type="button" id="spinQuestionBtn" class="btn-gold" onclick="spinQuestionWheel()">
-            🎡 ادر العجله لسؤال التحدي
+            🎡 أدر العجلة لسؤال التحدي
           </button>
         </div>
         <div id="spinFeeLabel" class="spin-fee-pill">
@@ -902,8 +913,8 @@
         <button type="button" class="help-q-btn" onclick="openInfoModal('chat')" title="إرشادات الدردشة">؟</button>
       </div>
       <div id="chatBox" class="chat-box">
-        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> أضفنا أزرار (؟) لكل قسم عشان تعرف التعليمات والخصوصية بضغطة واحدة! ❓</div>
-        <div class="chat-msg"><strong>Noor_Pi:</strong> ترتيب مرتب وخفيف وسهل لأي لاعب يدخل لأول مرة ✨</div>
+        <div class="chat-msg"><strong>Pioneer_Yemen:</strong> أضفنا أزرار (؟) لكل قسم لتوضيح التعليمات والخصوصية بضغطة واحدة.</div>
+        <div class="chat-msg"><strong>Noor_Pi:</strong> ترتيب مرتب وواضح وسهل لأي لاعب يدخل لأول مرة.</div>
       </div>
       <div class="chat-input-row">
         <input type="text" id="chatInput" placeholder="اكتب رسالتك للرواد..." />

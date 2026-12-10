@@ -507,7 +507,7 @@
       line-height: 1.5;
     }
 
-    /* تصميم السلوتات المستوحى من الصورة */
+    /* تصميم السلوتات مطابق لجدول المضاعفات في الصورة */
     .arcade-slots-shell {
       background: linear-gradient(180deg, #4c1d95 0%, #2e1065 45%, #1e1b4b 100%);
       border: 3px solid #cbd5e1;
@@ -524,18 +524,18 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 5px;
-      background: rgba(15, 10, 30, 0.72);
-      border: 1.5px solid rgba(216, 180, 254, 0.45);
+      background: rgba(15, 10, 30, 0.82);
+      border: 1.5px solid rgba(216, 180, 254, 0.5);
       border-radius: 12px;
       padding: 7px;
       margin-bottom: 10px;
     }
 
     .paytable-cell {
-      background: rgba(59, 7, 100, 0.65);
-      border: 1px solid rgba(192, 132, 252, 0.25);
+      background: rgba(59, 7, 100, 0.72);
+      border: 1px solid rgba(192, 132, 252, 0.3);
       border-radius: 8px;
-      padding: 4px 6px;
+      padding: 5px 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -543,6 +543,18 @@
       font-size: 0.72rem;
       font-weight: 800;
       color: #f8fafc;
+    }
+
+    .paytable-cell.jackpot-cell {
+      background: linear-gradient(135deg, rgba(180, 83, 9, 0.65), rgba(120, 53, 15, 0.85));
+      border-color: rgba(251, 191, 36, 0.65);
+    }
+
+    .paytable-777 {
+      color: #fb923c;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-shadow: 0 1px 2px #000;
     }
 
     .paytable-mult {
@@ -573,7 +585,7 @@
       );
       border: 2px solid #9333ea;
       border-radius: 12px;
-      height: 112px;
+      height: 118px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -585,33 +597,69 @@
     }
 
     .reel-ghost {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       opacity: 0.34;
-      filter: blur(0.4px);
+      filter: blur(0.35px);
       line-height: 1;
       user-select: none;
     }
 
     .reel-main {
-      font-size: 2.25rem;
+      font-size: 2.2rem;
       line-height: 1.05;
       color: #0f172a;
       font-weight: 900;
       text-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
       z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .bar-token {
+    .sym-777 {
+      background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+    }
+
+    .bar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      align-items: center;
+    }
+
+    .bar-chip {
       display: inline-block;
-      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
       color: #ffffff;
-      border: 1.5px solid #bfdbfe;
-      border-radius: 6px;
-      padding: 2px 7px;
-      font-size: 0.85rem;
+      border-radius: 4px;
+      padding: 1px 7px;
+      font-size: 0.72rem;
       font-weight: 900;
       letter-spacing: 0.6px;
-      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.3);
+      line-height: 1.15;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35);
+    }
+
+    .bar-chip.blue {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      border: 1px solid #bae6fd;
+    }
+
+    .bar-chip.green {
+      background: linear-gradient(180deg, #4ade80 0%, #15803d 100%);
+      border: 1px solid #bbf7d0;
+    }
+
+    .bar-chip.red {
+      background: linear-gradient(180deg, #f87171 0%, #b91c1c 100%);
+      border: 1px solid #fecaca;
     }
 
     .jackpot-note {
@@ -993,14 +1041,14 @@
       </div>
       <div id="heroSubtitle" class="hero-subtitle">ساحة تفاعلية لرواد باي نتورك. اللعب وربح عملات باي</div>
       <p id="heroDesc" class="hero-desc">
-        تجمع بين الدردشة المباشرة، وعجلة الأسئلة السريعة وتحديات السرعة، وسلوتات رهان النقاط (من 5 حتى 100 نقطة) مع جائزة كبرى مضاعفة.
+        تجمع بين الدردشة المباشرة، وعجلة الأسئلة السريعة وتحديات السرعة، وسلوتات رهان النقاط (من 5 حتى 100 نقطة) مع جائزة كبرى 70x.
       </p>
       <div class="upcoming-tags">
         <span id="tagChat" class="mini-tag">💬 دردشة مباشرة</span>
         <span id="tagWheel" class="mini-tag">🎡 عجلة الأسئلة السريعة</span>
         <span id="tagSpeed" class="mini-tag">⚡ تحديات السرعة</span>
         <span id="tagSlots" class="mini-tag">🎰 سلوتات (5 – 100)</span>
-        <span id="tagJackpot" class="mini-tag">👑 جائزة كبرى (10x)</span>
+        <span id="tagJackpot" class="mini-tag">777 جائزة كبرى (70x)</span>
       </div>
 
       <div class="mode-switcher">
@@ -1070,13 +1118,13 @@
       </div>
     </div>
 
-    <!-- سلوتات رهان النقاط (تصميم مستوحى من الصورة) -->
+    <!-- سلوتات رهان النقاط (مضاعفات مطابقة للصورة وجائزة كبرى 70x) -->
     <div class="card">
       <div class="card-head">
         <h3 id="slotsTitle">🎰 سلوتات رهان النقاط (من 5 حتى 100 نقطة)</h3>
         <button type="button" class="help-q-btn" onclick="openInfoModal('slots')" title="Slots Guide">؟</button>
       </div>
-      <p id="slotsDesc">ابدأ برهان 5 نقاط واضغط (+) لرفع الرهان (10 ← 25 ← 50 ← 100). تطابق 3 رموز يمنح 3x، ورمزان يمنحان 1.5x.</p>
+      <p id="slotsDesc">اضبط الرهان عبر (− / +) من 5 حتى 100 نقطة. المضاعفات تبدأ من x4.5 وتصل إلى الجائزة الكبرى 777 بقيمة x70.</p>
 
       <div class="game-balance-strip">
         <span id="slotsBalanceText">💼 رصيدك الآن: 0 نقطة</span>
@@ -1085,38 +1133,26 @@
 
       <div class="arcade-slots-shell">
         <div class="paytable-strip">
-          <div class="paytable-cell"><span>777</span><span class="paytable-mult">3x</span></div>
-          <div class="paytable-cell"><span>BAR×3</span><span class="paytable-mult">3x</span></div>
-          <div class="paytable-cell"><span>BAR×2</span><span class="paytable-mult">3x</span></div>
-          <div class="paytable-cell"><span>🔔🔔🔔</span><span class="paytable-mult">3x</span></div>
-          <div class="paytable-cell"><span>🍇🍇🍇</span><span class="paytable-mult">3x</span></div>
-          <div class="paytable-cell"><span>🍊🍊🍊</span><span class="paytable-mult">3x</span></div>
-          <div class="paytable-cell"><span>🍒🍒🍒</span><span class="paytable-mult">3x</span></div>
-          <div class="paytable-cell"><span>2×</span><span class="paytable-mult">1.5x</span></div>
-          <div class="paytable-cell"><span>👑×3</span><span class="paytable-mult">10x</span></div>
+          <div class="paytable-cell jackpot-cell"><span class="paytable-777">777</span><span class="paytable-mult">x70</span></div>
+          <div class="paytable-cell"><span>BAR×3</span><span class="paytable-mult">x20</span></div>
+          <div class="paytable-cell"><span>BAR×2</span><span class="paytable-mult">x15</span></div>
+          <div class="paytable-cell"><span>BAR×1</span><span class="paytable-mult">x12</span></div>
+          <div class="paytable-cell"><span>🔔🔔🔔</span><span class="paytable-mult">x10</span></div>
+          <div class="paytable-cell"><span>🍇🍇🍇</span><span class="paytable-mult">x7</span></div>
+          <div class="paytable-cell"><span>🍊🍊🍊</span><span class="paytable-mult">x6</span></div>
+          <div class="paytable-cell"><span>🍒🍒🍒</span><span class="paytable-mult">x5</span></div>
+          <div class="paytable-cell"><span>MIX BAR</span><span class="paytable-mult">x4.5</span></div>
         </div>
 
         <div class="slots-board">
-          <div id="reel1" class="slot-reel">
-            <span class="reel-ghost">🍇</span>
-            <span class="reel-main">🍒</span>
-            <span class="reel-ghost">🍊</span>
-          </div>
-          <div id="reel2" class="slot-reel">
-            <span class="reel-ghost">🍇</span>
-            <span class="reel-main">🍊</span>
-            <span class="reel-ghost">🔔</span>
-          </div>
-          <div id="reel3" class="slot-reel">
-            <span class="reel-ghost">🍒</span>
-            <span class="reel-main"><span class="bar-token">BAR</span></span>
-            <span class="reel-ghost"><span class="bar-token">BAR</span></span>
-          </div>
+          <div id="reel1" class="slot-reel"></div>
+          <div id="reel2" class="slot-reel"></div>
+          <div id="reel3" class="slot-reel"></div>
         </div>
       </div>
 
       <div id="jackpotNote" class="jackpot-note">
-        👑 <strong>الجائزة الكبرى (👑 👑 👑):</strong> مضاعف <strong>10x</strong> من رهانك الحالي عند اجتماع التاج الثلاثي.
+        🔥 <strong>الجائزة الكبرى (777):</strong> مضاعف <strong>70x</strong> من رهانك الحالي عند اجتماع ثلاثة رموز <strong>777</strong>.
       </div>
 
       <div class="arcade-deck">
@@ -1138,7 +1174,7 @@
 
       <div id="slotsLockBanner" class="lock-banner" style="display: none;"></div>
       <div id="slotsLog" class="pay-log">
-        جاهز للعب — اختر رهانك وابدأ اللفة.
+        جاهز للعب — اختر رهانك واضغط SPIN.
       </div>
     </div>
 
@@ -1271,9 +1307,21 @@
     const POINTS_PER_ONE_PI = 50000;
 
     const BET_LADDER = [5, 10, 25, 50, 100];
-    const REGULAR_SYMBOLS = ["🍒", "🍊", "🍇", "🔔", "BAR", "777"];
-    const JACKPOT_SYMBOL = "👑";
-    const JACKPOT_PROBABILITY = 0.005;
+
+    // الرموز والأوزان والمضاعفات مطابقة للصورة (777 = x70 جائزة كبرى)
+    const SLOT_SYMBOLS_CONFIG = [
+      { id: "CHERRY", label: "🍒", weight: 28, mult: 5 },
+      { id: "ORANGE", label: "🍊", weight: 24, mult: 6 },
+      { id: "GRAPE", label: "🍇", weight: 20, mult: 7 },
+      { id: "BELL", label: "🔔", weight: 14, mult: 10 },
+      { id: "BAR1", label: "BAR×1", weight: 7, mult: 12, isBar: true },
+      { id: "BAR2", label: "BAR×2", weight: 4.5, mult: 15, isBar: true },
+      { id: "BAR3", label: "BAR×3", weight: 2.0, mult: 20, isBar: true },
+      { id: "777", label: "777", weight: 0.5, mult: 70, isJackpot: true }
+    ];
+
+    const ALL_SYMBOL_IDS = SLOT_SYMBOLS_CONFIG.map(s => s.id);
+    const SYMBOL_MAP = Object.fromEntries(SLOT_SYMBOLS_CONFIG.map(s => [s.id, s]));
 
     const UI_TEXT = {
       ar: {
@@ -1285,12 +1333,12 @@
         heroTitle: "Pi Arena — منصة الترفيه والتحدي",
         devPill: "قيد التطوير المستمر",
         heroSubtitle: "ساحة تفاعلية لرواد باي نتورك. اللعب وربح عملات باي",
-        heroDesc: "تجمع بين الدردشة المباشرة، وعجلة الأسئلة السريعة وتحديات السرعة، وسلوتات رهان النقاط (من 5 حتى 100 نقطة) مع جائزة كبرى مضاعفة.",
+        heroDesc: "تجمع بين الدردشة المباشرة، وعجلة الأسئلة السريعة وتحديات السرعة، وسلوتات رهان النقاط (من 5 حتى 100 نقطة) مع جائزة كبرى 70x.",
         tagChat: "💬 دردشة مباشرة",
         tagWheel: "🎡 عجلة الأسئلة السريعة",
         tagSpeed: "⚡ تحديات السرعة",
         tagSlots: "🎰 سلوتات (5 – 100)",
-        tagJackpot: "👑 جائزة كبرى (10x)",
+        tagJackpot: "777 جائزة كبرى (70x)",
         realMode: "💎 اللعب الحقيقي",
         demoMode: "🧪 اللعب التجريبي",
         modeRealShort: "حقيقي",
@@ -1309,10 +1357,10 @@
         wheelLockDemo: (fee) => `🔒 رصيدك التجريبي أقل من رسم الدوران (${fee} نقاط).`,
         qCategoryDefault: "التصنيف: —",
         qTimer: (sec) => `⏱️ الوقت: ${sec} ثانية`,
-        qReward: (pts) => `🎁 الجائزة الأساسية: +${pts} نقطة`,
+        qReward: (pts) => `🎁 الجائزة الأساسية: +35 نقطة`,
         slotsTitle: "🎰 سلوتات رهان النقاط (من 5 حتى 100 نقطة)",
-        slotsDesc: "ابدأ برهان 5 نقاط واضغط (+) لرفع الرهان (10 ← 25 ← 50 ← 100). تطابق 3 رموز يمنح 3x، ورمزان يمنحان 1.5x.",
-        jackpotNote: "👑 <strong>الجائزة الكبرى (👑 👑 👑):</strong> مضاعف <strong>10x</strong> من رهانك الحالي عند اجتماع التاج الثلاثي.",
+        slotsDesc: "اضبط الرهان عبر (− / +) من 5 حتى 100 نقطة. المضاعفات تبدأ من x4.5 وتصل إلى الجائزة الكبرى 777 بقيمة x70.",
+        jackpotNote: "🔥 <strong>الجائزة الكبرى (777):</strong> مضاعف <strong>70x</strong> من رهانك الحالي عند اجتماع ثلاثة رموز <strong>777</strong>.",
         betReset: "بداية (5)",
         slotsLockReal: (pts, bet) => `🔒 رصيدك الحقيقي (${pts}) أقل من الرهان المحدد (${bet} نقطة) — اشحن أولاً أو قلل الرهان.`,
         slotsLockDemo: (pts, bet) => `🔒 رصيدك التجريبي (${pts}) أقل من الرهان المحدد (${bet} نقطة).`,
@@ -1358,12 +1406,12 @@
         heroTitle: "Pi Arena — Entertainment & Challenge Hub",
         devPill: "Continuous Development",
         heroSubtitle: "Interactive arena for Pi Network Pioneers. Play and earn Pi coins",
-        heroDesc: "Combines live chat, fast trivia wheel & speed challenges, and point betting slots (5 to 100 points) with a 10x jackpot.",
+        heroDesc: "Combines live chat, fast trivia wheel & speed challenges, and point betting slots (5 to 100 points) with a 70x jackpot.",
         tagChat: "💬 Live Chat",
         tagWheel: "🎡 Fast Trivia Wheel",
         tagSpeed: "⚡ Speed Challenges",
         tagSlots: "🎰 Slots (5 – 100)",
-        tagJackpot: "👑 Jackpot (10x)",
+        tagJackpot: "777 Jackpot (70x)",
         realMode: "💎 Real Play",
         demoMode: "🧪 Demo Play",
         modeRealShort: "Real",
@@ -1384,8 +1432,8 @@
         qTimer: (sec) => `⏱️ Time: ${sec}s`,
         qReward: (pts) => `🎁 Base Reward: +${pts} pts`,
         slotsTitle: "🎰 Point Betting Slots (5 to 100 pts)",
-        slotsDesc: "Start at 5 pts and use (− / +) to adjust your bet (5 to 100). 3 matches = 3x, 2 matches = 1.5x.",
-        jackpotNote: "👑 <strong>Grand Jackpot (👑 👑 👑):</strong> <strong>10x</strong> multiplier on your current bet when three crowns align.",
+        slotsDesc: "Adjust your bet via (− / +) from 5 to 100 pts. Multipliers start at x4.5 up to the 777 Grand Jackpot at x70.",
+        jackpotNote: "🔥 <strong>Grand Jackpot (777):</strong> <strong>70x</strong> multiplier on your current bet when three <strong>777</strong> symbols align.",
         betReset: "Start (5)",
         slotsLockReal: (pts, bet) => `🔒 Real balance (${pts}) is lower than current bet (${bet} pts) — top up or lower bet.`,
         slotsLockDemo: (pts, bet) => `🔒 Demo balance (${pts}) is lower than current bet (${bet} pts).`,
@@ -1431,12 +1479,12 @@
         heroTitle: "Pi Arena — Espace Divertissement & Défis",
         devPill: "En développement continu",
         heroSubtitle: "Arène interactive pour les Pionniers Pi Network. Jouez et gagnez des Pi",
-        heroDesc: "Réunit chat en direct, roue quiz rapide & défis de vitesse, et machines à sous (5 à 100 pts) avec jackpot 10x.",
+        heroDesc: "Réunit chat en direct, roue quiz rapide & défis de vitesse, et machines à sous (5 à 100 pts) avec jackpot 70x.",
         tagChat: "💬 Chat direct",
         tagWheel: "🎡 Roue Quiz Rapide",
         tagSpeed: "⚡ Défis Vitesse",
         tagSlots: "🎰 Slots (5 – 100)",
-        tagJackpot: "👑 Jackpot (10x)",
+        tagJackpot: "777 Jackpot (70x)",
         realMode: "💎 Mode Réel",
         demoMode: "🧪 Mode Démo",
         modeRealShort: "Réel",
@@ -1457,8 +1505,8 @@
         qTimer: (sec) => `⏱️ Temps : ${sec}s`,
         qReward: (pts) => `🎁 Gain de base : +${pts} pts`,
         slotsTitle: "🎰 Machines à Sous (5 à 100 pts)",
-        slotsDesc: "Commencez à 5 pts et utilisez (− / +) pour ajuster la mise (5 à 100). 3 identiques = 3x, 2 = 1.5x.",
-        jackpotNote: "👑 <strong>Grand Jackpot (👑 👑 👑) :</strong> multiplicateur <strong>10x</strong> sur votre mise actuelle avec trois couronnes.",
+        slotsDesc: "Ajustez votre mise via (− / +) de 5 à 100 pts. Multiplicateurs de x4.5 jusqu'au Grand Jackpot 777 à x70.",
+        jackpotNote: "🔥 <strong>Grand Jackpot (777) :</strong> multiplicateur <strong>70x</strong> sur votre mise avec trois symboles <strong>777</strong>.",
         betReset: "Début (5)",
         slotsLockReal: (pts, bet) => `🔒 Solde Réel (${pts}) insuffisant pour la mise (${bet} pts) — rechargez ou baissez la mise.`,
         slotsLockDemo: (pts, bet) => `🔒 Solde Démo (${pts}) insuffisant pour la mise (${bet} pts).`,
@@ -1511,13 +1559,14 @@
           `
         },
         slots: {
-          title: "🎰 إرشادات سلوتات رهان النقاط",
+          title: "🎰 إرشادات وجدول مضاعفات السلوتات",
           html: `
-            <p>تتيح السلوتات تحديد قيمة الرهان وإدارة الجولة قبل بدء الدوران:</p>
+            <p>تُحتسب الأرباح عند تطابق ثلاثة رموز على خط الوسط وفق الجدول التالي:</p>
             <ul>
-              <li>يبدأ الرهان من <strong>5 نقاط</strong> ويمكن تعديله عبر (<strong>− / +</strong>) حتى حد أقصى <strong>100 نقطة</strong>، أو إعادته إلى <strong>بداية (5)</strong>.</li>
-              <li>تُحتسب الجوائز وفق تطابق الرموز: <strong>1.5x</strong> لتطابق رمزين، و<strong>3x</strong> لتطابق ثلاثة رموز.</li>
-              <li>يمنح اجتماع التاج الثلاثي (<strong>👑 👑 👑</strong>) الجائزة الكبرى بمضاعف <strong>10x</strong> من قيمة الرهان الحالي.</li>
+              <li><strong>777 (الجائزة الكبرى):</strong> مضاعف <strong>70x</strong> من قيمة الرهان الحالي.</li>
+              <li><strong>BAR × 3:</strong> مضاعف <strong>20x</strong> | <strong>BAR × 2:</strong> مضاعف <strong>15x</strong> | <strong>BAR × 1:</strong> مضاعف <strong>12x</strong>.</li>
+              <li><strong>🔔 🔔 🔔:</strong> <strong>10x</strong> | <strong>🍇 🍇 🍇:</strong> <strong>7x</strong> | <strong>🍊 🍊 🍊:</strong> <strong>6x</strong> | <strong>🍒 🍒 🍒:</strong> <strong>5x</strong>.</li>
+              <li><strong>مزيج BAR الثلاثي المختلف:</strong> مضاعف <strong>4.5x</strong>.</li>
             </ul>
           `
         },
@@ -1588,13 +1637,14 @@
           `
         },
         slots: {
-          title: "🎰 Point Betting Slots Guide",
+          title: "🎰 Slots Paytable Guide",
           html: `
-            <p>Adjust your stake and manage rounds easily before spinning:</p>
+            <p>Wins trigger when three matching symbols align on the center line:</p>
             <ul>
-              <li>Bets start at <strong>5 points</strong> and adjust via (<strong>− / +</strong>) up to <strong>100 points</strong>, or reset via <strong>Start (5)</strong>.</li>
-              <li>Payouts: <strong>1.5x</strong> for two matching symbols, and <strong>3x</strong> for three matching symbols.</li>
-              <li>Three crowns (<strong>👑 👑 👑</strong>) award the Grand Jackpot at <strong>10x</strong> your current bet.</li>
+              <li><strong>777 (Grand Jackpot):</strong> <strong>70x</strong> your current bet.</li>
+              <li><strong>BAR × 3:</strong> <strong>20x</strong> | <strong>BAR × 2:</strong> <strong>15x</strong> | <strong>BAR × 1:</strong> <strong>12x</strong>.</li>
+              <li><strong>🔔 🔔 🔔:</strong> <strong>10x</strong> | <strong>🍇 🍇 🍇:</strong> <strong>7x</strong> | <strong>🍊 🍊 🍊:</strong> <strong>6x</strong> | <strong>🍒 🍒 🍒:</strong> <strong>5x</strong>.</li>
+              <li><strong>Any 3 Mixed BARs:</strong> <strong>4.5x</strong> multiplier.</li>
             </ul>
           `
         },
@@ -1663,12 +1713,13 @@
           `
         },
         slots: {
-          title: "🎰 Guide Machines à Sous",
+          title: "🎰 Table des Gains Machines à Sous",
           html: `
             <ul>
-              <li>Mise de départ à <strong>5 points</strong>, réglable via (<strong>− / +</strong>) jusqu'à <strong>100 points</strong>, ou réinitialisable via <strong>Début (5)</strong>.</li>
-              <li>Gains : <strong>1.5x</strong> pour 2 symboles identiques et <strong>3x</strong> pour 3 symboles identiques.</li>
-              <li>Trois couronnes (<strong>👑 👑 👑</strong>) déclenchent le Jackpot à <strong>10x</strong> la mise.</li>
+              <li><strong>777 (Grand Jackpot) :</strong> <strong>70x</strong> votre mise actuelle.</li>
+              <li><strong>BAR × 3 :</strong> <strong>20x</strong> | <strong>BAR × 2 :</strong> <strong>15x</strong> | <strong>BAR × 1 :</strong> <strong>12x</strong>.</li>
+              <li><strong>🔔 🔔 🔔 :</strong> <strong>10x</strong> | <strong>🍇 🍇 🍇 :</strong> <strong>7x</strong> | <strong>🍊 🍊 🍊 :</strong> <strong>6x</strong> | <strong>🍒 🍒 🍒 :</strong> <strong>5x</strong>.</li>
+              <li><strong>Combinaison mixte de 3 BAR :</strong> <strong>4.5x</strong>.</li>
             </ul>
           `
         },
@@ -2006,28 +2057,85 @@
       syncSlotsUI();
     }
 
-    function renderSymbolMarkup(sym) {
-      if (sym === "BAR") {
-        return `<span class="bar-token">BAR</span>`;
+    function renderSymbolMarkup(symId) {
+      if (symId === "777") {
+        return `<span class="sym-777">777</span>`;
       }
-      return sym;
+      if (symId === "BAR1") {
+        return `<div class="bar-stack"><span class="bar-chip red">BAR</span></div>`;
+      }
+      if (symId === "BAR2") {
+        return `<div class="bar-stack"><span class="bar-chip green">BAR</span><span class="bar-chip green">BAR</span></div>`;
+      }
+      if (symId === "BAR3") {
+        return `<div class="bar-stack"><span class="bar-chip blue">BAR</span><span class="bar-chip blue">BAR</span><span class="bar-chip blue">BAR</span></div>`;
+      }
+      const item = SYMBOL_MAP[symId];
+      return item ? item.label : symId;
     }
 
-    function setReelVisual(reelEl, sym) {
-      const pool = [...REGULAR_SYMBOLS, JACKPOT_SYMBOL];
-      const idx = pool.indexOf(sym);
-      const topSym = pool[(idx + pool.length - 1) % pool.length];
-      const botSym = pool[(idx + 1) % pool.length];
+    function setReelVisual(reelEl, symId) {
+      const idx = ALL_SYMBOL_IDS.indexOf(symId);
+      const topSym = ALL_SYMBOL_IDS[(idx + ALL_SYMBOL_IDS.length - 1) % ALL_SYMBOL_IDS.length];
+      const botSym = ALL_SYMBOL_IDS[(idx + 1) % ALL_SYMBOL_IDS.length];
 
       reelEl.innerHTML = `
         <span class="reel-ghost">${renderSymbolMarkup(topSym)}</span>
-        <span class="reel-main">${renderSymbolMarkup(sym)}</span>
+        <span class="reel-main">${renderSymbolMarkup(symId)}</span>
         <span class="reel-ghost">${renderSymbolMarkup(botSym)}</span>
       `;
     }
 
-    function formatPlainSymbol(sym) {
-      return sym === "BAR" ? "BAR" : sym;
+    function formatPlainSymbol(symId) {
+      const item = SYMBOL_MAP[symId];
+      return item ? item.label : symId;
+    }
+
+    function pickWeightedSymbolId() {
+      const totalWeight = SLOT_SYMBOLS_CONFIG.reduce((sum, s) => sum + s.weight, 0);
+      let r = Math.random() * totalWeight;
+      for (const sym of SLOT_SYMBOLS_CONFIG) {
+        if (r < sym.weight) return sym.id;
+        r -= sym.weight;
+      }
+      return "CHERRY";
+    }
+
+    function evaluateSlotsOutcome(reels, betAmount) {
+      const [s1, s2, s3] = reels;
+
+      if (s1 === s2 && s2 === s3) {
+        const cfg = SYMBOL_MAP[s1];
+        const mult = cfg ? cfg.mult : 5;
+        const payout = Math.round(betAmount * mult);
+        return {
+          won: true,
+          isJackpot: Boolean(cfg?.isJackpot),
+          mult,
+          payout
+        };
+      }
+
+      const c1 = SYMBOL_MAP[s1];
+      const c2 = SYMBOL_MAP[s2];
+      const c3 = SYMBOL_MAP[s3];
+      if (c1?.isBar && c2?.isBar && c3?.isBar) {
+        const mult = 4.5;
+        const payout = Math.round(betAmount * mult);
+        return {
+          won: true,
+          isJackpot: false,
+          mult,
+          payout
+        };
+      }
+
+      return {
+        won: false,
+        isJackpot: false,
+        mult: 0,
+        payout: 0
+      };
     }
 
     function syncSlotsUI() {
@@ -2057,28 +2165,6 @@
       }
     }
 
-    function generateSlotOutcome() {
-      if (Math.random() < JACKPOT_PROBABILITY) {
-        return {
-          reels: [JACKPOT_SYMBOL, JACKPOT_SYMBOL, JACKPOT_SYMBOL],
-          outcome: "jackpot"
-        };
-      }
-
-      let s1 = REGULAR_SYMBOLS[Math.floor(Math.random() * REGULAR_SYMBOLS.length)];
-      let s2 = REGULAR_SYMBOLS[Math.floor(Math.random() * REGULAR_SYMBOLS.length)];
-      let s3 = REGULAR_SYMBOLS[Math.floor(Math.random() * REGULAR_SYMBOLS.length)];
-
-      if (s1 === JACKPOT_SYMBOL) s1 = "🍒";
-      if (s2 === JACKPOT_SYMBOL) s2 = "🍊";
-      if (s3 === JACKPOT_SYMBOL) s3 = "BAR";
-
-      return {
-        reels: [s1, s2, s3],
-        outcome: "normal"
-      };
-    }
-
     function spinSlotsGame() {
       if (isSlotsSpinning) return;
       const betAmount = getCurrentBet();
@@ -2100,7 +2186,6 @@
       const reel3 = document.getElementById("reel3");
       const logEl = document.getElementById("slotsLog");
 
-      const visualPool = [...REGULAR_SYMBOLS, JACKPOT_SYMBOL];
       logEl.textContent = `🎰 (${betAmount})...`;
 
       const stepDelay = fastSpinEnabled ? 45 : 95;
@@ -2108,41 +2193,39 @@
 
       let ticks = 0;
       const anim = setInterval(() => {
-        setReelVisual(reel1, visualPool[Math.floor(Math.random() * visualPool.length)]);
-        setReelVisual(reel2, visualPool[Math.floor(Math.random() * visualPool.length)]);
-        setReelVisual(reel3, visualPool[Math.floor(Math.random() * visualPool.length)]);
+        setReelVisual(reel1, ALL_SYMBOL_IDS[Math.floor(Math.random() * ALL_SYMBOL_IDS.length)]);
+        setReelVisual(reel2, ALL_SYMBOL_IDS[Math.floor(Math.random() * ALL_SYMBOL_IDS.length)]);
+        setReelVisual(reel3, ALL_SYMBOL_IDS[Math.floor(Math.random() * ALL_SYMBOL_IDS.length)]);
         ticks += 1;
 
         if (ticks >= maxTicks) {
           clearInterval(anim);
 
-          const result = generateSlotOutcome();
-          const [s1, s2, s3] = result.reels;
+          const finalReels = [
+            pickWeightedSymbolId(),
+            pickWeightedSymbolId(),
+            pickWeightedSymbolId()
+          ];
+          const [s1, s2, s3] = finalReels;
 
           setReelVisual(reel1, s1);
           setReelVisual(reel2, s2);
           setReelVisual(reel3, s3);
 
-          const labelCombo = `[${formatPlainSymbol(s1)} ${formatPlainSymbol(s2)} ${formatPlainSymbol(s3)}]`;
+          const outcome = evaluateSlotsOutcome(finalReels, betAmount);
+          const labelCombo = `[${formatPlainSymbol(s1)} | ${formatPlainSymbol(s2)} | ${formatPlainSymbol(s3)}]`;
 
-          if (result.outcome === "jackpot") {
-            const payout = betAmount * 10;
-            setCurrentPoints(getCurrentPoints() + payout);
-            addCurrentEarnedTotal(payout - betAmount);
-            playTone(880, 220);
-            logEl.textContent = `👑🔥 10x (+${payout}) ${labelCombo}`;
-          } else if (s1 === s2 && s2 === s3) {
-            const payout = betAmount * 3;
-            setCurrentPoints(getCurrentPoints() + payout);
-            addCurrentEarnedTotal(payout - betAmount);
-            playTone(740, 150);
-            logEl.textContent = `🎉 3x (+${payout}) ${labelCombo}`;
-          } else if (s1 === s2 || s2 === s3 || s1 === s3) {
-            const payout = Math.round(betAmount * 1.5);
-            setCurrentPoints(getCurrentPoints() + payout);
-            addCurrentEarnedTotal(Math.max(0, payout - betAmount));
-            playTone(620, 110);
-            logEl.textContent = `✨ 1.5x (+${payout}) ${labelCombo}`;
+          if (outcome.won) {
+            setCurrentPoints(getCurrentPoints() + outcome.payout);
+            addCurrentEarnedTotal(Math.max(0, outcome.payout - betAmount));
+
+            if (outcome.isJackpot) {
+              playTone(920, 240);
+              logEl.textContent = `🔥777🔥 x${outcome.mult} (+${outcome.payout}) ${labelCombo}`;
+            } else {
+              playTone(720, 140);
+              logEl.textContent = `🎉 x${outcome.mult} (+${outcome.payout}) ${labelCombo}`;
+            }
           } else {
             playTone(260, 120);
             logEl.textContent = `❌ -${betAmount} ${labelCombo}`;
@@ -2823,9 +2906,9 @@
     }
 
     window.addEventListener("load", () => {
-      setReelVisual(document.getElementById("reel1"), "🍒");
-      setReelVisual(document.getElementById("reel2"), "🍊");
-      setReelVisual(document.getElementById("reel3"), "BAR");
+      setReelVisual(document.getElementById("reel1"), "CHERRY");
+      setReelVisual(document.getElementById("reel2"), "ORANGE");
+      setReelVisual(document.getElementById("reel3"), "BAR2");
       setLanguage(currentLang);
       setInterval(refreshLiveTimers, 1000);
       setTimeout(() => {

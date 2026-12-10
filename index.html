@@ -507,7 +507,6 @@
       line-height: 1.5;
     }
 
-    /* تصميم السلوتات مطابق لجدول المضاعفات في الصورة */
     .arcade-slots-shell {
       background: linear-gradient(180deg, #4c1d95 0%, #2e1065 45%, #1e1b4b 100%);
       border: 3px solid #cbd5e1;
@@ -522,7 +521,7 @@
 
     .paytable-strip {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 5px;
       background: rgba(15, 10, 30, 0.82);
       border: 1.5px solid rgba(216, 180, 254, 0.5);
@@ -535,12 +534,12 @@
       background: rgba(59, 7, 100, 0.72);
       border: 1px solid rgba(192, 132, 252, 0.3);
       border-radius: 8px;
-      padding: 5px 6px;
+      padding: 5px 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 4px;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
       color: #f8fafc;
     }
@@ -548,6 +547,11 @@
     .paytable-cell.jackpot-cell {
       background: linear-gradient(135deg, rgba(180, 83, 9, 0.65), rgba(120, 53, 15, 0.85));
       border-color: rgba(251, 191, 36, 0.65);
+    }
+
+    .paytable-cell.pair-cell {
+      background: linear-gradient(135deg, rgba(5, 150, 105, 0.48), rgba(6, 95, 70, 0.72));
+      border-color: rgba(52, 211, 153, 0.55);
     }
 
     .paytable-777 {
@@ -1118,13 +1122,13 @@
       </div>
     </div>
 
-    <!-- سلوتات رهان النقاط (مضاعفات مطابقة للصورة وجائزة كبرى 70x) -->
+    <!-- سلوتات رهان النقاط -->
     <div class="card">
       <div class="card-head">
         <h3 id="slotsTitle">🎰 سلوتات رهان النقاط (من 5 حتى 100 نقطة)</h3>
         <button type="button" class="help-q-btn" onclick="openInfoModal('slots')" title="Slots Guide">؟</button>
       </div>
-      <p id="slotsDesc">اضبط الرهان عبر (− / +) من 5 حتى 100 نقطة. المضاعفات تبدأ من x4.5 وتصل إلى الجائزة الكبرى 777 بقيمة x70.</p>
+      <p id="slotsDesc">اضبط الرهان عبر (− / +) من 5 حتى 100 نقطة. تطابق شكلين يمنحك x1.5 وتطابق 3 أشكال يصل إلى الجائزة الكبرى 777 بقيمة x70.</p>
 
       <div class="game-balance-strip">
         <span id="slotsBalanceText">💼 رصيدك الآن: 0 نقطة</span>
@@ -1142,6 +1146,7 @@
           <div class="paytable-cell"><span>🍊🍊🍊</span><span class="paytable-mult">x6</span></div>
           <div class="paytable-cell"><span>🍒🍒🍒</span><span class="paytable-mult">x5</span></div>
           <div class="paytable-cell"><span>MIX BAR</span><span class="paytable-mult">x4.5</span></div>
+          <div class="paytable-cell pair-cell"><span id="pairPayLabel">2× شكلين</span><span class="paytable-mult">x1.5</span></div>
         </div>
 
         <div class="slots-board">
@@ -1152,7 +1157,7 @@
       </div>
 
       <div id="jackpotNote" class="jackpot-note">
-        🔥 <strong>الجائزة الكبرى (777):</strong> مضاعف <strong>70x</strong> من رهانك الحالي عند اجتماع ثلاثة رموز <strong>777</strong>.
+        🔥 <strong>الجائزة الكبرى (777):</strong> مضاعف <strong>70x</strong> عند تطابق ثلاثة رموز <strong>777</strong> — وتطابق أي <strong>شكلين</strong> يمنح <strong>1.5x</strong>.
       </div>
 
       <div class="arcade-deck">
@@ -1308,7 +1313,6 @@
 
     const BET_LADDER = [5, 10, 25, 50, 100];
 
-    // الرموز والأوزان والمضاعفات مطابقة للصورة (777 = x70 جائزة كبرى)
     const SLOT_SYMBOLS_CONFIG = [
       { id: "CHERRY", label: "🍒", weight: 28, mult: 5 },
       { id: "ORANGE", label: "🍊", weight: 24, mult: 6 },
@@ -1359,8 +1363,9 @@
         qTimer: (sec) => `⏱️ الوقت: ${sec} ثانية`,
         qReward: (pts) => `🎁 الجائزة الأساسية: +35 نقطة`,
         slotsTitle: "🎰 سلوتات رهان النقاط (من 5 حتى 100 نقطة)",
-        slotsDesc: "اضبط الرهان عبر (− / +) من 5 حتى 100 نقطة. المضاعفات تبدأ من x4.5 وتصل إلى الجائزة الكبرى 777 بقيمة x70.",
-        jackpotNote: "🔥 <strong>الجائزة الكبرى (777):</strong> مضاعف <strong>70x</strong> من رهانك الحالي عند اجتماع ثلاثة رموز <strong>777</strong>.",
+        slotsDesc: "اضبط الرهان عبر (− / +) من 5 حتى 100 نقطة. تطابق شكلين يمنحك x1.5 وتطابق 3 أشكال يصل إلى الجائزة الكبرى 777 بقيمة x70.",
+        pairPayLabel: "2× شكلين",
+        jackpotNote: "🔥 <strong>الجائزة الكبرى (777):</strong> مضاعف <strong>70x</strong> عند تطابق ثلاثة رموز <strong>777</strong> — وتطابق أي <strong>شكلين</strong> يمنح <strong>1.5x</strong>.",
         betReset: "بداية (5)",
         slotsLockReal: (pts, bet) => `🔒 رصيدك الحقيقي (${pts}) أقل من الرهان المحدد (${bet} نقطة) — اشحن أولاً أو قلل الرهان.`,
         slotsLockDemo: (pts, bet) => `🔒 رصيدك التجريبي (${pts}) أقل من الرهان المحدد (${bet} نقطة).`,
@@ -1432,8 +1437,9 @@
         qTimer: (sec) => `⏱️ Time: ${sec}s`,
         qReward: (pts) => `🎁 Base Reward: +${pts} pts`,
         slotsTitle: "🎰 Point Betting Slots (5 to 100 pts)",
-        slotsDesc: "Adjust your bet via (− / +) from 5 to 100 pts. Multipliers start at x4.5 up to the 777 Grand Jackpot at x70.",
-        jackpotNote: "🔥 <strong>Grand Jackpot (777):</strong> <strong>70x</strong> multiplier on your current bet when three <strong>777</strong> symbols align.",
+        slotsDesc: "Adjust your bet via (− / +) from 5 to 100 pts. Matching 2 symbols pays x1.5, and matching 3 reaches the 777 Jackpot at x70.",
+        pairPayLabel: "2× Any Pair",
+        jackpotNote: "🔥 <strong>Grand Jackpot (777):</strong> <strong>70x</strong> for three <strong>777</strong> symbols — and any <strong>2 matching symbols</strong> pay <strong>1.5x</strong>.",
         betReset: "Start (5)",
         slotsLockReal: (pts, bet) => `🔒 Real balance (${pts}) is lower than current bet (${bet} pts) — top up or lower bet.`,
         slotsLockDemo: (pts, bet) => `🔒 Demo balance (${pts}) is lower than current bet (${bet} pts).`,
@@ -1505,8 +1511,9 @@
         qTimer: (sec) => `⏱️ Temps : ${sec}s`,
         qReward: (pts) => `🎁 Gain de base : +${pts} pts`,
         slotsTitle: "🎰 Machines à Sous (5 à 100 pts)",
-        slotsDesc: "Ajustez votre mise via (− / +) de 5 à 100 pts. Multiplicateurs de x4.5 jusqu'au Grand Jackpot 777 à x70.",
-        jackpotNote: "🔥 <strong>Grand Jackpot (777) :</strong> multiplicateur <strong>70x</strong> sur votre mise avec trois symboles <strong>777</strong>.",
+        slotsDesc: "Ajustez votre mise via (− / +) de 5 à 100 pts. 2 symboles identiques rapportent x1.5, et 3 jusqu'au Jackpot 777 à x70.",
+        pairPayLabel: "2× Paire",
+        jackpotNote: "🔥 <strong>Grand Jackpot (777) :</strong> <strong>70x</strong> pour trois <strong>777</strong> — et toute <strong>paire de 2 symboles</strong> rapporte <strong>1.5x</strong>.",
         betReset: "Début (5)",
         slotsLockReal: (pts, bet) => `🔒 Solde Réel (${pts}) insuffisant pour la mise (${bet} pts) — rechargez ou baissez la mise.`,
         slotsLockDemo: (pts, bet) => `🔒 Solde Démo (${pts}) insuffisant pour la mise (${bet} pts).`,
@@ -1561,12 +1568,13 @@
         slots: {
           title: "🎰 إرشادات وجدول مضاعفات السلوتات",
           html: `
-            <p>تُحتسب الأرباح عند تطابق ثلاثة رموز على خط الوسط وفق الجدول التالي:</p>
+            <p>تُحتسب الأرباح عند تطابق رمزين أو ثلاثة على خط الوسط وفق الجدول التالي:</p>
             <ul>
               <li><strong>777 (الجائزة الكبرى):</strong> مضاعف <strong>70x</strong> من قيمة الرهان الحالي.</li>
-              <li><strong>BAR × 3:</strong> مضاعف <strong>20x</strong> | <strong>BAR × 2:</strong> مضاعف <strong>15x</strong> | <strong>BAR × 1:</strong> مضاعف <strong>12x</strong>.</li>
+              <li><strong>BAR × 3:</strong> <strong>20x</strong> | <strong>BAR × 2:</strong> <strong>15x</strong> | <strong>BAR × 1:</strong> <strong>12x</strong>.</li>
               <li><strong>🔔 🔔 🔔:</strong> <strong>10x</strong> | <strong>🍇 🍇 🍇:</strong> <strong>7x</strong> | <strong>🍊 🍊 🍊:</strong> <strong>6x</strong> | <strong>🍒 🍒 🍒:</strong> <strong>5x</strong>.</li>
               <li><strong>مزيج BAR الثلاثي المختلف:</strong> مضاعف <strong>4.5x</strong>.</li>
+              <li><strong>تطابق أي شكلين متشابهين (2×):</strong> مضاعف <strong>1.5x</strong> من قيمة الرهان.</li>
             </ul>
           `
         },
@@ -1639,12 +1647,13 @@
         slots: {
           title: "🎰 Slots Paytable Guide",
           html: `
-            <p>Wins trigger when three matching symbols align on the center line:</p>
+            <p>Wins trigger on 2 or 3 matching symbols on the center line:</p>
             <ul>
               <li><strong>777 (Grand Jackpot):</strong> <strong>70x</strong> your current bet.</li>
               <li><strong>BAR × 3:</strong> <strong>20x</strong> | <strong>BAR × 2:</strong> <strong>15x</strong> | <strong>BAR × 1:</strong> <strong>12x</strong>.</li>
               <li><strong>🔔 🔔 🔔:</strong> <strong>10x</strong> | <strong>🍇 🍇 🍇:</strong> <strong>7x</strong> | <strong>🍊 🍊 🍊:</strong> <strong>6x</strong> | <strong>🍒 🍒 🍒:</strong> <strong>5x</strong>.</li>
               <li><strong>Any 3 Mixed BARs:</strong> <strong>4.5x</strong> multiplier.</li>
+              <li><strong>Any 2 Matching Symbols (2×):</strong> <strong>1.5x</strong> multiplier.</li>
             </ul>
           `
         },
@@ -1720,6 +1729,7 @@
               <li><strong>BAR × 3 :</strong> <strong>20x</strong> | <strong>BAR × 2 :</strong> <strong>15x</strong> | <strong>BAR × 1 :</strong> <strong>12x</strong>.</li>
               <li><strong>🔔 🔔 🔔 :</strong> <strong>10x</strong> | <strong>🍇 🍇 🍇 :</strong> <strong>7x</strong> | <strong>🍊 🍊 🍊 :</strong> <strong>6x</strong> | <strong>🍒 🍒 🍒 :</strong> <strong>5x</strong>.</li>
               <li><strong>Combinaison mixte de 3 BAR :</strong> <strong>4.5x</strong>.</li>
+              <li><strong>2 symboles identiques (Paire) :</strong> <strong>1.5x</strong>.</li>
             </ul>
           `
         },
@@ -1778,6 +1788,82 @@
     let fastSpinEnabled = localStorage.getItem("pi_arena_fast_spin") === "on";
     let lastInfoModalKey = "guide";
 
+    // محرك الصوت للألعاب (Web Audio API)
+    const PiArenaAudio = {
+      ctx: null,
+      ensureContext() {
+        if (!soundEnabled) return null;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!this.ctx) {
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      },
+      tone(freq, durationSec, type = "triangle", delaySec = 0, volume = 0.14) {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const startAt = ctx.currentTime + delaySec;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startAt);
+
+        gain.gain.setValueAtTime(0.0001, startAt);
+        gain.gain.exponentialRampToValueAtTime(volume, startAt + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + durationSec);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(startAt);
+        osc.stop(startAt + durationSec + 0.02);
+      },
+      tick() {
+        this.tone(540, 0.045, "square", 0, 0.06);
+      },
+      spinStart() {
+        this.tone(360, 0.09, "triangle", 0, 0.12);
+        this.tone(520, 0.09, "triangle", 0.07, 0.12);
+      },
+      pairWin() {
+        this.tone(587.33, 0.12, "triangle", 0, 0.15);
+        this.tone(783.99, 0.18, "triangle", 0.11, 0.16);
+      },
+      bigWin() {
+        this.tone(523.25, 0.12, "triangle", 0, 0.16);
+        this.tone(659.25, 0.12, "triangle", 0.11, 0.16);
+        this.tone(783.99, 0.12, "triangle", 0.22, 0.16);
+        this.tone(1046.5, 0.28, "triangle", 0.33, 0.18);
+      },
+      jackpot() {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+        notes.forEach((n, idx) => {
+          this.tone(n, 0.16, "sawtooth", idx * 0.09, 0.14);
+          this.tone(n * 1.5, 0.18, "triangle", idx * 0.09 + 0.03, 0.12);
+        });
+      },
+      lose() {
+        this.tone(311.13, 0.14, "sine", 0, 0.14);
+        this.tone(220.0, 0.22, "sine", 0.12, 0.14);
+      },
+      uiClick() {
+        this.tone(680, 0.06, "sine", 0, 0.08);
+      }
+    };
+
+    document.addEventListener(
+      "pointerdown",
+      () => {
+        PiArenaAudio.ensureContext();
+      },
+      { once: true }
+    );
+
     function formatDurationHHMMSS(ms) {
       const safeMs = Math.max(0, ms);
       const totalSec = Math.floor(safeMs / 1000);
@@ -1812,27 +1898,6 @@
       localStorage.setItem("pi_arena_demo_usage_v2", JSON.stringify(stateObj));
     }
 
-    function playTone(freq = 520, durationMs = 90) {
-      if (!soundEnabled) return;
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = freq;
-        gain.gain.value = 0.05;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        setTimeout(() => {
-          osc.stop();
-          ctx.close().catch(() => {});
-        }, durationMs);
-      } catch (_) {}
-    }
-
     function t() {
       return UI_TEXT[currentLang] || UI_TEXT.ar;
     }
@@ -1848,9 +1913,9 @@
       document.title = pack.pageTitle;
 
       ["ar", "en", "fr"].forEach(code => {
-        const topBtn = document.getElementById("langBtn" + code.charAt(0).toUpperCase() + code.slice(1));
+        const btnByCode = document.getElementById("langBtn" + code.charAt(0).toUpperCase() + code.slice(1));
         const setBtn = document.getElementById("setLang" + code.charAt(0).toUpperCase() + code.slice(1));
-        if (topBtn) topBtn.classList.toggle("active", code === lang);
+        if (btnByCode) btnByCode.classList.toggle("active", code === lang);
         if (setBtn) setBtn.classList.toggle("active", code === lang);
       });
 
@@ -1883,6 +1948,7 @@
 
       document.getElementById("slotsTitle").textContent = pack.slotsTitle;
       document.getElementById("slotsDesc").textContent = pack.slotsDesc;
+      document.getElementById("pairPayLabel").textContent = pack.pairPayLabel;
       document.getElementById("jackpotNote").innerHTML = pack.jackpotNote;
       document.getElementById("resetBetBtn").textContent = pack.betReset;
       document.getElementById("slotsLog").textContent = pack.slotsReady;
@@ -1926,14 +1992,17 @@
       soundEnabled = !soundEnabled;
       localStorage.setItem("pi_arena_sound", soundEnabled ? "on" : "off");
       updateSoundUI();
-      if (soundEnabled) playTone(660, 100);
+      if (soundEnabled) {
+        PiArenaAudio.ensureContext();
+        PiArenaAudio.pairWin();
+      }
     }
 
     function toggleFastSpin() {
       fastSpinEnabled = !fastSpinEnabled;
       localStorage.setItem("pi_arena_fast_spin", fastSpinEnabled ? "on" : "off");
       syncFastSpinUI();
-      playTone(fastSpinEnabled ? 720 : 440, 70);
+      PiArenaAudio.uiClick();
     }
 
     function syncFastSpinUI() {
@@ -1944,6 +2013,7 @@
     }
 
     function openSettingsModal() {
+      PiArenaAudio.ensureContext();
       document.getElementById("settingsFeedback").textContent = "";
       updateSoundUI();
       syncAllUI();
@@ -1957,6 +2027,7 @@
     function resetQuestionHistory() {
       usedQuestionIds.clear();
       saveUsedIds();
+      PiArenaAudio.uiClick();
       document.getElementById("settingsFeedback").textContent = t().questionsResetMsg;
     }
 
@@ -1969,10 +2040,12 @@
       localStorage.setItem("pi_arena_demo_points", "100");
       localStorage.setItem("pi_arena_demo_earned", "0");
       syncAllUI();
+      PiArenaAudio.uiClick();
       document.getElementById("settingsFeedback").textContent = t().demoResetMsg;
     }
 
     function openInfoModal(key) {
+      PiArenaAudio.ensureContext();
       lastInfoModalKey = key;
       const langPack = INFO_CONTENT[currentLang] || INFO_CONTENT.ar;
       const item = langPack[key] || langPack.guide;
@@ -2022,12 +2095,14 @@
     function increaseTopupAmount() {
       if (topupStepIndex < TOPUP_LADDER_PI.length - 1) {
         topupStepIndex += 1;
+        PiArenaAudio.uiClick();
         renderTopUpSection();
       }
     }
 
     function resetTopupAmount() {
       topupStepIndex = 0;
+      PiArenaAudio.uiClick();
       renderTopUpSection();
     }
 
@@ -2039,6 +2114,7 @@
       if (isSlotsSpinning) return;
       if (betIndex < BET_LADDER.length - 1) {
         betIndex += 1;
+        PiArenaAudio.uiClick();
         syncSlotsUI();
       }
     }
@@ -2047,6 +2123,7 @@
       if (isSlotsSpinning) return;
       if (betIndex > 0) {
         betIndex -= 1;
+        PiArenaAudio.uiClick();
         syncSlotsUI();
       }
     }
@@ -2054,6 +2131,7 @@
     function resetBetToMin() {
       if (isSlotsSpinning) return;
       betIndex = 0;
+      PiArenaAudio.uiClick();
       syncSlotsUI();
     }
 
@@ -2110,7 +2188,7 @@
         const payout = Math.round(betAmount * mult);
         return {
           won: true,
-          isJackpot: Boolean(cfg?.isJackpot),
+          winType: cfg?.isJackpot ? "jackpot" : "triple",
           mult,
           payout
         };
@@ -2124,7 +2202,18 @@
         const payout = Math.round(betAmount * mult);
         return {
           won: true,
-          isJackpot: false,
+          winType: "triple",
+          mult,
+          payout
+        };
+      }
+
+      if (s1 === s2 || s2 === s3 || s1 === s3) {
+        const mult = 1.5;
+        const payout = Math.ceil(betAmount * mult);
+        return {
+          won: true,
+          winType: "pair",
           mult,
           payout
         };
@@ -2132,7 +2221,7 @@
 
       return {
         won: false,
-        isJackpot: false,
+        winType: "none",
         mult: 0,
         payout: 0
       };
@@ -2174,7 +2263,7 @@
         return;
       }
 
-      playTone(480, 80);
+      PiArenaAudio.spinStart();
       setCurrentPoints(getCurrentPoints() - betAmount);
       syncAllUI();
 
@@ -2196,6 +2285,7 @@
         setReelVisual(reel1, ALL_SYMBOL_IDS[Math.floor(Math.random() * ALL_SYMBOL_IDS.length)]);
         setReelVisual(reel2, ALL_SYMBOL_IDS[Math.floor(Math.random() * ALL_SYMBOL_IDS.length)]);
         setReelVisual(reel3, ALL_SYMBOL_IDS[Math.floor(Math.random() * ALL_SYMBOL_IDS.length)]);
+        PiArenaAudio.tick();
         ticks += 1;
 
         if (ticks >= maxTicks) {
@@ -2219,15 +2309,18 @@
             setCurrentPoints(getCurrentPoints() + outcome.payout);
             addCurrentEarnedTotal(Math.max(0, outcome.payout - betAmount));
 
-            if (outcome.isJackpot) {
-              playTone(920, 240);
+            if (outcome.winType === "jackpot") {
+              PiArenaAudio.jackpot();
               logEl.textContent = `🔥777🔥 x${outcome.mult} (+${outcome.payout}) ${labelCombo}`;
-            } else {
-              playTone(720, 140);
+            } else if (outcome.winType === "triple") {
+              PiArenaAudio.bigWin();
               logEl.textContent = `🎉 x${outcome.mult} (+${outcome.payout}) ${labelCombo}`;
+            } else {
+              PiArenaAudio.pairWin();
+              logEl.textContent = `✨ 2× x${outcome.mult} (+${outcome.payout}) ${labelCombo}`;
             }
           } else {
-            playTone(260, 120);
+            PiArenaAudio.lose();
             logEl.textContent = `❌ -${betAmount} ${labelCombo}`;
           }
 
@@ -2341,6 +2434,7 @@
       wrongStreak = 0;
       clearInterval(timerInterval);
       document.getElementById("questionArea").style.display = "none";
+      PiArenaAudio.uiClick();
       syncAllUI();
     }
 
@@ -2451,7 +2545,7 @@
               onReadyForServerCompletion: function (paymentId, txid) {
                 setCurrentPoints(getCurrentPoints() + ptsAmount);
                 syncAllUI();
-                playTone(760, 140);
+                PiArenaAudio.bigWin();
                 logEl.textContent = `✅ +${ptsAmount.toLocaleString()} (${piAmount} Pi)`;
               },
               onCancel: function () {
@@ -2487,7 +2581,7 @@
 
       setCurrentPoints(getCurrentPoints() + ptsAmount);
       syncAllUI();
-      playTone(600, 90);
+      PiArenaAudio.pairWin();
       logEl.textContent = `🧪 +${ptsAmount}`;
     }
 
@@ -2536,7 +2630,7 @@
       localStorage.setItem("pi_arena_last_claim", String(lastClaimTime));
 
       syncAllUI();
-      playTone(820, 160);
+      PiArenaAudio.bigWin();
       statusEl.textContent = `✅ -${CLAIM_COST_POINTS} → +${CLAIM_REWARD_PI} Pi`;
     }
 
@@ -2773,7 +2867,7 @@
         return;
       }
 
-      playTone(500, 80);
+      PiArenaAudio.spinStart();
       setCurrentPoints(getCurrentPoints() - SPIN_FEE_POINTS);
       syncAllUI();
 
@@ -2802,7 +2896,12 @@
       currentRotation += 4 * 360 + (360 - sliceAngle);
       disc.style.transform = "rotate(" + currentRotation + "deg)";
 
+      const wheelTickTimer = setInterval(() => {
+        PiArenaAudio.tick();
+      }, 240);
+
       setTimeout(() => {
+        clearInterval(wheelTickTimer);
         renderQuestion(activeQuestion);
         spinBtn.disabled = !canAffordSpin();
         isSpinning = false;
@@ -2882,7 +2981,7 @@
         setCurrentPoints(getCurrentPoints() + grossEarned);
         addCurrentEarnedTotal(grossEarned);
         syncAllUI();
-        playTone(780, 140);
+        PiArenaAudio.bigWin();
 
         clickedBtn.style.background = "rgba(16, 185, 129, 0.35)";
         feedback.style.color = "#6ee7b7";
@@ -2894,7 +2993,7 @@
 
         setCurrentPoints(getCurrentPoints() - penalty);
         syncAllUI();
-        playTone(250, 140);
+        PiArenaAudio.lose();
 
         clickedBtn.style.background = "rgba(239, 68, 68, 0.35)";
         if (allBtns[currentCorrectIndex]) {
@@ -2928,6 +3027,7 @@
       msgDiv.innerHTML = "<strong>" + sender + ":</strong> " + text.replace(/</g, "&lt;");
       box.appendChild(msgDiv);
       box.scrollTop = box.scrollHeight;
+      PiArenaAudio.uiClick();
       input.value = "";
     }
   </script>

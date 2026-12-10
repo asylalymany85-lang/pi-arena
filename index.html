@@ -4,7 +4,254 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-i18n="appTitle">باي أرينا | Pi Arena</title>
-  <link rel="stylesheet" href="settings.css" />
+  <style>
+    :root {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-item: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-card);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .arena-container {
+      max-width: 640px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0 20px;
+      color: var(--text-muted);
+    }
+
+    .status-row strong {
+      color: var(--accent);
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-ghost,
+    .icon-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #111827;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: #334155;
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background-color: #475569;
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .icon-btn {
+      background-color: transparent;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      padding: 6px 10px;
+    }
+
+    .settings-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(2, 6, 23, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .settings-modal {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .settings-header,
+    .settings-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .settings-footer {
+      border-bottom: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .settings-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .settings-body {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .setting-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background-color: var(--bg-item);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .setting-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .setting-title {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .setting-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .setting-select {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: #475569;
+      border-radius: 999px;
+      transition: 0.25s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      inset-inline-start: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      transition: 0.25s;
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--accent);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(22px);
+    }
+
+    html[dir="rtl"] .switch input:checked + .slider::before {
+      transform: translateX(-22px);
+    }
+  </style>
 </head>
 <body>
   <header class="top-bar">
@@ -28,7 +275,6 @@
     </section>
   </main>
 
-  <!-- طبقة التعتيم وقائمة الإعدادات -->
   <div id="settingsBackdrop" class="settings-backdrop hidden" aria-hidden="true">
     <aside
       id="settingsModal"
@@ -45,7 +291,6 @@
       </div>
 
       <div class="settings-body">
-        <!-- تبديل اللغة -->
         <div class="setting-item">
           <div class="setting-info">
             <label for="languageSelect" class="setting-title" data-i18n="languageLabel">اللغة</label>
@@ -57,7 +302,6 @@
           </select>
         </div>
 
-        <!-- تشغيل/كتم الأصوات -->
         <div class="setting-item">
           <div class="setting-info">
             <span class="setting-title" data-i18n="soundLabel">المؤثرات الصوتية</span>
@@ -69,7 +313,6 @@
           </label>
         </div>
 
-        <!-- تلميحات القواعد -->
         <div class="setting-item">
           <div class="setting-info">
             <span class="setting-title" data-i18n="hintsLabel">تلميحات القواعد والنقاط</span>
@@ -93,6 +336,173 @@
     </aside>
   </div>
 
-  <script src="settings.js"></script>
+  <script>
+    const STORAGE_KEY = "pi_arena_settings_v1";
+
+    const DEFAULT_SETTINGS = {
+      lang: "ar",
+      soundEnabled: true,
+      hintsEnabled: true
+    };
+
+    const TRANSLATIONS = {
+      ar: {
+        dir: "rtl",
+        langName: "العربية",
+        appTitle: "باي أرينا",
+        openSettings: "الإعدادات",
+        welcomeTitle: "مرحباً بك في ساحة التحدي",
+        welcomeDesc: "اختر لغتك أو عدّل تفضيلات اللعب من قائمة الإعدادات في أي وقت.",
+        currentLangLabel: "اللغة الحالية:",
+        spinWheel: "أدر العجلة",
+        settingsTitle: "الإعدادات",
+        languageLabel: "اللغة",
+        languageDesc: "تغيير لغة الواجهة واتجاه الصفحة تلقائياً",
+        soundLabel: "المؤثرات الصوتية",
+        soundDesc: "أصوات دوران العجلة والتنبيهات داخل اللعبة",
+        hintsLabel: "تلميحات القواعد والنقاط",
+        hintsDesc: "إظهار توضيح النقاط والرهان قبل بدء الجولة",
+        resetDefaults: "استعادة الافتراضي",
+        doneBtn: "تم"
+      },
+      en: {
+        dir: "ltr",
+        langName: "English",
+        appTitle: "Pi Arena",
+        openSettings: "Settings",
+        welcomeTitle: "Welcome to the Arena",
+        welcomeDesc: "Switch your language or adjust gameplay preferences from Settings anytime.",
+        currentLangLabel: "Current Language:",
+        spinWheel: "Spin Wheel",
+        settingsTitle: "Settings",
+        languageLabel: "Language",
+        languageDesc: "Switch UI language and text direction automatically",
+        soundLabel: "Sound Effects",
+        soundDesc: "Wheel spin audio and in-game alerts",
+        hintsLabel: "Rules & Points Hints",
+        hintsDesc: "Show points and wager hints before starting a round",
+        resetDefaults: "Reset Defaults",
+        doneBtn: "Done"
+      }
+    };
+
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_SETTINGS };
+        return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+      } catch {
+        return { ...DEFAULT_SETTINGS };
+      }
+    }
+
+    function saveSettings(settings) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+      } catch {}
+    }
+
+    let currentSettings = loadSettings();
+
+    const elements = {
+      openBtn: document.getElementById("openSettingsBtn"),
+      closeBtn: document.getElementById("closeSettingsBtn"),
+      saveCloseBtn: document.getElementById("saveCloseBtn"),
+      resetBtn: document.getElementById("resetSettingsBtn"),
+      backdrop: document.getElementById("settingsBackdrop"),
+      modal: document.getElementById("settingsModal"),
+      langSelect: document.getElementById("languageSelect"),
+      soundToggle: document.getElementById("soundToggle"),
+      hintsToggle: document.getElementById("hintsToggle"),
+      activeLangBadge: document.getElementById("activeLangBadge")
+    };
+
+    function applyTranslations(lang) {
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.ar;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = dict.dir;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      if (elements.activeLangBadge) {
+        elements.activeLangBadge.textContent = dict.langName;
+      }
+    }
+
+    function syncControlsWithState() {
+      elements.langSelect.value = currentSettings.lang;
+      elements.soundToggle.checked = Boolean(currentSettings.soundEnabled);
+      elements.hintsToggle.checked = Boolean(currentSettings.hintsEnabled);
+    }
+
+    function emitSettingsUpdate() {
+      document.dispatchEvent(
+        new CustomEvent("piArenaSettingsChanged", {
+          detail: { ...currentSettings }
+        })
+      );
+    }
+
+    function applyAllSettings() {
+      applyTranslations(currentSettings.lang);
+      syncControlsWithState();
+      saveSettings(currentSettings);
+      emitSettingsUpdate();
+    }
+
+    function openModal() {
+      syncControlsWithState();
+      elements.backdrop.classList.remove("hidden");
+      elements.backdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      elements.backdrop.classList.add("hidden");
+      elements.backdrop.setAttribute("aria-hidden", "true");
+    }
+
+    elements.openBtn.addEventListener("click", openModal);
+    elements.closeBtn.addEventListener("click", closeModal);
+    elements.saveCloseBtn.addEventListener("click", closeModal);
+
+    elements.backdrop.addEventListener("click", (event) => {
+      if (event.target === elements.backdrop) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !elements.backdrop.classList.contains("hidden")) {
+        closeModal();
+      }
+    });
+
+    elements.langSelect.addEventListener("change", (event) => {
+      currentSettings.lang = event.target.value;
+      applyAllSettings();
+    });
+
+    elements.soundToggle.addEventListener("change", (event) => {
+      currentSettings.soundEnabled = event.target.checked;
+      applyAllSettings();
+    });
+
+    elements.hintsToggle.addEventListener("change", (event) => {
+      currentSettings.hintsEnabled = event.target.checked;
+      applyAllSettings();
+    });
+
+    elements.resetBtn.addEventListener("click", () => {
+      currentSettings = { ...DEFAULT_SETTINGS };
+      applyAllSettings();
+    });
+
+    applyAllSettings();
+  </script>
 </body>
 </html>

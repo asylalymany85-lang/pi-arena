@@ -367,6 +367,17 @@
       gap: 10px;
     }
 
+    .demo-timer-strip {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 8px 10px;
+      border-radius: 10px;
+      line-height: 1.45;
+    }
+
     .custom-topup-box {
       background: rgba(18, 13, 29, 0.72);
       border: 1px solid rgba(16, 185, 129, 0.32);
@@ -496,23 +507,111 @@
       line-height: 1.5;
     }
 
-    .slots-board {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+    /* تصميم السلوتات المستوحى من الصورة */
+    .arcade-slots-shell {
+      background: linear-gradient(180deg, #4c1d95 0%, #2e1065 45%, #1e1b4b 100%);
+      border: 3px solid #cbd5e1;
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow:
+        0 0 0 3px #6d28d9,
+        0 14px 30px rgba(0, 0, 0, 0.55),
+        inset 0 2px 6px rgba(255, 255, 255, 0.35);
       margin-bottom: 12px;
     }
 
-    .slot-reel {
-      background: rgba(18, 13, 29, 0.9);
-      border: 2px solid rgba(168, 85, 247, 0.45);
-      border-radius: 14px;
-      height: 82px;
+    .paytable-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: rgba(15, 10, 30, 0.72);
+      border: 1.5px solid rgba(216, 180, 254, 0.45);
+      border-radius: 12px;
+      padding: 7px;
+      margin-bottom: 10px;
+    }
+
+    .paytable-cell {
+      background: rgba(59, 7, 100, 0.65);
+      border: 1px solid rgba(192, 132, 252, 0.25);
+      border-radius: 8px;
+      padding: 4px 6px;
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.55);
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .paytable-mult {
+      color: #fde047;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .slots-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: linear-gradient(180deg, #94a3b8 0%, #e2e8f0 14%, #f8fafc 50%, #cbd5e1 86%, #64748b 100%);
+      border: 3px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: inset 0 4px 12px rgba(15, 23, 42, 0.35);
+    }
+
+    .slot-reel {
+      background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.24) 0%,
+        rgba(255, 255, 255, 0.96) 24%,
+        #ffffff 50%,
+        rgba(255, 255, 255, 0.96) 76%,
+        rgba(15, 23, 42, 0.28) 100%
+      );
+      border: 2px solid #9333ea;
+      border-radius: 12px;
+      height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 4px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 12px rgba(88, 28, 135, 0.22);
+    }
+
+    .reel-ghost {
+      font-size: 1.05rem;
+      opacity: 0.34;
+      filter: blur(0.4px);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .reel-main {
+      font-size: 2.25rem;
+      line-height: 1.05;
+      color: #0f172a;
+      font-weight: 900;
+      text-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+      z-index: 2;
+    }
+
+    .bar-token {
+      display: inline-block;
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.3);
     }
 
     .jackpot-note {
@@ -526,42 +625,94 @@
       line-height: 1.45;
     }
 
-    .bet-controls {
+    .arcade-deck {
+      background: linear-gradient(180deg, #31105f 0%, #1e1b4b 100%);
+      border: 2px solid rgba(192, 132, 252, 0.45);
+      border-radius: 16px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bet-step-group {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: rgba(18, 13, 29, 0.7);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      padding: 10px 12px;
-      border-radius: 12px;
-      margin-bottom: 12px;
+      gap: 6px;
+      background: rgba(15, 10, 30, 0.75);
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      border-radius: 999px;
+      padding: 4px 8px;
     }
 
-    .bet-value-box {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: #fcd34d;
-    }
-
-    .bet-plus-btn {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #120d1d;
-      width: 42px;
-      height: 42px;
+    .circle-step-btn {
+      width: 32px;
+      height: 32px;
       padding: 0;
-      font-size: 1.25rem;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      font-size: 1.15rem;
       font-weight: 900;
-      border-radius: 10px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .bet-pill-readout {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #fde047;
+      min-width: 58px;
+      text-align: center;
+      white-space: nowrap;
     }
 
     .bet-reset-btn {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       color: #e2e8f0;
-      padding: 8px 12px;
-      font-size: 0.8rem;
+      padding: 7px 10px;
+      font-size: 0.74rem;
       border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .fast-toggle-btn {
+      background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+      color: #ffffff;
+      border: 2px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .fast-toggle-btn.active {
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      color: #120d1d;
+      border-color: #fef08a;
+    }
+
+    .spin-green-btn {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 65%, #15803d 100%);
+      color: #052e16;
+      border: 3px solid #bbf7d0;
+      border-radius: 16px;
+      padding: 10px 18px;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      box-shadow: 0 5px 0 #14532d, 0 8px 16px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+    }
+
+    .spin-green-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #14532d;
     }
 
     .question-box {
@@ -919,7 +1070,7 @@
       </div>
     </div>
 
-    <!-- سلوتات رهان النقاط -->
+    <!-- سلوتات رهان النقاط (تصميم مستوحى من الصورة) -->
     <div class="card">
       <div class="card-head">
         <h3 id="slotsTitle">🎰 سلوتات رهان النقاط (من 5 حتى 100 نقطة)</h3>
@@ -932,29 +1083,56 @@
         <span id="slotsModeText">الوضع: حقيقي</span>
       </div>
 
-      <div class="slots-board">
-        <div id="reel1" class="slot-reel">π</div>
-        <div id="reel2" class="slot-reel">⚡</div>
-        <div id="reel3" class="slot-reel">💎</div>
+      <div class="arcade-slots-shell">
+        <div class="paytable-strip">
+          <div class="paytable-cell"><span>777</span><span class="paytable-mult">3x</span></div>
+          <div class="paytable-cell"><span>BAR×3</span><span class="paytable-mult">3x</span></div>
+          <div class="paytable-cell"><span>BAR×2</span><span class="paytable-mult">3x</span></div>
+          <div class="paytable-cell"><span>🔔🔔🔔</span><span class="paytable-mult">3x</span></div>
+          <div class="paytable-cell"><span>🍇🍇🍇</span><span class="paytable-mult">3x</span></div>
+          <div class="paytable-cell"><span>🍊🍊🍊</span><span class="paytable-mult">3x</span></div>
+          <div class="paytable-cell"><span>🍒🍒🍒</span><span class="paytable-mult">3x</span></div>
+          <div class="paytable-cell"><span>2×</span><span class="paytable-mult">1.5x</span></div>
+          <div class="paytable-cell"><span>👑×3</span><span class="paytable-mult">10x</span></div>
+        </div>
+
+        <div class="slots-board">
+          <div id="reel1" class="slot-reel">
+            <span class="reel-ghost">🍇</span>
+            <span class="reel-main">🍒</span>
+            <span class="reel-ghost">🍊</span>
+          </div>
+          <div id="reel2" class="slot-reel">
+            <span class="reel-ghost">🍇</span>
+            <span class="reel-main">🍊</span>
+            <span class="reel-ghost">🔔</span>
+          </div>
+          <div id="reel3" class="slot-reel">
+            <span class="reel-ghost">🍒</span>
+            <span class="reel-main"><span class="bar-token">BAR</span></span>
+            <span class="reel-ghost"><span class="bar-token">BAR</span></span>
+          </div>
+        </div>
       </div>
 
       <div id="jackpotNote" class="jackpot-note">
         👑 <strong>الجائزة الكبرى (👑 👑 👑):</strong> مضاعف <strong>10x</strong> من رهانك الحالي عند اجتماع التاج الثلاثي.
       </div>
 
-      <div class="bet-controls">
-        <div id="currentBetLabel" class="bet-value-box">
-          🎲 الرهان الحالي: 5 نقطة (الحد الأقصى: 100)
+      <div class="arcade-deck">
+        <div class="bet-step-group">
+          <button type="button" id="decreaseBetBtn" class="circle-step-btn" onclick="decreaseSlotBet()" title="Decrease Bet">−</button>
+          <span id="currentBetDisplay" class="bet-pill-readout">5</span>
+          <button type="button" id="increaseBetBtn" class="circle-step-btn" onclick="increaseSlotBet()" title="Increase Bet">+</button>
         </div>
-        <div style="display: flex; gap: 8px; align-items: center;">
-          <button type="button" id="resetBetBtn" class="bet-reset-btn" onclick="resetBetToMin()">بداية (5)</button>
-          <button type="button" id="increaseBetBtn" class="bet-plus-btn" onclick="increaseSlotBet()" title="Increase Bet">+</button>
-        </div>
-      </div>
 
-      <div class="btn-row">
-        <button type="button" id="spinSlotsBtn" class="btn-primary" onclick="spinSlotsGame()">
-          🎰 ابدأ لفة السلوتات
+        <div style="display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;">
+          <button type="button" id="resetBetBtn" class="bet-reset-btn" onclick="resetBetToMin()">بداية (5)</button>
+          <button type="button" id="fastToggleBtn" class="fast-toggle-btn" onclick="toggleFastSpin()">⚡ FAST</button>
+        </div>
+
+        <button type="button" id="spinSlotsBtn" class="spin-green-btn" onclick="spinSlotsGame()">
+          SPIN
         </button>
       </div>
 
@@ -1082,6 +1260,8 @@
   <script>
     const APP_STUDIO_LOGIN_URL = "https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login";
     const FIVE_HOURS_MS = 5 * 60 * 60 * 1000;
+    const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
+    const DEMO_CYCLE_EPOCH_MS = Date.UTC(2026, 11, 10, 22, 0, 0);
     const CLAIM_COST_POINTS = 1000;
     const CLAIM_REWARD_PI = 0.01;
     const SPIN_FEE_POINTS = 5;
@@ -1091,7 +1271,7 @@
     const POINTS_PER_ONE_PI = 50000;
 
     const BET_LADDER = [5, 10, 25, 50, 100];
-    const REGULAR_SYMBOLS = ["π", "⚡", "💎", "🔥", "🎯"];
+    const REGULAR_SYMBOLS = ["🍒", "🍊", "🍇", "🔔", "BAR", "777"];
     const JACKPOT_SYMBOL = "👑";
     const JACKPOT_PROBABILITY = 0.005;
 
@@ -1133,16 +1313,15 @@
         slotsTitle: "🎰 سلوتات رهان النقاط (من 5 حتى 100 نقطة)",
         slotsDesc: "ابدأ برهان 5 نقاط واضغط (+) لرفع الرهان (10 ← 25 ← 50 ← 100). تطابق 3 رموز يمنح 3x، ورمزان يمنحان 1.5x.",
         jackpotNote: "👑 <strong>الجائزة الكبرى (👑 👑 👑):</strong> مضاعف <strong>10x</strong> من رهانك الحالي عند اجتماع التاج الثلاثي.",
-        betDisplay: (bet) => `🎲 الرهان الحالي: ${bet} نقطة (الحد الأقصى: 100)`,
         betReset: "بداية (5)",
-        spinSlotsBtn: "🎰 ابدأ لفة السلوتات",
         slotsLockReal: (pts, bet) => `🔒 رصيدك الحقيقي (${pts}) أقل من الرهان المحدد (${bet} نقطة) — اشحن أولاً أو قلل الرهان.`,
         slotsLockDemo: (pts, bet) => `🔒 رصيدك التجريبي (${pts}) أقل من الرهان المحدد (${bet} نقطة).`,
-        slotsReady: "جاهز للعب — اختر رهانك وابدأ اللفة.",
+        slotsReady: "جاهز للعب — اختر رهانك واضغط SPIN.",
         topUpRealTitle: "💎 شحن نقاط اللعب الحقيقي",
         topUpRealDesc: "استخدم زر (+) لزيادة مبلغ الشحن بـ Pi حتى حد أقصى 1,000 Pi، وستظهر النقاط المقابلة فوراً.",
         topUpDemoTitle: "🧪 شحن نقاط اللعب التجريبي",
-        topUpDemoDesc: "نقاط تجريبية منفصلة تماماً للممارسة والاختبار (حد أقصى مرتان لكل باقة، ولا تُستبدل بعملات Pi).",
+        topUpDemoDesc: "نقاط تجريبية منفصلة تماماً للممارسة (مرتان لكل باقة كل 12 ساعة، ولا تُستبدل بعملات Pi).",
+        demoCycleInfo: (timer) => `🔄 يتجدد الشحن التجريبي (مرتان لكل باقة) كل 12 ساعة — التجديد القادم بعد: ${timer}`,
         topUpLogDefault: "الرصيد الحقيقي منفصل تماماً عن الرصيد التجريبي.",
         claimTitle: "⏳ استبدال النقاط الحقيقية كل 5 ساعات",
         claimDesc: "كل 1,000 نقطة من رصيد اللعب الحقيقي تساوي 0.01 Pi (متاح مرة كل 5 ساعات للحفاظ على استدامة الساحة).",
@@ -1168,7 +1347,7 @@
         resetQuestionsBtn: "إعادة تدوير الأسئلة",
         resetDemoBtn: "ضبط الرصيد التجريبي",
         questionsResetMsg: "✅ تمت إعادة تدوير سجل الأسئلة بنجاح.",
-        demoResetMsg: "🧪 تم ضبط الرصيد التجريبي إلى 100 نقطة وإعادة عداد الباقات."
+        demoResetMsg: "🧪 تم ضبط الرصيد التجريبي إلى 100 نقطة وفتح الشحن التجريبي (2/2)."
       },
       en: {
         dir: "ltr",
@@ -1205,18 +1384,17 @@
         qTimer: (sec) => `⏱️ Time: ${sec}s`,
         qReward: (pts) => `🎁 Base Reward: +${pts} pts`,
         slotsTitle: "🎰 Point Betting Slots (5 to 100 pts)",
-        slotsDesc: "Start at 5 pts and press (+) to raise your bet (10 ← 25 ← 50 ← 100). 3 matches = 3x, 2 matches = 1.5x.",
+        slotsDesc: "Start at 5 pts and use (− / +) to adjust your bet (5 to 100). 3 matches = 3x, 2 matches = 1.5x.",
         jackpotNote: "👑 <strong>Grand Jackpot (👑 👑 👑):</strong> <strong>10x</strong> multiplier on your current bet when three crowns align.",
-        betDisplay: (bet) => `🎲 Current Bet: ${bet} pts (Max: 100)`,
         betReset: "Start (5)",
-        spinSlotsBtn: "🎰 Spin Slots",
         slotsLockReal: (pts, bet) => `🔒 Real balance (${pts}) is lower than current bet (${bet} pts) — top up or lower bet.`,
         slotsLockDemo: (pts, bet) => `🔒 Demo balance (${pts}) is lower than current bet (${bet} pts).`,
-        slotsReady: "Ready — choose your bet and spin.",
+        slotsReady: "Ready — choose your bet and hit SPIN.",
         topUpRealTitle: "💎 Real Play Points Top-Up",
         topUpRealDesc: "Use (+) to increase the Pi top-up amount up to 1,000 Pi and view matching points immediately.",
         topUpDemoTitle: "🧪 Demo Play Points Top-Up",
-        topUpDemoDesc: "Separate practice points only (max 2 uses per pack; not redeemable for Pi coins).",
+        topUpDemoDesc: "Practice-only points (2 uses per pack every 12 hours; not redeemable for Pi coins).",
+        demoCycleInfo: (timer) => `🔄 Demo top-up (2/pack) resets every 12h — Next reset in: ${timer}`,
         topUpLogDefault: "Real balance is completely separate from Demo balance.",
         claimTitle: "⏳ Real Points Claim Every 5 Hours",
         claimDesc: "Every 1,000 real points equals 0.01 Pi (available once every 5 hours for arena sustainability).",
@@ -1242,7 +1420,7 @@
         resetQuestionsBtn: "Reset Question Pool",
         resetDemoBtn: "Reset Demo Balance",
         questionsResetMsg: "✅ Question history has been reset.",
-        demoResetMsg: "🧪 Demo balance reset to 100 pts and pack limits refreshed."
+        demoResetMsg: "🧪 Demo balance reset to 100 pts and demo top-ups opened (2/2)."
       },
       fr: {
         dir: "ltr",
@@ -1279,18 +1457,17 @@
         qTimer: (sec) => `⏱️ Temps : ${sec}s`,
         qReward: (pts) => `🎁 Gain de base : +${pts} pts`,
         slotsTitle: "🎰 Machines à Sous (5 à 100 pts)",
-        slotsDesc: "Commencez à 5 pts et appuyez sur (+) pour augmenter la mise (10 ← 25 ← 50 ← 100). 3 identiques = 3x, 2 = 1.5x.",
+        slotsDesc: "Commencez à 5 pts et utilisez (− / +) pour ajuster la mise (5 à 100). 3 identiques = 3x, 2 = 1.5x.",
         jackpotNote: "👑 <strong>Grand Jackpot (👑 👑 👑) :</strong> multiplicateur <strong>10x</strong> sur votre mise actuelle avec trois couronnes.",
-        betDisplay: (bet) => `🎲 Mise actuelle : ${bet} pts (Max : 100)`,
         betReset: "Début (5)",
-        spinSlotsBtn: "🎰 Lancer les slots",
         slotsLockReal: (pts, bet) => `🔒 Solde Réel (${pts}) insuffisant pour la mise (${bet} pts) — rechargez ou baissez la mise.`,
         slotsLockDemo: (pts, bet) => `🔒 Solde Démo (${pts}) insuffisant pour la mise (${bet} pts).`,
-        slotsReady: "Prêt — choisissez votre mise et lancez.",
+        slotsReady: "Prêt — choisissez votre mise et lancez SPIN.",
         topUpRealTitle: "💎 Recharge Points Mode Réel",
         topUpRealDesc: "Utilisez (+) pour augmenter le montant en Pi jusqu'à 1,000 Pi et voir les points correspondants.",
         topUpDemoTitle: "🧪 Recharge Points Mode Démo",
-        topUpDemoDesc: "Points d'entraînement séparés uniquement (max 2 utilisations par pack, non échangeables en Pi).",
+        topUpDemoDesc: "Points d'entraînement uniquement (2 utilisations par pack toutes les 12h, non échangeables en Pi).",
+        demoCycleInfo: (timer) => `🔄 Recharge Démo (2/pack) toutes les 12h — Prochain renouvellement dans : ${timer}`,
         topUpLogDefault: "Le solde Réel est totalement séparé du solde Démo.",
         claimTitle: "⏳ Échange des Points Réels Toutes les 5 Heures",
         claimDesc: "Chaque 1,000 points réels vaut 0.01 Pi (disponible une fois toutes les 5 heures).",
@@ -1316,7 +1493,7 @@
         resetQuestionsBtn: "Réinitialiser les questions",
         resetDemoBtn: "Réinitialiser le solde Démo",
         questionsResetMsg: "✅ L'historique des questions a été réinitialisé.",
-        demoResetMsg: "🧪 Solde Démo réinitialisé à 100 pts et limites rechargées."
+        demoResetMsg: "🧪 Solde Démo réinitialisé à 100 pts et recharges Démo ouvertes (2/2)."
       }
     };
 
@@ -1338,7 +1515,7 @@
           html: `
             <p>تتيح السلوتات تحديد قيمة الرهان وإدارة الجولة قبل بدء الدوران:</p>
             <ul>
-              <li>يبدأ الرهان من <strong>5 نقاط</strong> ويمكن رفعه عبر زر <strong>(+)</strong> حتى حد أقصى <strong>100 نقطة</strong>، أو إعادته إلى <strong>بداية (5)</strong>.</li>
+              <li>يبدأ الرهان من <strong>5 نقاط</strong> ويمكن تعديله عبر (<strong>− / +</strong>) حتى حد أقصى <strong>100 نقطة</strong>، أو إعادته إلى <strong>بداية (5)</strong>.</li>
               <li>تُحتسب الجوائز وفق تطابق الرموز: <strong>1.5x</strong> لتطابق رمزين، و<strong>3x</strong> لتطابق ثلاثة رموز.</li>
               <li>يمنح اجتماع التاج الثلاثي (<strong>👑 👑 👑</strong>) الجائزة الكبرى بمضاعف <strong>10x</strong> من قيمة الرهان الحالي.</li>
             </ul>
@@ -1350,7 +1527,7 @@
             <p>يفصل التطبيق بين رصيد اللعب الحقيقي والرصيد التجريبي لضمان وضوح التجربة:</p>
             <ul>
               <li><strong>اللعب الحقيقي:</strong> يتيح زر <strong>(+)</strong> اختيار مبلغ الشحن بـ Pi حتى حد أقصى <strong>1,000 Pi</strong> وإتمامه عبر محفظة Pi.</li>
-              <li><strong>اللعب التجريبي:</strong> مخصص للتجربة والتدريب فقط، ورصيده غير قابل للاستبدال بعملات Pi.</li>
+              <li><strong>اللعب التجريبي:</strong> متاح حتى <strong>مرتين لكل باقة كل 12 ساعة</strong> للتجربة فقط، ورصيده غير قابل للاستبدال بعملات Pi.</li>
             </ul>
           `
         },
@@ -1415,7 +1592,7 @@
           html: `
             <p>Adjust your stake and manage rounds easily before spinning:</p>
             <ul>
-              <li>Bets start at <strong>5 points</strong> and increase with <strong>(+)</strong> up to <strong>100 points</strong>, or reset via <strong>Start (5)</strong>.</li>
+              <li>Bets start at <strong>5 points</strong> and adjust via (<strong>− / +</strong>) up to <strong>100 points</strong>, or reset via <strong>Start (5)</strong>.</li>
               <li>Payouts: <strong>1.5x</strong> for two matching symbols, and <strong>3x</strong> for three matching symbols.</li>
               <li>Three crowns (<strong>👑 👑 👑</strong>) award the Grand Jackpot at <strong>10x</strong> your current bet.</li>
             </ul>
@@ -1427,7 +1604,7 @@
             <p>Real and Demo balances are separated for clarity:</p>
             <ul>
               <li><strong>Real Play:</strong> Use <strong>(+)</strong> to select a Pi top-up amount up to <strong>1,000 Pi</strong> via your Pi wallet.</li>
-              <li><strong>Demo Play:</strong> Practice-only points that cannot be exchanged for Pi coins.</li>
+              <li><strong>Demo Play:</strong> Up to <strong>2 uses per pack every 12 hours</strong> for practice only; not redeemable for Pi coins.</li>
             </ul>
           `
         },
@@ -1489,7 +1666,7 @@
           title: "🎰 Guide Machines à Sous",
           html: `
             <ul>
-              <li>Mise de départ à <strong>5 points</strong>, extensible via <strong>(+)</strong> jusqu'à <strong>100 points</strong>, ou réinitialisable via <strong>Début (5)</strong>.</li>
+              <li>Mise de départ à <strong>5 points</strong>, réglable via (<strong>− / +</strong>) jusqu'à <strong>100 points</strong>, ou réinitialisable via <strong>Début (5)</strong>.</li>
               <li>Gains : <strong>1.5x</strong> pour 2 symboles identiques et <strong>3x</strong> pour 3 symboles identiques.</li>
               <li>Trois couronnes (<strong>👑 👑 👑</strong>) déclenchent le Jackpot à <strong>10x</strong> la mise.</li>
             </ul>
@@ -1500,7 +1677,7 @@
           html: `
             <ul>
               <li><strong>Mode Réel :</strong> Utilisez <strong>(+)</strong> pour choisir un montant jusqu'à <strong>1,000 Pi</strong> via votre portefeuille Pi.</li>
-              <li><strong>Mode Démo :</strong> Points d'entraînement uniquement, non échangeables en Pi.</li>
+              <li><strong>Mode Démo :</strong> Jusqu'à <strong>2 utilisations par pack toutes les 12 heures</strong> pour l'entraînement uniquement.</li>
             </ul>
           `
         },
@@ -1547,7 +1724,42 @@
 
     let currentLang = localStorage.getItem("pi_arena_lang") || "ar";
     let soundEnabled = localStorage.getItem("pi_arena_sound") !== "off";
+    let fastSpinEnabled = localStorage.getItem("pi_arena_fast_spin") === "on";
     let lastInfoModalKey = "guide";
+
+    function formatDurationHHMMSS(ms) {
+      const safeMs = Math.max(0, ms);
+      const totalSec = Math.floor(safeMs / 1000);
+      const hrs = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const secs = String(totalSec % 60).padStart(2, "0");
+      return `${hrs}:${mins}:${secs}`;
+    }
+
+    function getCurrentDemoCycleInfo() {
+      const now = Date.now();
+      const effectiveNow = Math.max(now, DEMO_CYCLE_EPOCH_MS);
+      const cycleIndex = Math.floor((effectiveNow - DEMO_CYCLE_EPOCH_MS) / TWELVE_HOURS_MS) + 1;
+      const cycleStart = DEMO_CYCLE_EPOCH_MS + (cycleIndex - 1) * TWELVE_HOURS_MS;
+      const nextResetMs = cycleStart + TWELVE_HOURS_MS;
+      const remainingMs = Math.max(0, nextResetMs - effectiveNow);
+      return { cycleIndex, remainingMs };
+    }
+
+    function loadDemoUsageForCurrentCycle() {
+      const { cycleIndex } = getCurrentDemoCycleInfo();
+      const raw = JSON.parse(localStorage.getItem("pi_arena_demo_usage_v2") || "null");
+      if (!raw || raw.cycleIndex !== cycleIndex) {
+        const fresh = { cycleIndex, counts: { starter: 0, vip: 0 } };
+        localStorage.setItem("pi_arena_demo_usage_v2", JSON.stringify(fresh));
+        return fresh;
+      }
+      return raw;
+    }
+
+    function saveDemoUsage(stateObj) {
+      localStorage.setItem("pi_arena_demo_usage_v2", JSON.stringify(stateObj));
+    }
 
     function playTone(freq = 520, durationMs = 90) {
       if (!soundEnabled) return;
@@ -1622,7 +1834,6 @@
       document.getElementById("slotsDesc").textContent = pack.slotsDesc;
       document.getElementById("jackpotNote").innerHTML = pack.jackpotNote;
       document.getElementById("resetBetBtn").textContent = pack.betReset;
-      document.getElementById("spinSlotsBtn").textContent = pack.spinSlotsBtn;
       document.getElementById("slotsLog").textContent = pack.slotsReady;
 
       document.getElementById("claimTitle").textContent = pack.claimTitle;
@@ -1667,6 +1878,20 @@
       if (soundEnabled) playTone(660, 100);
     }
 
+    function toggleFastSpin() {
+      fastSpinEnabled = !fastSpinEnabled;
+      localStorage.setItem("pi_arena_fast_spin", fastSpinEnabled ? "on" : "off");
+      syncFastSpinUI();
+      playTone(fastSpinEnabled ? 720 : 440, 70);
+    }
+
+    function syncFastSpinUI() {
+      const btn = document.getElementById("fastToggleBtn");
+      if (btn) {
+        btn.classList.toggle("active", fastSpinEnabled);
+      }
+    }
+
     function openSettingsModal() {
       document.getElementById("settingsFeedback").textContent = "";
       updateSoundUI();
@@ -1685,12 +1910,13 @@
     }
 
     function resetDemoAccount() {
+      const { cycleIndex } = getCurrentDemoCycleInfo();
       demoPoints = 100;
       demoEarnedTotal = 0;
-      demoUsage = { starter: 0, vip: 0 };
+      const fresh = { cycleIndex, counts: { starter: 0, vip: 0 } };
+      saveDemoUsage(fresh);
       localStorage.setItem("pi_arena_demo_points", "100");
       localStorage.setItem("pi_arena_demo_earned", "0");
-      localStorage.setItem("pi_arena_demo_usage", JSON.stringify(demoUsage));
       syncAllUI();
       document.getElementById("settingsFeedback").textContent = t().demoResetMsg;
     }
@@ -1725,7 +1951,6 @@
     let demoEarnedTotal = parseInt(localStorage.getItem("pi_arena_demo_earned") || "0", 10);
     let claimedPi = parseFloat(localStorage.getItem("pi_arena_claimed_pi") || "0");
     let lastClaimTime = parseInt(localStorage.getItem("pi_arena_last_claim") || "0", 10);
-    let demoUsage = JSON.parse(localStorage.getItem("pi_arena_demo_usage") || '{"starter":0,"vip":0}');
 
     let topupStepIndex = 0;
     let betIndex = 0;
@@ -1767,17 +1992,51 @@
       }
     }
 
+    function decreaseSlotBet() {
+      if (isSlotsSpinning) return;
+      if (betIndex > 0) {
+        betIndex -= 1;
+        syncSlotsUI();
+      }
+    }
+
     function resetBetToMin() {
       if (isSlotsSpinning) return;
       betIndex = 0;
       syncSlotsUI();
     }
 
+    function renderSymbolMarkup(sym) {
+      if (sym === "BAR") {
+        return `<span class="bar-token">BAR</span>`;
+      }
+      return sym;
+    }
+
+    function setReelVisual(reelEl, sym) {
+      const pool = [...REGULAR_SYMBOLS, JACKPOT_SYMBOL];
+      const idx = pool.indexOf(sym);
+      const topSym = pool[(idx + pool.length - 1) % pool.length];
+      const botSym = pool[(idx + 1) % pool.length];
+
+      reelEl.innerHTML = `
+        <span class="reel-ghost">${renderSymbolMarkup(topSym)}</span>
+        <span class="reel-main">${renderSymbolMarkup(sym)}</span>
+        <span class="reel-ghost">${renderSymbolMarkup(botSym)}</span>
+      `;
+    }
+
+    function formatPlainSymbol(sym) {
+      return sym === "BAR" ? "BAR" : sym;
+    }
+
     function syncSlotsUI() {
       const pack = t();
       const currentBet = getCurrentBet();
-      document.getElementById("currentBetLabel").textContent = pack.betDisplay(currentBet);
+      document.getElementById("currentBetDisplay").textContent = currentBet;
+      document.getElementById("decreaseBetBtn").disabled = isSlotsSpinning || betIndex <= 0;
       document.getElementById("increaseBetBtn").disabled = isSlotsSpinning || betIndex >= BET_LADDER.length - 1;
+      syncFastSpinUI();
 
       const canAffordBet = getCurrentPoints() >= currentBet;
       const spinSlotsBtn = document.getElementById("spinSlotsBtn");
@@ -1810,9 +2069,9 @@
       let s2 = REGULAR_SYMBOLS[Math.floor(Math.random() * REGULAR_SYMBOLS.length)];
       let s3 = REGULAR_SYMBOLS[Math.floor(Math.random() * REGULAR_SYMBOLS.length)];
 
-      if (s1 === JACKPOT_SYMBOL) s1 = "π";
-      if (s2 === JACKPOT_SYMBOL) s2 = "⚡";
-      if (s3 === JACKPOT_SYMBOL) s3 = "💎";
+      if (s1 === JACKPOT_SYMBOL) s1 = "🍒";
+      if (s2 === JACKPOT_SYMBOL) s2 = "🍊";
+      if (s3 === JACKPOT_SYMBOL) s3 = "BAR";
 
       return {
         reels: [s1, s2, s3],
@@ -1844,50 +2103,55 @@
       const visualPool = [...REGULAR_SYMBOLS, JACKPOT_SYMBOL];
       logEl.textContent = `🎰 (${betAmount})...`;
 
+      const stepDelay = fastSpinEnabled ? 45 : 95;
+      const maxTicks = fastSpinEnabled ? 6 : 11;
+
       let ticks = 0;
       const anim = setInterval(() => {
-        reel1.textContent = visualPool[Math.floor(Math.random() * visualPool.length)];
-        reel2.textContent = visualPool[Math.floor(Math.random() * visualPool.length)];
-        reel3.textContent = visualPool[Math.floor(Math.random() * visualPool.length)];
+        setReelVisual(reel1, visualPool[Math.floor(Math.random() * visualPool.length)]);
+        setReelVisual(reel2, visualPool[Math.floor(Math.random() * visualPool.length)]);
+        setReelVisual(reel3, visualPool[Math.floor(Math.random() * visualPool.length)]);
         ticks += 1;
 
-        if (ticks >= 10) {
+        if (ticks >= maxTicks) {
           clearInterval(anim);
 
           const result = generateSlotOutcome();
           const [s1, s2, s3] = result.reels;
 
-          reel1.textContent = s1;
-          reel2.textContent = s2;
-          reel3.textContent = s3;
+          setReelVisual(reel1, s1);
+          setReelVisual(reel2, s2);
+          setReelVisual(reel3, s3);
+
+          const labelCombo = `[${formatPlainSymbol(s1)} ${formatPlainSymbol(s2)} ${formatPlainSymbol(s3)}]`;
 
           if (result.outcome === "jackpot") {
             const payout = betAmount * 10;
             setCurrentPoints(getCurrentPoints() + payout);
             addCurrentEarnedTotal(payout - betAmount);
             playTone(880, 220);
-            logEl.textContent = `👑🔥 10x (+${payout}) [${s1} ${s2} ${s3}]`;
+            logEl.textContent = `👑🔥 10x (+${payout}) ${labelCombo}`;
           } else if (s1 === s2 && s2 === s3) {
             const payout = betAmount * 3;
             setCurrentPoints(getCurrentPoints() + payout);
             addCurrentEarnedTotal(payout - betAmount);
             playTone(740, 150);
-            logEl.textContent = `🎉 3x (+${payout}) [${s1} ${s2} ${s3}]`;
+            logEl.textContent = `🎉 3x (+${payout}) ${labelCombo}`;
           } else if (s1 === s2 || s2 === s3 || s1 === s3) {
             const payout = Math.round(betAmount * 1.5);
             setCurrentPoints(getCurrentPoints() + payout);
             addCurrentEarnedTotal(Math.max(0, payout - betAmount));
             playTone(620, 110);
-            logEl.textContent = `✨ 1.5x (+${payout}) [${s1} ${s2} ${s3}]`;
+            logEl.textContent = `✨ 1.5x (+${payout}) ${labelCombo}`;
           } else {
             playTone(260, 120);
-            logEl.textContent = `❌ -${betAmount} [${s1} ${s2} ${s3}]`;
+            logEl.textContent = `❌ -${betAmount} ${labelCombo}`;
           }
 
           isSlotsSpinning = false;
           syncAllUI();
         }
-      }, 95);
+      }, stepDelay);
     }
 
     function getCurrentPoints() {
@@ -2030,10 +2294,16 @@
       } else {
         titleEl.textContent = pack.topUpDemoTitle;
         descEl.textContent = pack.topUpDemoDesc;
-        const starterLeft = Math.max(0, MAX_DEMO_USES_PER_PACK - (demoUsage.starter || 0));
-        const vipLeft = Math.max(0, MAX_DEMO_USES_PER_PACK - (demoUsage.vip || 0));
+
+        const cycleState = loadDemoUsageForCurrentCycle();
+        const { remainingMs } = getCurrentDemoCycleInfo();
+        const starterLeft = Math.max(0, MAX_DEMO_USES_PER_PACK - (cycleState.counts.starter || 0));
+        const vipLeft = Math.max(0, MAX_DEMO_USES_PER_PACK - (cycleState.counts.vip || 0));
 
         actionsEl.innerHTML = `
+          <div id="demoCycleTimerText" class="demo-timer-strip">
+            ${pack.demoCycleInfo(formatDurationHHMMSS(remainingMs))}
+          </div>
           <button type="button" class="btn-gold" ${starterLeft <= 0 ? "disabled" : ""} onclick="demoTopUp('starter', 50)">
             +50 (${starterLeft}/${MAX_DEMO_USES_PER_PACK})
           </button>
@@ -2041,6 +2311,30 @@
             +300 (${vipLeft}/${MAX_DEMO_USES_PER_PACK})
           </button>
         `;
+      }
+    }
+
+    function refreshLiveTimers() {
+      updateCooldownUI();
+      if (gameMode === "demo") {
+        const timerEl = document.getElementById("demoCycleTimerText");
+        const cycleState = loadDemoUsageForCurrentCycle();
+        const { remainingMs } = getCurrentDemoCycleInfo();
+        if (timerEl) {
+          timerEl.textContent = t().demoCycleInfo(formatDurationHHMMSS(remainingMs));
+        }
+        const starterLeft = Math.max(0, MAX_DEMO_USES_PER_PACK - (cycleState.counts.starter || 0));
+        const vipLeft = Math.max(0, MAX_DEMO_USES_PER_PACK - (cycleState.counts.vip || 0));
+        const btns = document.querySelectorAll("#topUpActions button");
+        if (btns.length >= 2) {
+          const prevStarterDisabled = btns[0].disabled;
+          const prevVipDisabled = btns[1].disabled;
+          const nextStarterDisabled = starterLeft <= 0;
+          const nextVipDisabled = vipLeft <= 0;
+          if (prevStarterDisabled !== nextStarterDisabled || prevVipDisabled !== nextVipDisabled) {
+            renderTopUpSection();
+          }
+        }
       }
     }
 
@@ -2096,7 +2390,8 @@
     }
 
     function demoTopUp(packKey, ptsAmount) {
-      const usedCount = demoUsage[packKey] || 0;
+      const cycleState = loadDemoUsageForCurrentCycle();
+      const usedCount = cycleState.counts[packKey] || 0;
       const logEl = document.getElementById("paymentStatus");
 
       if (usedCount >= MAX_DEMO_USES_PER_PACK) {
@@ -2104,8 +2399,8 @@
         return;
       }
 
-      demoUsage[packKey] = usedCount + 1;
-      localStorage.setItem("pi_arena_demo_usage", JSON.stringify(demoUsage));
+      cycleState.counts[packKey] = usedCount + 1;
+      saveDemoUsage(cycleState);
 
       setCurrentPoints(getCurrentPoints() + ptsAmount);
       syncAllUI();
@@ -2129,11 +2424,7 @@
 
       if (remainingMs > 0) {
         claimBtn.disabled = true;
-        const totalSec = Math.floor(remainingMs / 1000);
-        const hrs = String(Math.floor(totalSec / 3600)).padStart(2, "0");
-        const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-        const secs = String(totalSec % 60).padStart(2, "0");
-        cooldownText.textContent = pack.claimCooldown(`${hrs}:${mins}:${secs}`);
+        cooldownText.textContent = pack.claimCooldown(formatDurationHHMMSS(remainingMs));
       } else {
         claimBtn.disabled = realPoints < CLAIM_COST_POINTS;
         cooldownText.textContent =
@@ -2532,8 +2823,11 @@
     }
 
     window.addEventListener("load", () => {
+      setReelVisual(document.getElementById("reel1"), "🍒");
+      setReelVisual(document.getElementById("reel2"), "🍊");
+      setReelVisual(document.getElementById("reel3"), "BAR");
       setLanguage(currentLang);
-      setInterval(updateCooldownUI, 1000);
+      setInterval(refreshLiveTimers, 1000);
       setTimeout(() => {
         authenticateUser();
       }, 250);

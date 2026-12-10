@@ -6,15 +6,17 @@
   <title data-i18n="appTitle">باي أرينا | Pi Arena</title>
   <style>
     :root {
-      --bg-main: #0f172a;
-      --bg-card: #1e293b;
-      --bg-item: #0f172a;
+      --bg-main: #0b1120;
+      --bg-card: #111827;
+      --bg-box: #1e293b;
       --bg-hint: #172554;
       --border-hint: #1d4ed8;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #f59e0b;
       --accent-hover: #d97706;
+      --success: #10b981;
+      --danger: #ef4444;
       --border: #334155;
     }
 
@@ -39,31 +41,65 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
       background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
     .brand-title {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
     }
 
-    .arena-container {
-      max-width: 640px;
-      margin: 32px auto;
-      padding: 0 16px;
+    .container {
+      max-width: 760px;
+      margin: 20px auto 40px;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
     .card {
       background-color: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 24px;
+      padding: 18px;
     }
 
-    .card h2 {
+    .card h2,
+    .card h3 {
       margin-top: 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background-color: var(--bg-box);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
     }
 
     .hint-box {
@@ -71,28 +107,77 @@
       border: 1px solid var(--border-hint);
       border-radius: 12px;
       padding: 12px 14px;
-      margin: 14px 0;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       line-height: 1.5;
       color: #dbeafe;
     }
 
-    .status-row {
+    .wheel-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin: 12px 0;
+    }
+
+    .wheel-disc {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 5px solid var(--accent);
+      background: conic-gradient(
+        #1d4ed8 0deg 90deg,
+        #059669 90deg 180deg,
+        #d97706 180deg 270deg,
+        #dc2626 270deg 360deg
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slot-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .slot-reel {
+      background-color: var(--bg-box);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 8px;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .controls-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      margin: 16px 0 20px;
-      color: var(--text-muted);
+      gap: 10px;
+      margin-top: 10px;
     }
 
-    .status-row strong {
-      color: var(--accent);
-    }
-
-    button,
-    select {
+    input[type="number"],
+    select,
+    button {
       font: inherit;
+    }
+
+    input[type="number"] {
+      width: 110px;
+      background-color: var(--bg-box);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
     }
 
     .btn-primary,
@@ -101,7 +186,7 @@
     .icon-btn {
       border: none;
       border-radius: 10px;
-      padding: 10px 16px;
+      padding: 10px 15px;
       cursor: pointer;
       transition: 0.2s ease;
       white-space: nowrap;
@@ -118,22 +203,15 @@
     }
 
     .btn-secondary {
-      background-color: #334155;
+      background-color: var(--bg-box);
       color: var(--text-main);
-    }
-
-    .btn-secondary:hover {
-      background-color: #475569;
+      border: 1px solid var(--border);
     }
 
     .btn-ghost {
       background-color: transparent;
       color: var(--text-muted);
       border: 1px solid var(--border);
-    }
-
-    .btn-ghost:hover {
-      color: var(--text-main);
     }
 
     .icon-btn {
@@ -143,10 +221,26 @@
       padding: 6px 10px;
     }
 
+    .feedback-text {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      min-height: 20px;
+    }
+
+    .feedback-ok {
+      color: var(--success);
+    }
+
+    .feedback-err {
+      color: var(--danger);
+    }
+
+    /* نافذة الإعدادات */
     .settings-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(2, 6, 23, 0.72);
+      background-color: rgba(2, 6, 23, 0.75);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -161,7 +255,6 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
     .settings-header,
@@ -170,7 +263,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 16px 20px;
+      padding: 14px 18px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -181,43 +274,37 @@
 
     .settings-header h2 {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
     }
 
     .settings-body {
-      padding: 16px 20px;
+      padding: 14px 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .setting-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      background-color: var(--bg-item);
+      gap: 12px;
+      background-color: var(--bg-box);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
-    }
-
-    .setting-info {
-      flex: 1;
-      min-width: 0;
+      padding: 12px;
     }
 
     .setting-title {
       display: block;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .setting-desc {
       margin: 0;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      line-height: 1.4;
     }
 
     .setting-select {
@@ -225,14 +312,14 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 7px 10px;
     }
 
     .switch {
       position: relative;
       display: inline-block;
-      width: 48px;
-      height: 26px;
+      width: 46px;
+      height: 24px;
       flex-shrink: 0;
     }
 
@@ -247,19 +334,19 @@
       inset: 0;
       background-color: #475569;
       border-radius: 999px;
-      transition: 0.25s;
+      transition: 0.2s;
     }
 
     .slider::before {
       content: "";
       position: absolute;
-      height: 20px;
-      width: 20px;
+      height: 18px;
+      width: 18px;
       inset-inline-start: 3px;
       bottom: 3px;
       background-color: #ffffff;
       border-radius: 50%;
-      transition: 0.25s;
+      transition: 0.2s;
     }
 
     .switch input:checked + .slider {
@@ -273,6 +360,12 @@
     html[dir="rtl"] .switch input:checked + .slider::before {
       transform: translateX(-22px);
     }
+
+    @media (max-width: 520px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -283,29 +376,78 @@
     </button>
   </header>
 
-  <main class="arena-container">
+  <main class="container">
+    <!-- لوحة النقاط والصعوبة -->
     <section class="card">
-      <h2 data-i18n="welcomeTitle">مرحباً بك في ساحة التحدي</h2>
-      <p data-i18n="welcomeDesc">اختر لغتك أو عدّل تفضيلات اللعب من قائمة الإعدادات في أي وقت.</p>
-
-      <div id="rulesHintBox" class="hint-box" data-i18n="rulesHintText">
-        تلميح الجولة: تحقق من قيمة النقاط والمخاطرة قبل تأكيد الرهان أو بدء التحدي، ولا تتجاوز حدودك المحددة.
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="pointsLabel">نقاط اللعبة</span>
+          <span id="pointsValue" class="stat-value">100</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="difficultyLabel">مستوى الصعوبة</span>
+          <span id="difficultyValue" class="stat-value">عادي</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="sdkStatusLabel">بيئة التشغيل</span>
+          <span id="sdkStatusValue" class="stat-value">فحص...</span>
+        </div>
       </div>
 
-      <div class="status-row">
-        <span data-i18n="currentLangLabel">اللغة الحالية:</span>
-        <strong id="activeLangBadge">العربية</strong>
-        <span>|</span>
-        <span data-i18n="soundStatusLabel">الصوت:</span>
-        <strong id="activeSoundBadge">مفعّل</strong>
+      <div id="rulesHintBox" class="hint-box" style="margin-top: 12px;" data-i18n="rulesHintText">
+        تلميح: النقاط داخل اللعبة نقاط تحدٍ وقواعد، وقد تؤدي الإجابات الخاطئة أو الرهان غير المحسوب إلى خصم نقاط.
       </div>
+    </section>
 
-      <button id="spinDemoBtn" class="btn-primary" type="button" data-i18n="spinWheel">
-        أدر العجلة
-      </button>
+    <!-- عجلة التحديات -->
+    <section class="card">
+      <h2 data-i18n="wheelTitle">عجلة التحديات (Trivia)</h2>
+      <p style="color: var(--text-muted); margin-top: 0;" data-i18n="wheelDesc">
+        أدر العجلة لفتح تحدٍ سريع وكسب أو خسارة نقاط حسب النتيجة.
+      </p>
+      <div class="wheel-stage">
+        <div id="wheelDisc" class="wheel-disc">ARENA</div>
+        <button id="spinWheelBtn" class="btn-primary" type="button" data-i18n="spinWheel">
+          أدر العجلة
+        </button>
+      </div>
+      <div id="wheelFeedback" class="feedback-text"></div>
+    </section>
+
+    <!-- خانات الرهان / السلوت -->
+    <section class="card">
+      <h2 data-i18n="slotTitle">خانات الرهان / السلوت</h2>
+      <div class="slot-row">
+        <div id="reel1" class="slot-reel">π</div>
+        <div id="reel2" class="slot-reel">★</div>
+        <div id="reel3" class="slot-reel">⚡</div>
+      </div>
+      <div class="controls-row">
+        <label for="betInput" data-i18n="betAmountLabel">قيمة الرهان:</label>
+        <input id="betInput" type="number" min="5" max="50" step="5" value="10" />
+        <button id="playSlotBtn" class="btn-primary" type="button" data-i18n="playSlotBtn">
+          تشغيل السلوت
+        </button>
+      </div>
+      <div id="slotFeedback" class="feedback-text"></div>
+    </section>
+
+    <!-- الدفع / الشحن -->
+    <section class="card">
+      <h2 data-i18n="paymentTitle">شحن نقاط التجربة / الدفع</h2>
+      <p style="color: var(--text-muted); margin-top: 0;" data-i18n="paymentDesc">
+        ربط دورة الدفع عبر Pi SDK عند توفره داخل Pi Browser، أو محاكاة الشحن بأمان خارج البيئة الرسمية.
+      </p>
+      <div class="controls-row">
+        <button id="topUpBtn" class="btn-secondary" type="button" data-i18n="topUpBtn">
+          شحن +50 نقطة
+        </button>
+      </div>
+      <div id="paymentFeedback" class="feedback-text"></div>
     </section>
   </main>
 
+  <!-- نافذة الإعدادات -->
   <div id="settingsBackdrop" class="settings-backdrop hidden" aria-hidden="true">
     <aside
       id="settingsModal"
@@ -316,16 +458,13 @@
     >
       <div class="settings-header">
         <h2 id="settingsModalTitle" data-i18n="settingsTitle">الإعدادات</h2>
-        <button id="closeSettingsBtn" class="icon-btn" type="button" aria-label="Close">
-          ✕
-        </button>
+        <button id="closeSettingsBtn" class="icon-btn" type="button" aria-label="Close">✕</button>
       </div>
-
       <div class="settings-body">
         <div class="setting-item">
-          <div class="setting-info">
+          <div>
             <label for="languageSelect" class="setting-title" data-i18n="languageLabel">اللغة</label>
-            <p class="setting-desc" data-i18n="languageDesc">تغيير لغة الواجهة واتجاه الصفحة تلقائياً</p>
+            <p class="setting-desc" data-i18n="languageDesc">تبديل العربية والإنجليزية واتجاه الصفحة</p>
           </div>
           <select id="languageSelect" class="setting-select">
             <option value="ar">العربية (AR)</option>
@@ -334,9 +473,9 @@
         </div>
 
         <div class="setting-item">
-          <div class="setting-info">
+          <div>
             <span class="setting-title" data-i18n="soundLabel">المؤثرات الصوتية</span>
-            <p class="setting-desc" data-i18n="soundDesc">أصوات دوران العجلة والتنبيهات داخل اللعبة</p>
+            <p class="setting-desc" data-i18n="soundDesc">تشغيل أو كتم أصوات التفاعل</p>
           </div>
           <label class="switch">
             <input id="soundToggle" type="checkbox" checked />
@@ -345,9 +484,9 @@
         </div>
 
         <div class="setting-item">
-          <div class="setting-info">
+          <div>
             <span class="setting-title" data-i18n="hintsLabel">تلميحات القواعد والنقاط</span>
-            <p class="setting-desc" data-i18n="hintsDesc">إظهار توضيح النقاط والرهان قبل بدء الجولة</p>
+            <p class="setting-desc" data-i18n="hintsDesc">إظهار أو إخفاء تلميح القواعد</p>
           </div>
           <label class="switch">
             <input id="hintsToggle" type="checkbox" checked />
@@ -355,7 +494,6 @@
           </label>
         </div>
       </div>
-
       <div class="settings-footer">
         <button id="resetSettingsBtn" class="btn-ghost" type="button" data-i18n="resetDefaults">
           استعادة الافتراضي
@@ -368,103 +506,147 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "pi_arena_settings_v1";
+    const STORAGE_KEY = "pi_arena_full_state_v1";
 
-    const DEFAULT_SETTINGS = Object.freeze({
+    const DEFAULT_STATE = Object.freeze({
       lang: "ar",
       soundEnabled: true,
-      hintsEnabled: true
+      hintsEnabled: true,
+      points: 100,
+      streak: 0,
+      wheelAngle: 0
     });
 
     const TRANSLATIONS = {
       ar: {
         dir: "rtl",
-        langName: "العربية",
-        soundOn: "مفعّل",
-        soundOff: "مكتوم",
-        appTitle: "باي أرينا | Pi Arena",
+        appTitle: "باي أرينا",
         openSettings: "الإعدادات",
-        welcomeTitle: "مرحباً بك في ساحة التحدي",
-        welcomeDesc: "اختر لغتك أو عدّل تفضيلات اللعب من قائمة الإعدادات في أي وقت.",
-        rulesHintText: "تلميح الجولة: راجع قواعد النقاط والرهان قبل بدء التحدي لضمان تجربة واضحة ومنظمة.",
-        currentLangLabel: "اللغة الحالية:",
-        soundStatusLabel: "الصوت:",
+        pointsLabel: "نقاط اللعبة",
+        difficultyLabel: "مستوى الصعوبة",
+        sdkStatusLabel: "بيئة التشغيل",
+        sdkBrowser: "Pi SDK متاح",
+        sdkWeb: "وضع ويب / معاينة",
+        diffEasy: "سهل",
+        diffNormal: "عادي",
+        diffHard: "متقدم",
+        rulesHintText: "تلميح: راجع النقاط والمخاطرة قبل الرهان؛ الإجابات أو الرهانات غير الموفقة قد تخصم نقاطاً.",
+        wheelTitle: "عجلة التحديات (Trivia)",
+        wheelDesc: "أدر العجلة لفتح تحدٍ سريع وكسب أو خسارة نقاط حسب النتيجة.",
         spinWheel: "أدر العجلة",
-        spinFeedback: "تم تشغيل جولة العجلة بنجاح.",
+        slotTitle: "خانات الرهان / السلوت",
+        betAmountLabel: "قيمة الرهان:",
+        playSlotBtn: "تشغيل السلوت",
+        paymentTitle: "شحن نقاط التجربة / الدفع",
+        paymentDesc: "يربط دورة الدفع عبر Pi SDK عند توفره داخل Pi Browser، أو يفعّل محاكاة الشحن خارج البيئة الرسمية.",
+        topUpBtn: "شحن +50 نقطة",
         settingsTitle: "الإعدادات",
         languageLabel: "اللغة",
-        languageDesc: "تغيير لغة الواجهة واتجاه الصفحة تلقائياً",
+        languageDesc: "تبديل العربية والإنجليزية واتجاه الصفحة",
         soundLabel: "المؤثرات الصوتية",
-        soundDesc: "أصوات دوران العجلة والتنبيهات داخل اللعبة",
+        soundDesc: "تشغيل أو كتم أصوات التفاعل",
         hintsLabel: "تلميحات القواعد والنقاط",
-        hintsDesc: "إظهار توضيح النقاط والرهان قبل بدء الجولة",
+        hintsDesc: "إظهار أو إخفاء تلميح القواعد",
         resetDefaults: "استعادة الافتراضي",
-        doneBtn: "تم"
+        doneBtn: "تم",
+        wheelWin: "أحسنت! ربحت +{pts} نقطة في تحدي العجلة.",
+        wheelLoss: "حظاً أوفر! تم خصم {pts} نقطة وفق قواعد التحدي.",
+        betInvalid: "أدخل قيمة رهان صالحة لا تتجاوز رصيد نقاطك الحالي.",
+        slotWin: "تطابق رائع! ربحت +{pts} نقطة.",
+        slotLoss: "لم تتحقق المطابقة؛ تم خصم {pts} نقطة.",
+        topUpSimulated: "تمت محاكاة شحن +50 نقطة بنجاح (خارج وضع Pi SDK المباشر).",
+        topUpSdkInit: "تم بدء طلب دفع عبر Pi SDK..."
       },
       en: {
         dir: "ltr",
-        langName: "English",
-        soundOn: "On",
-        soundOff: "Muted",
         appTitle: "Pi Arena",
         openSettings: "Settings",
-        welcomeTitle: "Welcome to the Arena",
-        welcomeDesc: "Switch your language or adjust gameplay preferences from Settings anytime.",
-        rulesHintText: "Round Hint: Review points and wager rules before starting a challenge.",
-        currentLangLabel: "Current Language:",
-        soundStatusLabel: "Sound:",
+        pointsLabel: "Arena Points",
+        difficultyLabel: "Difficulty",
+        sdkStatusLabel: "Environment",
+        sdkBrowser: "Pi SDK Ready",
+        sdkWeb: "Web / Preview",
+        diffEasy: "Easy",
+        diffNormal: "Normal",
+        diffHard: "Hard",
+        rulesHintText: "Hint: Check points and risk before wagering; missed challenges or bets may deduct points.",
+        wheelTitle: "Trivia Challenge Wheel",
+        wheelDesc: "Spin the wheel for a quick challenge to win or lose points based on the outcome.",
         spinWheel: "Spin Wheel",
-        spinFeedback: "Wheel round started successfully.",
+        slotTitle: "Wager / Slot Reels",
+        betAmountLabel: "Wager:",
+        playSlotBtn: "Spin Reels",
+        paymentTitle: "Top-up / Payment Flow",
+        paymentDesc: "Connects to Pi SDK payment lifecycle inside Pi Browser, or runs a safe simulation outside SDK.",
+        topUpBtn: "Top-up +50 Pts",
         settingsTitle: "Settings",
         languageLabel: "Language",
-        languageDesc: "Switch UI language and text direction automatically",
+        languageDesc: "Switch Arabic/English and layout direction",
         soundLabel: "Sound Effects",
-        soundDesc: "Wheel spin audio and in-game alerts",
+        soundDesc: "Enable or mute interaction audio",
         hintsLabel: "Rules & Points Hints",
-        hintsDesc: "Show points and wager hints before starting a round",
+        hintsDesc: "Show or hide the rules hint box",
         resetDefaults: "Reset Defaults",
-        doneBtn: "Done"
+        doneBtn: "Done",
+        wheelWin: "Great job! You won +{pts} points on the wheel.",
+        wheelLoss: "Tough round! -{pts} points deducted per challenge rules.",
+        betInvalid: "Enter a valid wager within your current points balance.",
+        slotWin: "Nice match! You won +{pts} points.",
+        slotLoss: "No match; {pts} points deducted.",
+        topUpSimulated: "Simulated +50 points top-up (outside live Pi SDK).",
+        topUpSdkInit: "Initiating Pi SDK payment request..."
       }
     };
 
-    function sanitizeSettings(rawObj) {
-      const candidate = rawObj && typeof rawObj === "object" ? rawObj : {};
-      const validLang = Object.prototype.hasOwnProperty.call(TRANSLATIONS, candidate.lang)
-        ? candidate.lang
-        : DEFAULT_SETTINGS.lang;
+    function sanitizeState(raw) {
+      const src = raw && typeof raw === "object" ? raw : {};
+      const lang = Object.prototype.hasOwnProperty.call(TRANSLATIONS, src.lang)
+        ? src.lang
+        : DEFAULT_STATE.lang;
+      const points =
+        typeof src.points === "number" && Number.isFinite(src.points)
+          ? Math.max(-500, Math.min(100000, Math.round(src.points)))
+          : DEFAULT_STATE.points;
+      const streak =
+        typeof src.streak === "number" && Number.isFinite(src.streak)
+          ? Math.max(0, Math.min(100, Math.round(src.streak)))
+          : DEFAULT_STATE.streak;
+      const wheelAngle =
+        typeof src.wheelAngle === "number" && Number.isFinite(src.wheelAngle)
+          ? src.wheelAngle
+          : DEFAULT_STATE.wheelAngle;
 
       return {
-        lang: validLang,
+        lang,
         soundEnabled:
-          typeof candidate.soundEnabled === "boolean"
-            ? candidate.soundEnabled
-            : DEFAULT_SETTINGS.soundEnabled,
+          typeof src.soundEnabled === "boolean" ? src.soundEnabled : DEFAULT_STATE.soundEnabled,
         hintsEnabled:
-          typeof candidate.hintsEnabled === "boolean"
-            ? candidate.hintsEnabled
-            : DEFAULT_SETTINGS.hintsEnabled
+          typeof src.hintsEnabled === "boolean" ? src.hintsEnabled : DEFAULT_STATE.hintsEnabled,
+        points,
+        streak,
+        wheelAngle
       };
     }
 
-    function loadSettings() {
+    function loadState() {
       try {
-        if (!window.localStorage) return { ...DEFAULT_SETTINGS };
+        if (!window.localStorage) return { ...DEFAULT_STATE };
         const raw = window.localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { ...DEFAULT_SETTINGS };
-        return sanitizeSettings(JSON.parse(raw));
+        if (!raw) return { ...DEFAULT_STATE };
+        return sanitizeState(JSON.parse(raw));
       } catch {
-        return { ...DEFAULT_SETTINGS };
+        return { ...DEFAULT_STATE };
       }
     }
 
-    function saveSettings(settings) {
+    function saveState(st) {
       try {
         if (!window.localStorage) return;
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitizeSettings(settings)));
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitizeState(st)));
       } catch {}
     }
 
-    function playToneIfEnabled(enabled) {
+    function playTone(enabled, freq = 540) {
       if (!enabled) return;
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -473,7 +655,7 @@
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "triangle";
-        osc.frequency.setValueAtTime(520, ctx.currentTime);
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
         gain.gain.setValueAtTime(0.06, ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
         osc.connect(gain);
@@ -483,27 +665,45 @@
       } catch {}
     }
 
-    let currentSettings = loadSettings();
+    function getDifficultyKey(points, streak) {
+      if (points >= 200 || streak >= 3) return "diffHard";
+      if (points < 50) return "diffEasy";
+      return "diffNormal";
+    }
 
-    const elements = {
-      openBtn: document.getElementById("openSettingsBtn"),
-      closeBtn: document.getElementById("closeSettingsBtn"),
-      saveCloseBtn: document.getElementById("saveCloseBtn"),
-      resetBtn: document.getElementById("resetSettingsBtn"),
-      spinBtn: document.getElementById("spinDemoBtn"),
+    let state = loadState();
+
+    const els = {
+      pointsValue: document.getElementById("pointsValue"),
+      difficultyValue: document.getElementById("difficultyValue"),
+      sdkStatusValue: document.getElementById("sdkStatusValue"),
       hintBox: document.getElementById("rulesHintBox"),
-      backdrop: document.getElementById("settingsBackdrop"),
-      modal: document.getElementById("settingsModal"),
-      langSelect: document.getElementById("languageSelect"),
+      wheelDisc: document.getElementById("wheelDisc"),
+      spinWheelBtn: document.getElementById("spinWheelBtn"),
+      wheelFeedback: document.getElementById("wheelFeedback"),
+      reel1: document.getElementById("reel1"),
+      reel2: document.getElementById("reel2"),
+      reel3: document.getElementById("reel3"),
+      betInput: document.getElementById("betInput"),
+      playSlotBtn: document.getElementById("playSlotBtn"),
+      slotFeedback: document.getElementById("slotFeedback"),
+      topUpBtn: document.getElementById("topUpBtn"),
+      paymentFeedback: document.getElementById("paymentFeedback"),
+      openSettingsBtn: document.getElementById("openSettingsBtn"),
+      closeSettingsBtn: document.getElementById("closeSettingsBtn"),
+      saveCloseBtn: document.getElementById("saveCloseBtn"),
+      resetSettingsBtn: document.getElementById("resetSettingsBtn"),
+      settingsBackdrop: document.getElementById("settingsBackdrop"),
+      languageSelect: document.getElementById("languageSelect"),
       soundToggle: document.getElementById("soundToggle"),
-      hintsToggle: document.getElementById("hintsToggle"),
-      activeLangBadge: document.getElementById("activeLangBadge"),
-      activeSoundBadge: document.getElementById("activeSoundBadge")
+      hintsToggle: document.getElementById("hintsToggle")
     };
 
-    function applyTranslations(settings) {
-      const dict = TRANSLATIONS[settings.lang] || TRANSLATIONS.ar;
-      document.documentElement.lang = settings.lang;
+    function renderAll() {
+      state = sanitizeState(state);
+      const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.ar;
+
+      document.documentElement.lang = state.lang;
       document.documentElement.dir = dict.dir;
       document.title = dict.appTitle;
 
@@ -514,117 +714,190 @@
         }
       });
 
-      if (elements.activeLangBadge) {
-        elements.activeLangBadge.textContent = dict.langName;
+      if (els.pointsValue) els.pointsValue.textContent = String(state.points);
+      if (els.difficultyValue) {
+        els.difficultyValue.textContent = dict[getDifficultyKey(state.points, state.streak)];
       }
-
-      if (elements.activeSoundBadge) {
-        elements.activeSoundBadge.textContent = settings.soundEnabled ? dict.soundOn : dict.soundOff;
+      if (els.sdkStatusValue) {
+        const hasPi = typeof window.Pi !== "undefined";
+        els.sdkStatusValue.textContent = hasPi ? dict.sdkBrowser : dict.sdkWeb;
       }
-    }
-
-    function syncControlsWithState(settings) {
-      if (elements.langSelect) elements.langSelect.value = settings.lang;
-      if (elements.soundToggle) elements.soundToggle.checked = settings.soundEnabled;
-      if (elements.hintsToggle) elements.hintsToggle.checked = settings.hintsEnabled;
-      if (elements.hintBox) {
-        elements.hintBox.classList.toggle("hidden", !settings.hintsEnabled);
+      if (els.hintBox) {
+        els.hintBox.classList.toggle("hidden", !state.hintsEnabled);
       }
+      if (els.wheelDisc) {
+        els.wheelDisc.style.transform = `rotate(${state.wheelAngle}deg)`;
+      }
+      if (els.languageSelect) els.languageSelect.value = state.lang;
+      if (els.soundToggle) els.soundToggle.checked = state.soundEnabled;
+      if (els.hintsToggle) els.hintsToggle.checked = state.hintsEnabled;
+
+      saveState(state);
     }
 
-    function emitSettingsUpdate(settings) {
-      document.dispatchEvent(
-        new CustomEvent("piArenaSettingsChanged", {
-          detail: { ...settings }
-        })
-      );
+    function setFeedback(el, text, type = "") {
+      if (!el) return;
+      el.textContent = text;
+      el.className = "feedback-text" + (type ? " " + type : "");
     }
 
-    function applyAllSettings() {
-      currentSettings = sanitizeSettings(currentSettings);
-      applyTranslations(currentSettings);
-      syncControlsWithState(currentSettings);
-      saveSettings(currentSettings);
-      emitSettingsUpdate(currentSettings);
+    // عجلة التحديات
+    if (els.spinWheelBtn) {
+      els.spinWheelBtn.addEventListener("click", () => {
+        const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.ar;
+        const extraDeg = 720 + Math.floor(Math.random() * 360);
+        state.wheelAngle += extraDeg;
+        const won = Math.random() >= 0.4;
+        const delta = 15;
+
+        if (won) {
+          state.points += delta;
+          state.streak += 1;
+          playTone(state.soundEnabled, 680);
+          setFeedback(els.wheelFeedback, dict.wheelWin.replace("{pts}", delta), "feedback-ok");
+        } else {
+          state.points -= delta;
+          state.streak = 0;
+          playTone(state.soundEnabled, 260);
+          setFeedback(els.wheelFeedback, dict.wheelLoss.replace("{pts}", delta), "feedback-err");
+        }
+        renderAll();
+      });
     }
 
-    function openModal() {
-      if (!elements.backdrop) return;
-      syncControlsWithState(currentSettings);
-      elements.backdrop.classList.remove("hidden");
-      elements.backdrop.setAttribute("aria-hidden", "false");
+    // خانات الرهان / السلوت
+    if (els.playSlotBtn) {
+      els.playSlotBtn.addEventListener("click", () => {
+        const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.ar;
+        const bet = Math.round(Number(els.betInput ? els.betInput.value : 0));
+
+        if (!Number.isFinite(bet) || bet <= 0 || bet > Math.max(0, state.points)) {
+          playTone(state.soundEnabled, 220);
+          setFeedback(els.slotFeedback, dict.betInvalid, "feedback-err");
+          return;
+        }
+
+        const symbols = ["π", "★", "⚡", "◆"];
+        const r1 = symbols[Math.floor(Math.random() * symbols.length)];
+        const r2 = symbols[Math.floor(Math.random() * symbols.length)];
+        const r3 = symbols[Math.floor(Math.random() * symbols.length)];
+
+        if (els.reel1) els.reel1.textContent = r1;
+        if (els.reel2) els.reel2.textContent = r2;
+        if (els.reel3) els.reel3.textContent = r3;
+
+        if (r1 === r2 && r2 === r3) {
+          const winPts = bet * 2;
+          state.points += winPts;
+          state.streak += 1;
+          playTone(state.soundEnabled, 760);
+          setFeedback(els.slotFeedback, dict.slotWin.replace("{pts}", winPts), "feedback-ok");
+        } else {
+          state.points -= bet;
+          state.streak = 0;
+          playTone(state.soundEnabled, 280);
+          setFeedback(els.slotFeedback, dict.slotLoss.replace("{pts}", bet), "feedback-err");
+        }
+        renderAll();
+      });
     }
 
-    function closeModal() {
-      if (!elements.backdrop) return;
-      elements.backdrop.classList.add("hidden");
-      elements.backdrop.setAttribute("aria-hidden", "true");
-    }
-
-    if (elements.openBtn) elements.openBtn.addEventListener("click", openModal);
-    if (elements.closeBtn) elements.closeBtn.addEventListener("click", closeModal);
-    if (elements.saveCloseBtn) elements.saveCloseBtn.addEventListener("click", closeModal);
-
-    if (elements.backdrop) {
-      elements.backdrop.addEventListener("click", (event) => {
-        if (event.target === elements.backdrop) {
-          closeModal();
+    // الدفع / الشحن
+    if (els.topUpBtn) {
+      els.topUpBtn.addEventListener("click", () => {
+        const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.ar;
+        if (typeof window.Pi !== "undefined" && typeof window.Pi.createPayment === "function") {
+          setFeedback(els.paymentFeedback, dict.topUpSdkInit, "");
+          try {
+            window.Pi.createPayment(
+              {
+                amount: 0.01,
+                memo: "Pi Arena +50 Points Top-up",
+                metadata: { pack: "pts_50" }
+              },
+              {
+                onReadyForServerApproval: () => {},
+                onReadyForServerCompletion: () => {
+                  state.points += 50;
+                  playTone(state.soundEnabled, 700);
+                  setFeedback(els.paymentFeedback, "+50", "feedback-ok");
+                  renderAll();
+                },
+                onCancel: () => {
+                  setFeedback(els.paymentFeedback, "Cancelled", "feedback-err");
+                },
+                onError: () => {
+                  setFeedback(els.paymentFeedback, "Payment Error", "feedback-err");
+                }
+              }
+            );
+          } catch {
+            setFeedback(els.paymentFeedback, "Payment Error", "feedback-err");
+          }
+        } else {
+          state.points += 50;
+          playTone(state.soundEnabled, 640);
+          setFeedback(els.paymentFeedback, dict.topUpSimulated, "feedback-ok");
+          renderAll();
         }
       });
     }
 
-    document.addEventListener("keydown", (event) => {
-      if (
-        event.key === "Escape" &&
-        elements.backdrop &&
-        !elements.backdrop.classList.contains("hidden")
-      ) {
-        closeModal();
-      }
-    });
+    // نافذة الإعدادات
+    function openSettings() {
+      if (!els.settingsBackdrop) return;
+      els.settingsBackdrop.classList.remove("hidden");
+      els.settingsBackdrop.setAttribute("aria-hidden", "false");
+    }
 
-    if (elements.langSelect) {
-      elements.langSelect.addEventListener("change", (event) => {
-        currentSettings.lang = event.target.value;
-        applyAllSettings();
+    function closeSettings() {
+      if (!els.settingsBackdrop) return;
+      els.settingsBackdrop.classList.add("hidden");
+      els.settingsBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    if (els.openSettingsBtn) els.openSettingsBtn.addEventListener("click", openSettings);
+    if (els.closeSettingsBtn) els.closeSettingsBtn.addEventListener("click", closeSettings);
+    if (els.saveCloseBtn) els.saveCloseBtn.addEventListener("click", closeSettings);
+
+    if (els.settingsBackdrop) {
+      els.settingsBackdrop.addEventListener("click", (e) => {
+        if (e.target === els.settingsBackdrop) closeSettings();
       });
     }
 
-    if (elements.soundToggle) {
-      elements.soundToggle.addEventListener("change", (event) => {
-        currentSettings.soundEnabled = event.target.checked;
-        applyAllSettings();
-        if (currentSettings.soundEnabled) {
-          playToneIfEnabled(true);
-        }
+    if (els.languageSelect) {
+      els.languageSelect.addEventListener("change", (e) => {
+        state.lang = e.target.value;
+        renderAll();
       });
     }
 
-    if (elements.hintsToggle) {
-      elements.hintsToggle.addEventListener("change", (event) => {
-        currentSettings.hintsEnabled = event.target.checked;
-        applyAllSettings();
+    if (els.soundToggle) {
+      els.soundToggle.addEventListener("change", (e) => {
+        state.soundEnabled = e.target.checked;
+        renderAll();
+        if (state.soundEnabled) playTone(true, 560);
       });
     }
 
-    if (elements.resetBtn) {
-      elements.resetBtn.addEventListener("click", () => {
-        currentSettings = { ...DEFAULT_SETTINGS };
-        applyAllSettings();
+    if (els.hintsToggle) {
+      els.hintsToggle.addEventListener("change", (e) => {
+        state.hintsEnabled = e.target.checked;
+        renderAll();
       });
     }
 
-    if (elements.spinBtn) {
-      elements.spinBtn.addEventListener("click", () => {
-        const dict = TRANSLATIONS[currentSettings.lang] || TRANSLATIONS.ar;
-        playToneIfEnabled(currentSettings.soundEnabled);
-        if (elements.hintBox && currentSettings.hintsEnabled) {
-          elements.hintBox.textContent = dict.spinFeedback;
-        }
+    if (els.resetSettingsBtn) {
+      els.resetSettingsBtn.addEventListener("click", () => {
+        state.lang = DEFAULT_STATE.lang;
+        state.soundEnabled = DEFAULT_STATE.soundEnabled;
+        state.hintsEnabled = DEFAULT_STATE.hintsEnabled;
+        renderAll();
       });
     }
 
-    applyAllSettings();
+    renderAll();
   </script>
 </body>
 </html>

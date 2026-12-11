@@ -697,7 +697,6 @@
       overflow: hidden;
     }
 
-    /* شاشة الاحتفال بالفوز الكبير / الميجا / السوبر */
     .big-win-overlay {
       position: absolute;
       inset: 0;
@@ -1690,7 +1689,6 @@
     const TOPUP_LADDER_PI = [0.02, 0.05, 0.1, 0.25, 0.5, 1, 5, 10, 25, 50, 100, 250, 500, 1000];
     const POINTS_PER_ONE_PI = 50000;
 
-    // سلم الرهان حتى حد أقصى 20,000 نقطة
     const BET_LADDER = [5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 20000];
     const REEL_CELL_HEIGHT = 118;
 
@@ -1959,7 +1957,7 @@
           html: `
             <ul>
               <li><strong>الرهان:</strong> من <strong>5</strong> حتى <strong>20,000</strong> نقطة.</li>
-              <li><strong>مستويات الفوز:</strong> <strong>BIG WIN</strong>، <strong>MEGA WIN</strong>، و<strong>SUPER WIN</strong> مع توقف وعرض المبلغ المربوح.</li>
+              <li><strong>التوقف والاحتفال:</strong> يظهر فقط عند الفوز الكبير وما فوق (<strong>BIG WIN</strong> من 6x، <strong>MEGA WIN</strong> من 15x، <strong>SUPER WIN</strong> لـ 777 / 70x).</li>
               <li><strong>777 (الجائزة الكبرى):</strong> مضاعف <strong>70x</strong> من قيمة الرهان الحالي.</li>
               <li><strong>BAR × 3:</strong> <strong>20x</strong> | <strong>BAR × 2:</strong> <strong>15x</strong> | <strong>BAR × 1:</strong> <strong>12x</strong>.</li>
               <li><strong>🔔 🔔 🔔:</strong> <strong>10x</strong> | <strong>🍇 🍇 🍇:</strong> <strong>7x</strong> | <strong>🍊 🍊 🍊:</strong> <strong>6x</strong> | <strong>🍒 🍒 🍒:</strong> <strong>5x</strong>.</li>
@@ -2018,7 +2016,7 @@
       },
       en: {
         wheel: { title: "🎯 Fast Trivia Wheel Guide", html: `<ul><li>Fixed spin fee of <strong>5 pts</strong> per spin.</li><li>Faster answers earn higher speed bonuses.</li></ul>` },
-        slots: { title: "🎰 Slots Paytable Guide", html: `<ul><li>Bet range: <strong>5</strong> up to <strong>20,000</strong> pts.</li><li>Win celebrations: <strong>BIG WIN</strong>, <strong>MEGA WIN</strong>, and <strong>SUPER WIN</strong>.</li><li><strong>777:</strong> <strong>70x</strong> bet.</li></ul>` },
+        slots: { title: "🎰 Slots Paytable Guide", html: `<ul><li>Bet range: <strong>5</strong> up to <strong>20,000</strong> pts.</li><li>Celebration pause triggers only on big wins (6x+ / MEGA 15x+ / SUPER 777).</li><li><strong>777:</strong> <strong>70x</strong> bet.</li></ul>` },
         topup: { title: "💎 Top-Up Guide", html: `<ul><li><strong>Real:</strong> Up to <strong>1,000 Pi</strong> via Pi wallet.</li><li><strong>Demo:</strong> 2 uses per pack every 12h.</li></ul>` },
         claim: { title: "⏳ Claim Guide", html: `<ul><li><strong>1,000 pts</strong> = <strong>0.01 Pi</strong> once every <strong>5 hours</strong> in Real mode.</li></ul>` },
         chat: { title: "💬 Chat Rules", html: `<ul><li>Keep chat respectful and never share wallet secrets.</li></ul>` },
@@ -2027,7 +2025,7 @@
       },
       fr: {
         wheel: { title: "🎯 Guide Roue Quiz", html: `<ul><li>Frais fixes de <strong>5 pts</strong> par tour.</li></ul>` },
-        slots: { title: "🎰 Table des Gains", html: `<ul><li>Mise : <strong>5</strong> à <strong>20,000</strong> pts.</li><li>Niveaux : <strong>BIG WIN</strong>, <strong>MEGA WIN</strong> et <strong>SUPER WIN</strong>.</li><li><strong>777 :</strong> <strong>70x</strong>.</li></ul>` },
+        slots: { title: "🎰 Table des Gains", html: `<ul><li>Mise : <strong>5</strong> à <strong>20,000</strong> pts.</li><li>Pause célébration uniquement sur gros gains (6x+ / MEGA 15x+ / SUPER 777).</li><li><strong>777 :</strong> <strong>70x</strong>.</li></ul>` },
         topup: { title: "💎 Guide Recharge", html: `<ul><li><strong>Réel :</strong> jusqu'à <strong>1,000 Pi</strong>.</li><li><strong>Démo :</strong> 2 fois / 12h.</li></ul>` },
         claim: { title: "⏳ Guide Échange", html: `<ul><li><strong>1,000 pts</strong> = <strong>0.01 Pi</strong> toutes les <strong>5h</strong> en mode Réel.</li></ul>` },
         chat: { title: "💬 Règles Chat", html: `<ul><li>Restez courtois et ne partagez jamais de clés.</li></ul>` },
@@ -2062,7 +2060,7 @@
     let isSpinning = false;
     let currentRotation = 0;
 
-    let slotsPhase = "idle"; // "idle" | "spinning" | "stopping" | "celebrating"
+    let slotsPhase = "idle";
     let autoPlayActive = false;
     let holdTimerId = null;
     let holdTriggeredAuto = false;
@@ -2612,19 +2610,27 @@
       return [r1, r2, r3];
     }
 
-    // تحديد مستوى الاحتفال والصوت حسب المضاعف / حجم الربح:
-    // SUPER WIN: مضاعف >= 15 أو جائزة كبرى 777
-    // MEGA WIN: مضاعف >= 6 (مثل BELL×3 / GRAPE×3 / ORANGE×3)
-    // BIG WIN: أي فوز بمضاعف < 6 (مثل 2× زوج أو CHERRY×3 أو MIX BAR)
+    // التوقف وشاشة الاحتفال فقط عند الفوز الكبير وما فوق:
+    // - فوز عادي/صغير (أقل من 6x): بدون توقف وبدون نافذة احتفال
+    // - BIG WIN: مضاعف 6x إلى 14x
+    // - MEGA WIN: مضاعف 15x إلى 69x
+    // - SUPER WIN: الجائزة الكبرى 777 أو مضاعف 70x+
     function classifyWinCelebration(outcome) {
-      if (!outcome.won) return null;
-      if (outcome.winType === "jackpot" || outcome.mult >= 15) {
-        return { tier: "SUPER WIN", badgeClass: "tier-super", durationMs: 3600 };
+      if (!outcome || !outcome.won) return null;
+
+      if (outcome.winType === "jackpot" || outcome.mult >= 70) {
+        return { tier: "SUPER WIN", badgeClass: "tier-super", durationMs: 3500 };
       }
+
+      if (outcome.mult >= 15) {
+        return { tier: "MEGA WIN", badgeClass: "tier-mega", durationMs: 2500 };
+      }
+
       if (outcome.mult >= 6) {
-        return { tier: "MEGA WIN", badgeClass: "tier-mega", durationMs: 2800 };
+        return { tier: "BIG WIN", badgeClass: "tier-big", durationMs: 1800 };
       }
-      return { tier: "BIG WIN", badgeClass: "tier-big", durationMs: 2100 };
+
+      return null;
     }
 
     function animateWinCounter(targetAmount, durationMs) {
@@ -2889,12 +2895,31 @@
         pulseSlotWalletBar("win");
 
         const celeb = classifyWinCelebration(outcome);
-        logEl.textContent = `🏆 ${celeb.tier} (+${outcome.payout.toLocaleString()} | x${outcome.mult}) ${labelCombo}`;
 
-        showWinCelebration(outcome, labelCombo, () => {
+        if (celeb) {
+          logEl.textContent = `🏆 ${celeb.tier} (+${outcome.payout.toLocaleString()} | x${outcome.mult}) ${labelCombo}`;
+          showWinCelebration(outcome, labelCombo, () => {
+            if (autoPlayActive) {
+              if (getCurrentPoints() >= getCurrentBet()) {
+                const nextDelay = fastSpinEnabled ? 200 : 400;
+                autoNextTimerId = setTimeout(() => {
+                  if (autoPlayActive && slotsPhase === "idle") {
+                    startSingleSlotSpin(true);
+                  }
+                }, nextDelay);
+              } else {
+                stopAutoPlay(`⏹️ AUTO (${getCurrentPoints().toLocaleString()} < ${getCurrentBet().toLocaleString()}) ${labelCombo}`);
+              }
+            }
+          });
+        } else {
+          PiArenaAudio.pairWin();
+          logEl.textContent = `✨ +${outcome.payout.toLocaleString()} (x${outcome.mult}) ${labelCombo}`;
+          syncSlotsUI();
+
           if (autoPlayActive) {
             if (getCurrentPoints() >= getCurrentBet()) {
-              const nextDelay = fastSpinEnabled ? 220 : 450;
+              const nextDelay = fastSpinEnabled ? 180 : 350;
               autoNextTimerId = setTimeout(() => {
                 if (autoPlayActive && slotsPhase === "idle") {
                   startSingleSlotSpin(true);
@@ -2904,7 +2929,7 @@
               stopAutoPlay(`⏹️ AUTO (${getCurrentPoints().toLocaleString()} < ${getCurrentBet().toLocaleString()}) ${labelCombo}`);
             }
           }
-        });
+        }
       } else {
         PiArenaAudio.lose();
         logEl.textContent = `❌ -${betAmount.toLocaleString()} ${labelCombo}`;
@@ -2912,7 +2937,7 @@
 
         if (autoPlayActive) {
           if (getCurrentPoints() >= getCurrentBet()) {
-            const nextDelay = fastSpinEnabled ? 220 : 450;
+            const nextDelay = fastSpinEnabled ? 180 : 350;
             autoNextTimerId = setTimeout(() => {
               if (autoPlayActive && slotsPhase === "idle") {
                 startSingleSlotSpin(true);

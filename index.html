@@ -30,11 +30,11 @@
       background: radial-gradient(circle at top, #281945 0%, var(--bg-dark) 65%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 88px;
+      padding-bottom: 92px;
     }
 
     header {
-      background: rgba(29, 21, 46, 0.94);
+      background: rgba(29, 21, 46, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(168, 85, 247, 0.25);
       padding: 10px 14px;
@@ -1640,6 +1640,1813 @@
         modeDemoShort: "تجريبي",
         authReady: "جاهز للتحقق من حساب Pi عبر Pi Browser.",
         loginBtn: "دخول Pi",
-        pointsBar: (mode, pts) => `🏆 الرصيد (${mode}):${pts} نقطة`,
-        claimedBar: (pi) => `💰 مستبدل: ${pi} Pi`, wheelDesc: "يُخصم رسم ثابت لدوران العجلة عند كل لفة (سواء فزت أو خسرت)، مع صعوبة تتصاعد كلما زادت أرباحك.", balanceStrip: (pts) => `💼 رصيدك الآن: ${pts} نقطة`,
-        deckWallet: (pts) => `💼
+        pointsBar: (mode, pts) => `🏆 الرصيد (${mode}): ${pts} نقطة`,
+        claimedBar: (pi) => `💰 مستبدل: ${pi} Pi`,
+        wheelDesc: "يُخصم رسم ثابت لدوران العجلة عند كل لفة (سواء فزت أو خسرت)، مع صعوبة تتصاعد كلما زادت أرباحك.",
+        balanceStrip: (pts) => `💼 رصيدك الآن: ${pts} نقطة`,
+        deckWallet: (pts) => `💼 الرصيد: ${pts}`,
+        modeStrip: (mode) => `الوضع: ${mode}`,
+        spinWheelBtn: "🎡 أدر العجلة لسؤال التحدي",
+        spinFee: (fee) => `🎟️ رسم دوران العجلة: ${fee} نقاط لكل لفة`,
+        wheelLockReal: (fee) => `🔒 العجلة مقفلة في الوضع الحقيقي — تحتاج إلى ${fee} نقاط على الأقل بعد الشحن.`,
+        wheelLockDemo: (fee) => `🔒 رصيدك التجريبي أقل من رسم الدوران (${fee} نقاط).`,
+        qCategoryDefault: "التصنيف: —",
+        qTimer: (sec) => `⏱️ الوقت: ${sec} ثانية`,
+        qReward: (pts) => `🎁 الجائزة الأساسية: +${pts} نقطة`,
+        slotsDesc: "اضبط الرهان عبر (− / +) من 5 حتى 100 نقطة. تطابق شكلين يمنحك x1.5 وتطابق 3 أشكال يصل إلى الجائزة الكبرى 777 بقيمة x70.",
+        pairPayLabel: "2× شكلين",
+        jackpotNote: "🔥 <strong>الجائزة الكبرى (777):</strong> مضاعف <strong>70x</strong> عند تطابق ثلاثة رموز <strong>777</strong> — وتطابق أي <strong>شكلين</strong> يمنح <strong>1.5x</strong>.",
+        betReset: "بداية (5)",
+        slotsLockReal: (pts, bet) => `🔒 رصيدك الحقيقي (${pts}) أقل من الرهان المحدد (${bet} نقطة) — اشحن أولاً أو قلل الرهان.`,
+        slotsLockDemo: (pts, bet) => `🔒 رصيدك التجريبي (${pts}) أقل من الرهان المحدد (${bet} نقطة).`,
+        slotsReady: "اضغط SPIN للدوران — أو اضغط باستمرار على SPIN لتشغيل اللعب التلقائي (AUTO)، واضغط مجدداً أثناء الدوران للإيقاف.",
+        topUpRealTitle: "💎 شحن نقاط اللعب الحقيقي",
+        topUpRealDesc: "استخدم زر (+) لزيادة مبلغ الشحن بـ Pi حتى حد أقصى 1,000 Pi، وستظهر النقاط المقابلة فوراً.",
+        topUpDemoTitle: "🧪 شحن نقاط اللعب التجريبي",
+        topUpDemoDesc: "نقاط تجريبية منفصلة تماماً للممارسة (مرتان لكل باقة كل 12 ساعة، ولا تُستبدل بعملات Pi).",
+        demoCycleInfo: (timer) => `🔄 يتجدد الشحن التجريبي (مرتان لكل باقة) كل 12 ساعة — التجديد القادم بعد: ${timer}`,
+        topUpLogDefault: "الرصيد الحقيقي منفصل تماماً عن الرصيد التجريبي.",
+        claimTitle: "⏳ استبدال النقاط الحقيقية كل 5 ساعات",
+        claimDesc: "كل 1,000 نقطة من رصيد اللعب الحقيقي تساوي 0.01 Pi (متاح مرة كل 5 ساعات للحفاظ على استدامة الساحة).",
+        claimBtn: "🔄 استبدال 1,000 نقطة = 0.01 Pi",
+        claimDemoOnly: "⚠️ الاستبدال متاح فقط في وضع (اللعب الحقيقي) وليس التجريبي.",
+        claimCooldown: (t) => `⏳ الوقت المتبقي للاستبدال القادم: ${t}`,
+        claimReady: "✅ جاهز للاستبدال الآن: 1,000 نقطة = 0.01 Pi.",
+        claimNeedMore: (cost, pts) => `🔒 تحتاج إلى ${cost} نقطة حقيقية للاستبدال (رصيدك الحالي: ${pts}).`,
+        chatTitle: "💬 ساحة الدردشة المباشرة",
+        chatPlaceholder: "اكتب رسالتك للرواد...",
+        sendBtn: "إرسال",
+        guideBtn: "📘 دليل الاستخدام",
+        privacyBtn: "🛡️ الخصوصية",
+        closeBtn: "إغلاق ✕",
+        settingsTitle: "⚙️ إعدادات Pi Arena",
+        settingsLangLabel: "🌐 اللغة واتجاه الواجهة",
+        settingsModeLabel: "🎮 وضع اللعب والرصيد",
+        settingsSoundLabel: "🔊 الأصوات والتفضيلات",
+        soundOn: "المؤثرات الصوتية: مفعّلة",
+        soundOff: "المؤثرات الصوتية: متوقفة",
+        toggleSoundBtn: "تبديل الصوت",
+        settingsToolsLabel: "🛠️ أدوات التهيئة",
+        resetQuestionsBtn: "إعادة تدوير الأسئلة",
+        resetDemoBtn: "ضبط الرصيد التجريبي",
+        questionsResetMsg: "✅ تمت إعادة تدوير سجل الأسئلة بنجاح.",
+        demoResetMsg: "🧪 تم ضبط الرصيد التجريبي إلى 100 نقطة وفتح الشحن التجريبي (2/2)."
+      },
+      en: {
+        dir: "ltr",
+        langAttr: "en",
+        pageTitle: "Pi Arena — Entertainment & Challenge Hub",
+        guest: "Guest",
+        settingsBtn: "⚙️ Settings",
+        hudTitle: "Pi Arena — Pi Games Hub",
+        devPill: "In Dev",
+        navGames: "Games",
+        navWallet: "Wallet",
+        navChat: "Chat",
+        gamesHubTitle: "🎮 Games Hub — Tap a Game to Play",
+        tileSlotsTitle: "Points Slots",
+        tileSlotsDesc: "Bet 5 to 100 pts with AUTO & STOP.",
+        tileWheelTitle: "Fast Trivia Wheel",
+        tileWheelDesc: "Answer fast Pi & logic challenges to win points.",
+        playCta: "▶ Play Now",
+        backHub: "← Games",
+        realMode: "💎 Real",
+        demoMode: "🧪 Demo",
+        modeRealShort: "Real",
+        modeDemoShort: "Demo",
+        authReady: "Ready to verify your Pi account inside Pi Browser.",
+        loginBtn: "Pi Login",
+        pointsBar: (mode, pts) => `🏆 ${mode}: ${pts} pts`,
+        claimedBar: (pi) => `💰 Claimed: ${pi} Pi`,
+        wheelDesc: "A fixed spin fee is deducted per round (win or lose), with difficulty scaling as your earned points grow.",
+        balanceStrip: (pts) => `💼 Current Balance: ${pts} pts`,
+        deckWallet: (pts) => `💼 Balance: ${pts}`,
+        modeStrip: (mode) => `Mode: ${mode}`,
+        spinWheelBtn: "🎡 Spin Wheel for Challenge",
+        spinFee: (fee) => `🎟️ Wheel Spin Fee: ${fee} pts per spin`,
+        wheelLockReal: (fee) => `🔒 Wheel locked in Real mode — need at least ${fee} pts after topping up.`,
+        wheelLockDemo: (fee) => `🔒 Demo balance is below the spin fee (${fee} pts).`,
+        qCategoryDefault: "Category: —",
+        qTimer: (sec) => `⏱️ Time: ${sec}s`,
+        qReward: (pts) => `🎁 Base Reward: +${pts} pts`,
+        slotsDesc: "Adjust your bet via (− / +) from 5 to 100 pts. Matching 2 symbols pays x1.5, and matching 3 reaches the 777 Jackpot at x70.",
+        pairPayLabel: "2× Any Pair",
+        jackpotNote: "🔥 <strong>Grand Jackpot (777):</strong> <strong>70x</strong> for three <strong>777</strong> symbols — and any <strong>2 matching symbols</strong> pay <strong>1.5x</strong>.",
+        betReset: "Start (5)",
+        slotsLockReal: (pts, bet) => `🔒 Real balance (${pts}) is lower than current bet (${bet} pts) — top up or lower bet.`,
+        slotsLockDemo: (pts, bet) => `🔒 Demo balance (${pts}) is lower than current bet (${bet} pts).`,
+        slotsReady: "Tap SPIN — hold SPIN for AUTO play, and tap again while spinning to STOP.",
+        topUpRealTitle: "💎 Real Play Points Top-Up",
+        topUpRealDesc: "Use (+) to increase the Pi top-up amount up to 1,000 Pi and view matching points immediately.",
+        topUpDemoTitle: "🧪 Demo Play Points Top-Up",
+        topUpDemoDesc: "Practice-only points (2 uses per pack every 12 hours; not redeemable for Pi coins).",
+        demoCycleInfo: (timer) => `🔄 Demo top-up (2/pack) resets every 12h — Next reset in: ${timer}`,
+        topUpLogDefault: "Real balance is completely separate from Demo balance.",
+        claimTitle: "⏳ Real Points Claim Every 5 Hours",
+        claimDesc: "Every 1,000 real points equals 0.01 Pi (available once every 5 hours for arena sustainability).",
+        claimBtn: "🔄 Claim 1,000 pts = 0.01 Pi",
+        claimDemoOnly: "⚠️ Claiming is available in Real mode only, not Demo mode.",
+        claimCooldown: (t) => `⏳ Next claim available in: ${t}`,
+        claimReady: "✅ Ready to claim now: 1,000 pts = 0.01 Pi.",
+        claimNeedMore: (cost, pts) => `🔒 Need ${cost} real pts to claim (Current: ${pts}).`,
+        chatTitle: "💬 Live Arena Chat",
+        chatPlaceholder: "Write a message to Pioneers...",
+        sendBtn: "Send",
+        guideBtn: "📘 Quick Guide",
+        privacyBtn: "🛡️ Privacy",
+        closeBtn: "Close ✕",
+        settingsTitle: "⚙️ Pi Arena Settings",
+        settingsLangLabel: "🌐 Language & Direction",
+        settingsModeLabel: "🎮 Game Mode & Balance",
+        settingsSoundLabel: "🔊 Sound & Preferences",
+        soundOn: "Sound Effects: Enabled",
+        soundOff: "Sound Effects: Muted",
+        toggleSoundBtn: "Toggle Sound",
+        settingsToolsLabel: "🛠️ Setup Tools",
+        resetQuestionsBtn: "Reset Question Pool",
+        resetDemoBtn: "Reset Demo Balance",
+        questionsResetMsg: "✅ Question history has been reset.",
+        demoResetMsg: "🧪 Demo balance reset to 100 pts and demo top-ups opened (2/2)."
+      },
+      fr: {
+        dir: "ltr",
+        langAttr: "fr",
+        pageTitle: "Pi Arena — Espace Divertissement & Défis",
+        guest: "Invité",
+        settingsBtn: "⚙️ Paramètres",
+        hudTitle: "Pi Arena — Hub de Jeux Pi",
+        devPill: "En Dev",
+        navGames: "Jeux",
+        navWallet: "Wallet",
+        navChat: "Chat",
+        gamesHubTitle: "🎮 Hub Jeux — Touchez un jeu pour lancer",
+        tileSlotsTitle: "Machines à Sous",
+        tileSlotsDesc: "Mise de 5 à 100 pts avec AUTO & STOP.",
+        tileWheelTitle: "Roue Quiz Rapide",
+        tileWheelDesc: "Répondez vite aux défis Pi & logique pour gagner.",
+        playCta: "▶ Jouer",
+        backHub: "← Jeux",
+        realMode: "💎 Réel",
+        demoMode: "🧪 Démo",
+        modeRealShort: "Réel",
+        modeDemoShort: "Démo",
+        authReady: "Prêt à vérifier votre compte Pi dans Pi Browser.",
+        loginBtn: "Connexion",
+        pointsBar: (mode, pts) => `🏆 ${mode} : ${pts} pts`,
+        claimedBar: (pi) => `💰 Réclamé : ${pi} Pi`,
+        wheelDesc: "Des frais fixes sont déduits à chaque tour (gagné ou perdu), avec une difficulté progressive.",
+        balanceStrip: (pts) => `💼 Solde actuel : ${pts} pts`,
+        deckWallet: (pts) => `💼 Solde : ${pts}`,
+        modeStrip: (mode) => `Mode : ${mode}`,
+        spinWheelBtn: "🎡 Lancer la roue du défi",
+        spinFee: (fee) => `🎟️ Frais de tour : ${fee} pts par tour`,
+        wheelLockReal: (fee) => `🔒 Roue verrouillée en mode Réel — il faut au moins ${fee} pts après recharge.`,
+        wheelLockDemo: (fee) => `🔒 Solde Démo inférieur aux frais de tour (${fee} pts).`,
+        qCategoryDefault: "Catégorie : —",
+        qTimer: (sec) => `⏱️ Temps : ${sec}s`,
+        qReward: (pts) => `🎁 Gain de base : +${pts} pts`,
+        slotsDesc: "Ajustez votre mise via (− / +) de 5 à 100 pts. 2 symboles identiques rapportent x1.5, et 3 jusqu'au Jackpot 777 à x70.",
+        pairPayLabel: "2× Paire",
+        jackpotNote: "🔥 <strong>Grand Jackpot (777) :</strong> <strong>70x</strong> pour trois <strong>777</strong> — et toute <strong>paire de 2 symboles</strong> rapporte <strong>1.5x</strong>.",
+        betReset: "Début (5)",
+        slotsLockReal: (pts, bet) => `🔒 Solde Réel (${pts}) insuffisant pour la mise (${bet} pts) — rechargez ou baissez la mise.`,
+        slotsLockDemo: (pts, bet) => `🔒 Solde Démo (${pts}) insuffisant pour la mise (${bet} pts).`,
+        slotsReady: "Appuyez sur SPIN — maintenez pour AUTO, et appuyez encore pendant le tour pour STOP.",
+        topUpRealTitle: "💎 Recharge Points Mode Réel",
+        topUpRealDesc: "Utilisez (+) pour augmenter le montant en Pi jusqu'à 1,000 Pi et voir les points correspondants.",
+        topUpDemoTitle: "🧪 Recharge Points Mode Démo",
+        topUpDemoDesc: "Points d'entraînement uniquement (2 utilisations par pack toutes les 12h, non échangeables en Pi).",
+        demoCycleInfo: (timer) => `🔄 Recharge Démo (2/pack) toutes les 12h — Prochain renouvellement dans : ${timer}`,
+        topUpLogDefault: "Le solde Réel est totalement séparé du solde Démo.",
+        claimTitle: "⏳ Échange des Points Réels Toutes les 5 Heures",
+        claimDesc: "Chaque 1,000 points réels vaut 0.01 Pi (disponible une fois toutes les 5 heures).",
+        claimBtn: "🔄 Échanger 1,000 pts = 0.01 Pi",
+        claimDemoOnly: "⚠️ L'échange est disponible uniquement en mode Réel.",
+        claimCooldown: (t) => `⏳ Prochain échange dans : ${t}`,
+        claimReady: "✅ Prêt à échanger : 1,000 pts = 0.01 Pi.",
+        claimNeedMore: (cost, pts) => `🔒 Il faut ${cost} pts réels pour échanger (Actuel : ${pts}).`,
+        chatTitle: "💬 Chat en Direct",
+        chatPlaceholder: "Écrivez un message aux Pionniers...",
+        sendBtn: "Envoyer",
+        guideBtn: "📘 Guide",
+        privacyBtn: "🛡️ Confidentialité",
+        closeBtn: "Fermer ✕",
+        settingsTitle: "⚙️ Paramètres Pi Arena",
+        settingsLangLabel: "🌐 Langue & Direction",
+        settingsModeLabel: "🎮 Mode de Jeu & Solde",
+        settingsSoundLabel: "🔊 Son & Préférences",
+        soundOn: "Effets sonores : Activés",
+        soundOff: "Effets sonores : Coupés",
+        toggleSoundBtn: "Basculer le son",
+        settingsToolsLabel: "🛠️ Outils de Configuration",
+        resetQuestionsBtn: "Réinitialiser les questions",
+        resetDemoBtn: "Réinitialiser le solde Démo",
+        questionsResetMsg: "✅ L'historique des questions a été réinitialisé.",
+        demoResetMsg: "🧪 Solde Démo réinitialisé à 100 pts et recharges Démo ouvertes (2/2)."
+      }
+    };
+
+    const INFO_CONTENT = {
+      ar: {
+        wheel: {
+          title: "🎯 إرشادات عجلة الأسئلة السريعة",
+          html: `
+            <ul>
+              <li>يُخصم رسم دوران ثابت قدره <strong>5 نقاط</strong> عند بدء كل لفة.</li>
+              <li>تُمنح مكافأة السرعة الأعلى كلما تم اختيار الإجابة الصحيحة خلال المهلة المحددة.</li>
+              <li>تتدرج صعوبة التحديات ومقدار خصم الخطأ المتتالي بناءً على تقدمك التراكمي.</li>
+            </ul>
+          `
+        },
+        slots: {
+          title: "🎰 إرشادات وجدول مضاعفات السلوتات",
+          html: `
+            <ul>
+              <li><strong>777 (الجائزة الكبرى):</strong> مضاعف <strong>70x</strong> من قيمة الرهان الحالي.</li>
+              <li><strong>BAR × 3:</strong> <strong>20x</strong> | <strong>BAR × 2:</strong> <strong>15x</strong> | <strong>BAR × 1:</strong> <strong>12x</strong>.</li>
+              <li><strong>🔔 🔔 🔔:</strong> <strong>10x</strong> | <strong>🍇 🍇 🍇:</strong> <strong>7x</strong> | <strong>🍊 🍊 🍊:</strong> <strong>6x</strong> | <strong>🍒 🍒 🍒:</strong> <strong>5x</strong>.</li>
+              <li><strong>مزيج BAR الثلاثي المختلف:</strong> مضاعف <strong>4.5x</strong>.</li>
+              <li><strong>تطابق أي شكلين متشابهين (2×):</strong> مضاعف <strong>1.5x</strong> من قيمة الرهان.</li>
+              <li><strong>التحكم:</strong> اضغط <strong>SPIN</strong> لدورة واحدة، أو اضغط باستمرار لتشغيل <strong>AUTO</strong>، واضغط أثناء الدوران لـ <strong>STOP</strong>.</li>
+            </ul>
+          `
+        },
+        topup: {
+          title: "💎 إرشادات شحن النقاط",
+          html: `
+            <ul>
+              <li><strong>اللعب الحقيقي:</strong> يتيح زر <strong>(+)</strong> اختيار مبلغ الشحن بـ Pi حتى حد أقصى <strong>1,000 Pi</strong> وإتمامه عبر محفظة Pi.</li>
+              <li><strong>اللعب التجريبي:</strong> متاح حتى <strong>مرتين لكل باقة كل 12 ساعة</strong> للتجربة فقط، ورصيده غير قابل للاستبدال بعملات Pi.</li>
+            </ul>
+          `
+        },
+        claim: {
+          title: "⏳ إرشادات استبدال النقاط",
+          html: `
+            <ul>
+              <li>يتاح الاستبدال حصراً في وضع <strong>اللعب الحقيقي</strong> وعند بلوغ الحد المطلوب.</li>
+              <li>كل <strong>1,000 نقطة</strong> تقابل <strong>0.01 Pi</strong>، ويُسمح بالاستبدال مرة واحدة كل <strong>5 ساعات</strong>.</li>
+            </ul>
+          `
+        },
+        chat: {
+          title: "💬 إرشادات ساحة الدردشة",
+          html: `
+            <ul>
+              <li>يرجى الالتزام باللباقة وتجنب الروابط غير الموثوقة أو الرسائل المتكررة.</li>
+              <li>يُحظر تماماً طلب أو مشاركة أي معلومات شخصية أو بيانات تخص المحفظة داخل الدردشة.</li>
+            </ul>
+          `
+        },
+        guide: {
+          title: "📘 دليل الاستخدام السريع لـ Pi Arena",
+          html: `
+            <ul>
+              <li>افتح التطبيق داخل <strong>Pi Browser</strong> وأكمل تسجيل الدخول لتفعيل حسابك.</li>
+              <li>اختر اللغة ونمط اللعب المناسب (<strong>حقيقي</strong> أو <strong>تجريبي</strong>) من الشريط العلوي أو الإعدادات.</li>
+              <li>من تبويب <strong>الألعاب</strong> اضغط على أي بطاقة مصغّرة للدخول إلى اللعبة مباشرة.</li>
+            </ul>
+          `
+        },
+        privacy: {
+          title: "🛡️ سياسة الخصوصية والأمان",
+          html: `
+            <ul>
+              <li><strong>البيانات المستخدمة:</strong> يُستخدم اسم المستخدم (<code>username</code>) وبيانات المصادقة والدفع اللازمة لتشغيل الحساب والخدمات داخل بيئة Pi.</li>
+              <li><strong>التخزين المحلي:</strong> تُحفظ بعض الإعدادات والبيانات التشغيلية محلياً على متصفح المستخدم لتحسين سرعة التجربة.</li>
+              <li><strong>أمان المحفظة:</strong> لا يطلب التطبيق تحت أي ظرف عبارة المرور السرية (Passphrase) أو المفاتيح الخاصة.</li>
+            </ul>
+          `
+        }
+      },
+      en: {
+        wheel: { title: "🎯 Fast Trivia Wheel Guide", html: `<ul><li>Fixed spin fee of <strong>5 pts</strong> per spin.</li><li>Faster answers earn higher speed bonuses.</li></ul>` },
+        slots: { title: "🎰 Slots Paytable Guide", html: `<ul><li><strong>777:</strong> <strong>70x</strong> bet.</li><li><strong>BAR×3:</strong> 20x | <strong>BAR×2:</strong> 15x | <strong>BAR×1:</strong> 12x.</li><li><strong>2× Any Pair:</strong> <strong>1.5x</strong>.</li></ul>` },
+        topup: { title: "💎 Top-Up Guide", html: `<ul><li><strong>Real:</strong> Up to <strong>1,000 Pi</strong> via Pi wallet.</li><li><strong>Demo:</strong> 2 uses per pack every 12h.</li></ul>` },
+        claim: { title: "⏳ Claim Guide", html: `<ul><li><strong>1,000 pts</strong> = <strong>0.01 Pi</strong> once every <strong>5 hours</strong> in Real mode.</li></ul>` },
+        chat: { title: "💬 Chat Rules", html: `<ul><li>Keep chat respectful and never share wallet secrets.</li></ul>` },
+        guide: { title: "📘 Quick Guide", html: `<ul><li>Tap any game tile in <strong>Games</strong> to open and play directly.</li></ul>` },
+        privacy: { title: "🛡️ Privacy & Security", html: `<ul><li>Uses Pi <code>username</code> and local preferences; never asks for Passphrase.</li></ul>` }
+      },
+      fr: {
+        wheel: { title: "🎯 Guide Roue Quiz", html: `<ul><li>Frais fixes de <strong>5 pts</strong> par tour.</li></ul>` },
+        slots: { title: "🎰 Table des Gains", html: `<ul><li><strong>777 :</strong> <strong>70x</strong>.</li><li><strong>Paire 2× :</strong> <strong>1.5x</strong>.</li></ul>` },
+        topup: { title: "💎 Guide Recharge", html: `<ul><li><strong>Réel :</strong> jusqu'à <strong>1,000 Pi</strong>.</li><li><strong>Démo :</strong> 2 fois / 12h.</li></ul>` },
+        claim: { title: "⏳ Guide Échange", html: `<ul><li><strong>1,000 pts</strong> = <strong>0.01 Pi</strong> toutes les <strong>5h</strong> en mode Réel.</li></ul>` },
+        chat: { title: "💬 Règles Chat", html: `<ul><li>Restez courtois et ne partagez jamais de clés.</li></ul>` },
+        guide: { title: "📘 Guide Rapide", html: `<ul><li>Touchez une carte de jeu dans <strong>Jeux</strong> pour jouer.</li></ul>` },
+        privacy: { title: "🛡️ Confidentialité", html: `<ul><li>Utilise le <code>username</code> Pi; aucune phrase secrète demandée.</li></ul>` }
+      }
+    };
+
+    let currentLang = localStorage.getItem("pi_arena_lang") || "ar";
+    let soundEnabled = localStorage.getItem("pi_arena_sound") !== "off";
+    let fastSpinEnabled = localStorage.getItem("pi_arena_fast_spin") === "on";
+    let lastInfoModalKey = "guide";
+    let currentAppTab = "games";
+    let currentOpenGame = null;
+
+    let sessionToken = null;
+    let verifiedUser = null;
+    let sdkInitialized = false;
+
+    let gameMode = localStorage.getItem("pi_arena_mode") || "real";
+    let realPoints = parseInt(localStorage.getItem("pi_arena_real_points") || "0", 10);
+    let demoPoints = parseInt(localStorage.getItem("pi_arena_demo_points") || "100", 10);
+    let realEarnedTotal = parseInt(localStorage.getItem("pi_arena_real_earned") || "0", 10);
+    let demoEarnedTotal = parseInt(localStorage.getItem("pi_arena_demo_earned") || "0", 10);
+    let claimedPi = parseFloat(localStorage.getItem("pi_arena_claimed_pi") || "0");
+    let lastClaimTime = parseInt(localStorage.getItem("pi_arena_last_claim") || "0", 10);
+
+    let topupStepIndex = 0;
+    let betIndex = 0;
+    let wrongStreak = 0;
+    let isAuthenticating = false;
+    let isSpinning = false;
+    let currentRotation = 0;
+
+    let slotsPhase = "idle";
+    let autoPlayActive = false;
+    let holdTimerId = null;
+    let holdTriggeredAuto = false;
+    let autoNextTimerId = null;
+    let slotsRafId = null;
+    let activeBetForRound = 5;
+
+    const reelState = [
+      { symId: "CHERRY", offsetPx: 0, speedPxPerSec: 1150, stopped: true, stopAtMs: 0 },
+      { symId: "ORANGE", offsetPx: 0, speedPxPerSec: 1320, stopped: true, stopAtMs: 0 },
+      { symId: "BAR2",   offsetPx: 0, speedPxPerSec: 1480, stopped: true, stopAtMs: 0 }
+    ];
+    let lastRafTimestamp = 0;
+    let lastTickSoundAtMs = 0;
+
+    let activeQuestion = null;
+    let currentCorrectIndex = 0;
+    let questionStartTime = 0;
+    let timerInterval = null;
+    let answeredCurrent = false;
+
+    function switchAppTab(tabName) {
+      currentAppTab = tabName;
+      stopAutoPlay();
+      clearInterval(timerInterval);
+
+      document.getElementById("tabGames").style.display = tabName === "games" ? "block" : "none";
+      document.getElementById("tabWallet").style.display = tabName === "wallet" ? "block" : "none";
+      document.getElementById("tabChat").style.display = tabName === "chat" ? "block" : "none";
+
+      document.getElementById("navBtnGames").classList.toggle("active", tabName === "games");
+      document.getElementById("navBtnWallet").classList.toggle("active", tabName === "wallet");
+      document.getElementById("navBtnChat").classList.toggle("active", tabName === "chat");
+
+      PiArenaAudio.uiClick();
+      syncAllUI();
+    }
+
+    function openGameScreen(gameKey) {
+      currentOpenGame = gameKey;
+      stopAutoPlay();
+      clearInterval(timerInterval);
+
+      document.getElementById("gamesHubView").style.display = "none";
+      document.getElementById("gameScreenSlots").style.display = gameKey === "slots" ? "block" : "none";
+      document.getElementById("gameScreenWheel").style.display = gameKey === "wheel" ? "block" : "none";
+
+      PiArenaAudio.uiClick();
+      syncAllUI();
+    }
+
+    function closeGameScreen() {
+      currentOpenGame = null;
+      stopAutoPlay();
+      clearInterval(timerInterval);
+
+      document.getElementById("gameScreenSlots").style.display = "none";
+      document.getElementById("gameScreenWheel").style.display = "none";
+      document.getElementById("gamesHubView").style.display = "block";
+
+      PiArenaAudio.uiClick();
+      syncAllUI();
+    }
+
+    const PiArenaAudio = {
+      ctx: null,
+      ensureContext() {
+        if (!soundEnabled) return null;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!this.ctx) {
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      },
+      tone(freq, durationSec, type = "triangle", delaySec = 0, volume = 0.14) {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const startAt = ctx.currentTime + delaySec;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startAt);
+
+        gain.gain.setValueAtTime(0.0001, startAt);
+        gain.gain.exponentialRampToValueAtTime(volume, startAt + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + durationSec);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(startAt);
+        osc.stop(startAt + durationSec + 0.02);
+      },
+      tick() {
+        this.tone(540, 0.04, "triangle", 0, 0.05);
+      },
+      spinStart() {
+        this.tone(360, 0.09, "triangle", 0, 0.12);
+        this.tone(520, 0.09, "triangle", 0.07, 0.12);
+      },
+      pairWin() {
+        this.tone(587.33, 0.12, "triangle", 0, 0.15);
+        this.tone(783.99, 0.18, "triangle", 0.11, 0.16);
+      },
+      bigWin() {
+        this.tone(523.25, 0.12, "triangle", 0, 0.16);
+        this.tone(659.25, 0.12, "triangle", 0.11, 0.16);
+        this.tone(783.99, 0.12, "triangle", 0.22, 0.16);
+        this.tone(1046.5, 0.28, "triangle", 0.33, 0.18);
+      },
+      jackpot() {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+        notes.forEach((n, idx) => {
+          this.tone(n, 0.16, "sawtooth", idx * 0.09, 0.14);
+          this.tone(n * 1.5, 0.18, "triangle", idx * 0.09 + 0.03, 0.12);
+        });
+      },
+      lose() {
+        this.tone(311.13, 0.14, "sine", 0, 0.14);
+        this.tone(220.0, 0.22, "sine", 0.12, 0.14);
+      },
+      uiClick() {
+        this.tone(680, 0.06, "sine", 0, 0.08);
+      }
+    };
+
+    document.addEventListener(
+      "pointerdown",
+      () => {
+        PiArenaAudio.ensureContext();
+      },
+      { once: true }
+    );
+
+    function pulseSlotWalletBar(kind) {
+      const bar = document.getElementById("liveSlotWalletBar");
+      if (!bar) return;
+      bar.classList.remove("pulse-win", "pulse-loss");
+      void bar.offsetWidth;
+      if (kind === "win") {
+        bar.classList.add("pulse-win");
+      } else if (kind === "loss") {
+        bar.classList.add("pulse-loss");
+      }
+      setTimeout(() => {
+        bar.classList.remove("pulse-win", "pulse-loss");
+      }, 650);
+    }
+
+    function formatDurationHHMMSS(ms) {
+      const safeMs = Math.max(0, ms);
+      const totalSec = Math.floor(safeMs / 1000);
+      const hrs = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const secs = String(totalSec % 60).padStart(2, "0");
+      return `${hrs}:${mins}:${secs}`;
+    }
+
+    function getCurrentDemoCycleInfo() {
+      const now = Date.now();
+      const effectiveNow = Math.max(now, DEMO_CYCLE_EPOCH_MS);
+      const cycleIndex = Math.floor((effectiveNow - DEMO_CYCLE_EPOCH_MS) / TWELVE_HOURS_MS) + 1;
+      const cycleStart = DEMO_CYCLE_EPOCH_MS + (cycleIndex - 1) * TWELVE_HOURS_MS;
+      const nextResetMs = cycleStart + TWELVE_HOURS_MS;
+      const remainingMs = Math.max(0, nextResetMs - effectiveNow);
+      return { cycleIndex, remainingMs };
+    }
+
+    function loadDemoUsageForCurrentCycle() {
+      const { cycleIndex } = getCurrentDemoCycleInfo();
+      const raw = JSON.parse(localStorage.getItem("pi_arena_demo_usage_v2") || "null");
+      if (!raw || raw.cycleIndex !== cycleIndex) {
+        const fresh = { cycleIndex, counts: { starter: 0, vip: 0 } };
+        localStorage.setItem("pi_arena_demo_usage_v2", JSON.stringify(fresh));
+        return fresh;
+      }
+      return raw;
+    }
+
+    function saveDemoUsage(stateObj) {
+      localStorage.setItem("pi_arena_demo_usage_v2", JSON.stringify(stateObj));
+    }
+
+    function t() {
+      return UI_TEXT[currentLang] || UI_TEXT.ar;
+    }
+
+    function setLanguage(lang) {
+      if (!UI_TEXT[lang]) return;
+      currentLang = lang;
+      localStorage.setItem("pi_arena_lang", lang);
+
+      const pack = t();
+      document.documentElement.lang = pack.langAttr;
+      document.documentElement.dir = pack.dir;
+      document.title = pack.pageTitle;
+
+      ["ar", "en", "fr"].forEach(code => {
+        const btnByCode = document.getElementById("langBtn" + code.charAt(0).toUpperCase() + code.slice(1));
+        const setBtn = document.getElementById("setLang" + code.charAt(0).toUpperCase() + code.slice(1));
+        if (btnByCode) btnByCode.classList.toggle("active", code === lang);
+        if (setBtn) setBtn.classList.toggle("active", code === lang);
+      });
+
+      if (!verifiedUser?.username) {
+        document.getElementById("headerUser").textContent = pack.guest;
+      }
+
+      document.getElementById("headerSettingsBtn").textContent = pack.settingsBtn;
+      document.getElementById("footerSettingsBtn").textContent = pack.settingsBtn;
+      document.getElementById("hudTitle").textContent = pack.hudTitle;
+      document.getElementById("devPill").textContent = pack.devPill;
+
+      document.getElementById("navLabelGames").textContent = pack.navGames;
+      document.getElementById("navLabelWallet").textContent = pack.navWallet;
+      document.getElementById("navLabelChat").textContent = pack.navChat;
+
+      document.getElementById("gamesHubTitle").textContent = pack.gamesHubTitle;
+      document.getElementById("tileSlotsTitle").textContent = pack.tileSlotsTitle;
+      document.getElementById("tileSlotsDesc").textContent = pack.tileSlotsDesc;
+      document.getElementById("tileSlotsCta").textContent = pack.playCta;
+      document.getElementById("tileWheelTitle").textContent = pack.tileWheelTitle;
+      document.getElementById("tileWheelDesc").textContent = pack.tileWheelDesc;
+      document.getElementById("tileWheelCta").textContent = pack.playCta;
+
+      document.querySelectorAll(".back-hub-btn").forEach(b => (b.textContent = pack.backHub));
+
+      document.getElementById("realModeBtn").textContent = pack.realMode;
+      document.getElementById("demoModeBtn").textContent = pack.demoMode;
+      document.getElementById("setModeRealBtn").textContent = pack.realMode;
+      document.getElementById("setModeDemoBtn").textContent = pack.demoMode;
+      document.getElementById("loginBtn").textContent = pack.loginBtn;
+
+      document.getElementById("wheelDesc").textContent = pack.wheelDesc;
+      document.getElementById("spinQuestionBtn").textContent = pack.spinWheelBtn;
+      document.getElementById("qCategory").textContent = pack.qCategoryDefault;
+
+      document.getElementById("slotsDesc").textContent = pack.slotsDesc;
+      document.getElementById("pairPayLabel").textContent = pack.pairPayLabel;
+      document.getElementById("jackpotNote").innerHTML = pack.jackpotNote;
+      document.getElementById("resetBetBtn").textContent = pack.betReset;
+      document.getElementById("slotsLog").textContent = pack.slotsReady;
+
+      document.getElementById("claimTitle").textContent = pack.claimTitle;
+      document.getElementById("claimDesc").textContent = pack.claimDesc;
+      document.getElementById("claimBtn").textContent = pack.claimBtn;
+
+      document.getElementById("chatTitle").textContent = pack.chatTitle;
+      document.getElementById("chatInput").placeholder = pack.chatPlaceholder;
+      document.getElementById("sendChatBtn").textContent = pack.sendBtn;
+
+      document.getElementById("guideBtn").textContent = pack.guideBtn;
+      document.getElementById("privacyBtn").textContent = pack.privacyBtn;
+      document.getElementById("infoCloseBtn").textContent = pack.closeBtn;
+      document.getElementById("settingsCloseBtn").textContent = pack.closeBtn;
+
+      document.getElementById("settingsModalTitle").textContent = pack.settingsTitle;
+      document.getElementById("settingsLangLabel").textContent = pack.settingsLangLabel;
+      document.getElementById("settingsModeLabel").textContent = pack.settingsModeLabel;
+      document.getElementById("settingsSoundLabel").textContent = pack.settingsSoundLabel;
+      document.getElementById("toggleSoundBtn").textContent = pack.toggleSoundBtn;
+      document.getElementById("settingsToolsLabel").textContent = pack.settingsToolsLabel;
+      document.getElementById("resetQuestionsBtn").textContent = pack.resetQuestionsBtn;
+      document.getElementById("resetDemoBtn").textContent = pack.resetDemoBtn;
+
+      updateSoundUI();
+      syncAllUI();
+
+      if (document.getElementById("infoModal").classList.contains("open")) {
+        openInfoModal(lastInfoModalKey);
+      }
+    }
+
+    function updateSoundUI() {
+      const pack = t();
+      document.getElementById("soundStatusDesc").textContent = soundEnabled ? pack.soundOn : pack.soundOff;
+    }
+
+    function toggleSoundSetting() {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem("pi_arena_sound", soundEnabled ? "on" : "off");
+      updateSoundUI();
+      if (soundEnabled) {
+        PiArenaAudio.ensureContext();
+        PiArenaAudio.pairWin();
+      }
+    }
+
+    function toggleFastSpin() {
+      fastSpinEnabled = !fastSpinEnabled;
+      localStorage.setItem("pi_arena_fast_spin", fastSpinEnabled ? "on" : "off");
+      syncFastSpinUI();
+      PiArenaAudio.uiClick();
+    }
+
+    function syncFastSpinUI() {
+      const btn = document.getElementById("fastToggleBtn");
+      if (btn) {
+        btn.classList.toggle("active", fastSpinEnabled);
+      }
+    }
+
+    function openSettingsModal() {
+      PiArenaAudio.ensureContext();
+      document.getElementById("settingsFeedback").textContent = "";
+      updateSoundUI();
+      syncAllUI();
+      document.getElementById("settingsModal").classList.add("open");
+    }
+
+    function closeSettingsModal() {
+      document.getElementById("settingsModal").classList.remove("open");
+    }
+
+    function resetQuestionHistory() {
+      usedQuestionIds.clear();
+      saveUsedIds();
+      PiArenaAudio.uiClick();
+      document.getElementById("settingsFeedback").textContent = t().questionsResetMsg;
+    }
+
+    function resetDemoAccount() {
+      const { cycleIndex } = getCurrentDemoCycleInfo();
+      demoPoints = 100;
+      demoEarnedTotal = 0;
+      const fresh = { cycleIndex, counts: { starter: 0, vip: 0 } };
+      saveDemoUsage(fresh);
+      localStorage.setItem("pi_arena_demo_points", "100");
+      localStorage.setItem("pi_arena_demo_earned", "0");
+      syncAllUI();
+      PiArenaAudio.uiClick();
+      document.getElementById("settingsFeedback").textContent = t().demoResetMsg;
+    }
+
+    function openInfoModal(key) {
+      PiArenaAudio.ensureContext();
+      lastInfoModalKey = key;
+      const langPack = INFO_CONTENT[currentLang] || INFO_CONTENT.ar;
+      const item = langPack[key] || langPack.guide;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalBody").innerHTML = item.html;
+      document.getElementById("infoModal").classList.add("open");
+    }
+
+    function closeInfoModal() {
+      document.getElementById("infoModal").classList.remove("open");
+    }
+
+    function handleBackdropClick(event, modalId) {
+      if (event.target.id === modalId) {
+        document.getElementById(modalId).classList.remove("open");
+      }
+    }
+
+    function getSelectedTopupPi() {
+      return TOPUP_LADDER_PI[topupStepIndex] || 0.02;
+    }
+
+    function getPointsForPi(piAmount) {
+      return Math.round(piAmount * POINTS_PER_ONE_PI);
+    }
+
+    function increaseTopupAmount() {
+      if (topupStepIndex < TOPUP_LADDER_PI.length - 1) {
+        topupStepIndex += 1;
+        PiArenaAudio.uiClick();
+        renderTopUpSection();
+      }
+    }
+
+    function resetTopupAmount() {
+      topupStepIndex = 0;
+      PiArenaAudio.uiClick();
+      renderTopUpSection();
+    }
+
+    function getCurrentBet() {
+      return BET_LADDER[betIndex] || 5;
+    }
+
+    function increaseSlotBet() {
+      if (slotsPhase !== "idle" || autoPlayActive) return;
+      if (betIndex < BET_LADDER.length - 1) {
+        betIndex += 1;
+        PiArenaAudio.uiClick();
+        syncSlotsUI();
+      }
+    }
+
+    function decreaseSlotBet() {
+      if (slotsPhase !== "idle" || autoPlayActive) return;
+      if (betIndex > 0) {
+        betIndex -= 1;
+        PiArenaAudio.uiClick();
+        syncSlotsUI();
+      }
+    }
+
+    function resetBetToMin() {
+      if (slotsPhase !== "idle" || autoPlayActive) return;
+      betIndex = 0;
+      PiArenaAudio.uiClick();
+      syncSlotsUI();
+    }
+
+    function renderSymbolMarkup(symId) {
+      if (symId === "777") {
+        return `<span class="sym-777">777</span>`;
+      }
+      if (symId === "BAR1") {
+        return `<div class="bar-stack"><span class="bar-chip red">BAR</span></div>`;
+      }
+      if (symId === "BAR2") {
+        return `<div class="bar-stack"><span class="bar-chip green">BAR</span><span class="bar-chip green">BAR</span></div>`;
+      }
+      if (symId === "BAR3") {
+        return `<div class="bar-stack"><span class="bar-chip blue">BAR</span><span class="bar-chip blue">BAR</span><span class="bar-chip blue">BAR</span></div>`;
+      }
+      const item = SYMBOL_MAP[symId];
+      return item ? item.label : symId;
+    }
+
+    function buildReelTrack(reelIndex, centerSymId) {
+      const reelEl = document.getElementById("reel" + (reelIndex + 1));
+      if (!reelEl) return;
+      const trackEl = reelEl.querySelector(".reel-track");
+      if (!trackEl) return;
+
+      const baseIdx = ALL_SYMBOL_IDS.indexOf(centerSymId);
+      const count = ALL_SYMBOL_IDS.length;
+      const sequence = [];
+      for (let cycle = 0; cycle < 3; cycle++) {
+        for (let i = 0; i < count; i++) {
+          sequence.push(ALL_SYMBOL_IDS[(baseIdx + i) % count]);
+        }
+      }
+
+      trackEl.innerHTML = sequence
+        .map(id => `<div class="reel-cell">${renderSymbolMarkup(id)}</div>`)
+        .join("");
+
+      reelState[reelIndex].symId = centerSymId;
+      reelState[reelIndex].offsetPx = 0;
+      trackEl.style.transform = "translate3d(0, 0px, 0)";
+      reelEl.classList.toggle("locked-reel", reelState[reelIndex].stopped && slotsPhase !== "idle");
+    }
+
+    function initSmoothReels() {
+      const initialSyms = ["CHERRY", "ORANGE", "BAR2"];
+      initialSyms.forEach((sym, idx) => {
+        reelState[idx].stopped = true;
+        buildReelTrack(idx, sym);
+        document.getElementById("reel" + (idx + 1)).classList.remove("locked-reel");
+      });
+    }
+
+    function formatPlainSymbol(symId) {
+      const item = SYMBOL_MAP[symId];
+      return item ? item.label : symId;
+    }
+
+    function pickWeightedSymbolId() {
+      const totalWeight = SLOT_SYMBOLS_CONFIG.reduce((sum, s) => sum + s.weight, 0);
+      let r = Math.random() * totalWeight;
+      for (const sym of SLOT_SYMBOLS_CONFIG) {
+        if (r < sym.weight) return sym.id;
+        r -= sym.weight;
+      }
+      return "CHERRY";
+    }
+
+    function evaluateSlotsOutcome(reels, betAmount) {
+      const [s1, s2, s3] = reels;
+
+      if (s1 === s2 && s2 === s3) {
+        const cfg = SYMBOL_MAP[s1];
+        const mult = cfg ? cfg.mult : 5;
+        const payout = Math.round(betAmount * mult);
+        return {
+          won: true,
+          winType: cfg?.isJackpot ? "jackpot" : "triple",
+          mult,
+          payout
+        };
+      }
+
+      const c1 = SYMBOL_MAP[s1];
+      const c2 = SYMBOL_MAP[s2];
+      const c3 = SYMBOL_MAP[s3];
+      if (c1?.isBar && c2?.isBar && c3?.isBar) {
+        const mult = 4.5;
+        const payout = Math.round(betAmount * mult);
+        return {
+          won: true,
+          winType: "triple",
+          mult,
+          payout
+        };
+      }
+
+      if (s1 === s2 || s2 === s3 || s1 === s3) {
+        const mult = 1.5;
+        const payout = Math.ceil(betAmount * mult);
+        return {
+          won: true,
+          winType: "pair",
+          mult,
+          payout
+        };
+      }
+
+      return {
+        won: false,
+        winType: "none",
+        mult: 0,
+        payout: 0
+      };
+    }
+
+    function syncSlotsUI() {
+      const pack = t();
+      const currentBet = getCurrentBet();
+      const isBusy = slotsPhase !== "idle";
+
+      document.getElementById("currentBetDisplay").textContent = currentBet;
+      document.getElementById("decreaseBetBtn").disabled = isBusy || autoPlayActive || betIndex <= 0;
+      document.getElementById("increaseBetBtn").disabled = isBusy || autoPlayActive || betIndex >= BET_LADDER.length - 1;
+      document.getElementById("resetBetBtn").disabled = isBusy || autoPlayActive;
+      syncFastSpinUI();
+
+      const autoBadge = document.getElementById("autoModeBadge");
+      if (autoBadge) {
+        autoBadge.classList.toggle("active", autoPlayActive);
+      }
+
+      const canAffordBet = getCurrentPoints() >= currentBet;
+      const spinSlotsBtn = document.getElementById("spinSlotsBtn");
+      const lockBanner = document.getElementById("slotsLockBanner");
+
+      if (isBusy || autoPlayActive) {
+        spinSlotsBtn.disabled = false;
+        spinSlotsBtn.textContent = "STOP";
+        spinSlotsBtn.classList.add("stop-mode");
+      } else {
+        spinSlotsBtn.disabled = !canAffordBet;
+        spinSlotsBtn.textContent = "SPIN";
+        spinSlotsBtn.classList.remove("stop-mode");
+      }
+
+      if (!canAffordBet && !isBusy && !autoPlayActive) {
+        lockBanner.style.display = "block";
+        lockBanner.textContent =
+          gameMode === "real"
+            ? pack.slotsLockReal(getCurrentPoints(), currentBet)
+            : pack.slotsLockDemo(getCurrentPoints(), currentBet);
+      } else {
+        lockBanner.style.display = "none";
+      }
+    }
+
+    function stopAutoPlay(reasonMessage = null) {
+      autoPlayActive = false;
+      clearTimeout(autoNextTimerId);
+      autoNextTimerId = null;
+      if (reasonMessage) {
+        document.getElementById("slotsLog").textContent = reasonMessage;
+      }
+      syncSlotsUI();
+    }
+
+    function triggerImmediateStopOnReels() {
+      stopAutoPlay();
+      if (slotsPhase === "idle") return;
+      slotsPhase = "stopping";
+      const now = performance.now();
+      for (let i = 0; i < 3; i++) {
+        if (!reelState[i].stopped) {
+          reelState[i].stopAtMs = now + i * 80;
+        }
+      }
+      PiArenaAudio.uiClick();
+      document.getElementById("slotsLog").textContent = "⏹️...";
+    }
+
+    function startSingleSlotSpin(fromAuto = false) {
+      if (slotsPhase !== "idle") return;
+      const betAmount = getCurrentBet();
+
+      if (getCurrentPoints() < betAmount) {
+        stopAutoPlay();
+        syncSlotsUI();
+        return;
+      }
+
+      PiArenaAudio.spinStart();
+      setCurrentPoints(getCurrentPoints() - betAmount);
+      activeBetForRound = betAmount;
+      syncAllUI();
+      pulseSlotWalletBar("loss");
+
+      slotsPhase = "spinning";
+      const now = performance.now();
+      const baseDuration = fastSpinEnabled ? 420 : 850;
+      const stagger = fastSpinEnabled ? 110 : 240;
+      const speedMult = fastSpinEnabled ? 1.55 : 1.0;
+
+      reelState.forEach((st, idx) => {
+        st.stopped = false;
+        st.speedPxPerSec = (1180 + idx * 170) * speedMult;
+        st.stopAtMs = now + baseDuration + idx * stagger;
+        const reelEl = document.getElementById("reel" + (idx + 1));
+        if (reelEl) reelEl.classList.remove("locked-reel");
+      });
+
+      const logEl = document.getElementById("slotsLog");
+      logEl.textContent = autoPlayActive
+        ? `🔄 AUTO (${betAmount}) — STOP`
+        : `🎰 (${betAmount}) — STOP`;
+
+      syncSlotsUI();
+      lastRafTimestamp = now;
+      if (!slotsRafId) {
+        slotsRafId = requestAnimationFrame(stepSlotsAnimation);
+      }
+    }
+
+    function finishSlotsRound() {
+      slotsPhase = "idle";
+      if (slotsRafId) {
+        cancelAnimationFrame(slotsRafId);
+        slotsRafId = null;
+      }
+
+      const finalReels = [reelState[0].symId, reelState[1].symId, reelState[2].symId];
+      const [s1, s2, s3] = finalReels;
+      const betAmount = activeBetForRound;
+      const outcome = evaluateSlotsOutcome(finalReels, betAmount);
+      const labelCombo = `[${formatPlainSymbol(s1)} | ${formatPlainSymbol(s2)} | ${formatPlainSymbol(s3)}]`;
+      const logEl = document.getElementById("slotsLog");
+
+      if (outcome.won) {
+        setCurrentPoints(getCurrentPoints() + outcome.payout);
+        addCurrentEarnedTotal(Math.max(0, outcome.payout - betAmount));
+        syncAllUI();
+        pulseSlotWalletBar("win");
+
+        if (outcome.winType === "jackpot") {
+          PiArenaAudio.jackpot();
+          logEl.textContent = `🔥777🔥 x${outcome.mult} (+${outcome.payout}) ${labelCombo}`;
+        } else if (outcome.winType === "triple") {
+          PiArenaAudio.bigWin();
+          logEl.textContent = `🎉 x${outcome.mult} (+${outcome.payout}) ${labelCombo}`;
+        } else {
+          PiArenaAudio.pairWin();
+          logEl.textContent = `✨ 2× x${outcome.mult} (+${outcome.payout}) ${labelCombo}`;
+        }
+      } else {
+        PiArenaAudio.lose();
+        logEl.textContent = `❌ -${betAmount} ${labelCombo}`;
+      }
+
+      syncSlotsUI();
+
+      if (autoPlayActive) {
+        if (getCurrentPoints() >= getCurrentBet()) {
+          const nextDelay = fastSpinEnabled ? 220 : 480;
+          autoNextTimerId = setTimeout(() => {
+            if (autoPlayActive && slotsPhase === "idle") {
+              startSingleSlotSpin(true);
+            }
+          }, nextDelay);
+        } else {
+          stopAutoPlay(`⏹️ AUTO (${getCurrentPoints()} < ${getCurrentBet()}) ${labelCombo}`);
+        }
+      }
+    }
+
+    function stepSlotsAnimation(now) {
+      if (slotsPhase === "idle") {
+        slotsRafId = null;
+        return;
+      }
+
+      const dtSec = Math.min(0.05, Math.max(0.001, (now - lastRafTimestamp) / 1000));
+      lastRafTimestamp = now;
+
+      const cycleHeight = ALL_SYMBOL_IDS.length * REEL_CELL_HEIGHT;
+      let allStopped = true;
+      let anyMoving = false;
+
+      for (let i = 0; i < 3; i++) {
+        const st = reelState[i];
+        const reelEl = document.getElementById("reel" + (i + 1));
+        const trackEl = reelEl ? reelEl.querySelector(".reel-track") : null;
+
+        if (!st.stopped) {
+          anyMoving = true;
+          const remainingMs = st.stopAtMs - now;
+          const currentSpeed =
+            remainingMs > 0 && remainingMs < 180
+              ? st.speedPxPerSec * Math.max(0.35, remainingMs / 180)
+              : st.speedPxPerSec;
+
+          st.offsetPx = (st.offsetPx + currentSpeed * dtSec) % cycleHeight;
+
+          if (remainingMs <= 0) {
+            const targetSym = pickWeightedSymbolId();
+            st.stopped = true;
+            st.symId = targetSym;
+            buildReelTrack(i, targetSym);
+            PiArenaAudio.tick();
+          } else {
+            allStopped = false;
+            if (trackEl) {
+              trackEl.style.transform = `translate3d(0, ${-st.offsetPx.toFixed(1)}px, 0)`;
+            }
+          }
+        }
+      }
+
+      if (anyMoving && now - lastTickSoundAtMs > (fastSpinEnabled ? 95 : 130)) {
+        PiArenaAudio.tick();
+        lastTickSoundAtMs = now;
+      }
+
+      if (allStopped) {
+        finishSlotsRound();
+        return;
+      }
+
+      slotsRafId = requestAnimationFrame(stepSlotsAnimation);
+    }
+
+    function bindSpinButtonGestures() {
+      const btn = document.getElementById("spinSlotsBtn");
+      if (!btn) return;
+
+      const clearHoldTimer = () => {
+        if (holdTimerId) {
+          clearTimeout(holdTimerId);
+          holdTimerId = null;
+        }
+      };
+
+      btn.addEventListener("pointerdown", (e) => {
+        if (btn.disabled) return;
+        PiArenaAudio.ensureContext();
+        holdTriggeredAuto = false;
+
+        if (slotsPhase !== "idle" || autoPlayActive) {
+          e.preventDefault();
+          triggerImmediateStopOnReels();
+          return;
+        }
+
+        clearHoldTimer();
+        holdTimerId = setTimeout(() => {
+          holdTriggeredAuto = true;
+          autoPlayActive = true;
+          startSingleSlotSpin(true);
+        }, 450);
+      });
+
+      const handlePointerRelease = () => {
+        const wasHold = holdTriggeredAuto;
+        clearHoldTimer();
+        if (wasHold) {
+          holdTriggeredAuto = false;
+          return;
+        }
+        if (slotsPhase === "idle" && !autoPlayActive && !btn.disabled) {
+          startSingleSlotSpin(false);
+        }
+      };
+
+      btn.addEventListener("pointerup", handlePointerRelease);
+      btn.addEventListener("pointercancel", clearHoldTimer);
+      btn.addEventListener("pointerleave", clearHoldTimer);
+    }
+
+    function getCurrentPoints() {
+      return gameMode === "real" ? realPoints : demoPoints;
+    }
+
+    function setCurrentPoints(val) {
+      const safeVal = Math.max(0, val);
+      if (gameMode === "real") {
+        realPoints = safeVal;
+        localStorage.setItem("pi_arena_real_points", String(realPoints));
+      } else {
+        demoPoints = safeVal;
+        localStorage.setItem("pi_arena_demo_points", String(demoPoints));
+      }
+    }
+
+    function getCurrentEarnedTotal() {
+      return gameMode === "real" ? realEarnedTotal : demoEarnedTotal;
+    }
+
+    function addCurrentEarnedTotal(earned) {
+      if (earned <= 0) return;
+      if (gameMode === "real") {
+        realEarnedTotal += earned;
+        localStorage.setItem("pi_arena_real_earned", String(realEarnedTotal));
+      } else {
+        demoEarnedTotal += earned;
+        localStorage.setItem("pi_arena_demo_earned", String(demoEarnedTotal));
+      }
+    }
+
+    function canAffordSpin() {
+      return getCurrentPoints() >= SPIN_FEE_POINTS;
+    }
+
+    function syncWheelLockUI() {
+      const pack = t();
+      const hasEnough = canAffordSpin();
+      const spinBtn = document.getElementById("spinQuestionBtn");
+      const disc = document.getElementById("wheelDisc");
+      const banner = document.getElementById("wheelLockBanner");
+
+      if (!isSpinning) {
+        spinBtn.disabled = !hasEnough;
+      }
+      disc.classList.toggle("locked", !hasEnough);
+
+      if (!hasEnough) {
+        banner.style.display = "block";
+        banner.textContent =
+          gameMode === "real" ? pack.wheelLockReal(SPIN_FEE_POINTS) : pack.wheelLockDemo(SPIN_FEE_POINTS);
+      } else {
+        banner.style.display = "none";
+      }
+    }
+
+    function getAdaptiveDifficulty() {
+      const earned = getCurrentEarnedTotal();
+      if (earned < 300) return { level: 1, fastWindow: 4.5, midWindow: 7.5, rivalMin: 2.5, rivalSpread: 3.5, basePenalty: 10 };
+      if (earned < 1000) return { level: 2, fastWindow: 3.2, midWindow: 5.5, rivalMin: 1.9, rivalSpread: 2.8, basePenalty: 18 };
+      if (earned < 2500) return { level: 3, fastWindow: 2.3, midWindow: 4.2, rivalMin: 1.4, rivalSpread: 2.2, basePenalty: 28 };
+      return { level: 4, fastWindow: 1.8, midWindow: 3.3, rivalMin: 1.1, rivalSpread: 1.7, basePenalty: 38 };
+    }
+
+    function syncAllUI() {
+      const pack = t();
+      const modeText = gameMode === "real" ? pack.modeRealShort : pack.modeDemoShort;
+      const currentPts = getCurrentPoints();
+
+      document.getElementById("pointsSummaryText").textContent = pack.pointsBar(modeText, currentPts);
+      document.getElementById("claimedSummaryText").textContent = pack.claimedBar(claimedPi.toFixed(2));
+      document.getElementById("wheelBalanceText").textContent = pack.balanceStrip(currentPts);
+      document.getElementById("slotsBalanceText").textContent = pack.balanceStrip(currentPts);
+      document.getElementById("deckWalletInline").textContent = pack.deckWallet(currentPts);
+      document.getElementById("wheelModeText").textContent = pack.modeStrip(modeText);
+      document.getElementById("slotsModeText").textContent = pack.modeStrip(modeText);
+      document.getElementById("spinFeeLabel").textContent = pack.spinFee(SPIN_FEE_POINTS);
+
+      const balancesEl = document.getElementById("settingsBalancesLine");
+      if (balancesEl) {
+        balancesEl.textContent = `${pack.modeRealShort}: ${realPoints} | ${pack.modeDemoShort}: ${demoPoints}`;
+      }
+
+      const realBtn = document.getElementById("realModeBtn");
+      const demoBtn = document.getElementById("demoModeBtn");
+      const setRealBtn = document.getElementById("setModeRealBtn");
+      const setDemoBtn = document.getElementById("setModeDemoBtn");
+
+      realBtn.className = "mode-btn" + (gameMode === "real" ? " active-real" : "");
+      demoBtn.className = "mode-btn" + (gameMode === "demo" ? " active-demo" : "");
+      if (setRealBtn) setRealBtn.className = "mode-btn" + (gameMode === "real" ? " active-real" : "");
+      if (setDemoBtn) setDemoBtn.className = "mode-btn" + (gameMode === "demo" ? " active-demo" : "");
+
+      syncWheelLockUI();
+      syncSlotsUI();
+      renderTopUpSection();
+      updateCooldownUI();
+    }
+
+    function switchGameMode(newMode) {
+      if (newMode === gameMode) return;
+      stopAutoPlay();
+      gameMode = newMode;
+      localStorage.setItem("pi_arena_mode", gameMode);
+      wrongStreak = 0;
+      clearInterval(timerInterval);
+      document.getElementById("questionArea").style.display = "none";
+      PiArenaAudio.uiClick();
+      syncAllUI();
+    }
+
+    function renderTopUpSection() {
+      const pack = t();
+      const titleEl = document.getElementById("topUpTitle");
+      const descEl = document.getElementById("topUpDesc");
+      const actionsEl = document.getElementById("topUpActions");
+
+      if (gameMode === "real") {
+        const selectedPi = getSelectedTopupPi();
+        const calculatedPts = getPointsForPi(selectedPi);
+        const isAtMax = topupStepIndex >= TOPUP_LADDER_PI.length - 1;
+
+        titleEl.textContent = pack.topUpRealTitle;
+        descEl.textContent = pack.topUpRealDesc;
+        actionsEl.innerHTML = `
+          <div class="custom-topup-box">
+            <div class="custom-topup-row">
+              <div class="custom-topup-info">
+                💰 <strong>${selectedPi} Pi</strong> (Max: 1,000 Pi)<br/>
+                ✨ <strong>+${calculatedPts.toLocaleString()}</strong>
+              </div>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <button type="button" class="reset-mini-btn" onclick="resetTopupAmount()">↺</button>
+                <button type="button" class="plus-pill-btn" ${isAtMax ? "disabled" : ""} onclick="increaseTopupAmount()" title="+">+</button>
+              </div>
+            </div>
+            <button type="button" class="btn-emerald" style="width: 100%;" onclick="realPiTopUp(${selectedPi}, ${calculatedPts})">
+              ${selectedPi} Pi → +${calculatedPts.toLocaleString()}
+            </button>
+          </div>
+        `;
+      } else {
+        titleEl.textContent = pack.topUpDemoTitle;
+        descEl.textContent = pack.topUpDemoDesc;
+
+        const cycleState = loadDemoUsageForCurrentCycle();
+        const { remainingMs } = getCurrentDemoCycleInfo();
+        const starterLeft = Math.max(0, MAX_DEMO_USES_PER_PACK - (cycleState.counts.starter || 0));
+        const vipLeft = Math.max(0, MAX_DEMO_USES_PER_PACK - (cycleState.counts.vip || 0));
+
+        actionsEl.innerHTML = `
+          <div id="demoCycleTimerText" class="demo-timer-strip">
+            ${pack.demoCycleInfo(formatDurationHHMMSS(remainingMs))}
+          </div>
+          <button type="button" class="btn-gold" ${starterLeft <= 0 ? "disabled" : ""} onclick="demoTopUp('starter', 50)">
+            +50 (${starterLeft}/${MAX_DEMO_USES_PER_PACK})
+          </button>
+          <button type="button" class="btn-primary" ${vipLeft <= 0 ? "disabled" : ""} onclick="demoTopUp('vip', 300)">
+            +300 (${vipLeft}/${MAX_DEMO_USES_PER_PACK})
+          </button>
+        `;
+      }
+    }
+
+    function refreshLiveTimers() {
+      updateCooldownUI();
+      if (gameMode === "demo") {
+        const timerEl = document.getElementById("demoCycleTimerText");
+        const cycleState = loadDemoUsageForCurrentCycle();
+        const { remainingMs } = getCurrentDemoCycleInfo();
+        if (timerEl) {
+          timerEl.textContent = t().demoCycleInfo(formatDurationHHMMSS(remainingMs));
+        }
+        const starterLeft = Math.max(0, MAX_DEMO_USES_PER_PACK - (cycleState.counts.starter || 0));
+        const vipLeft = Math.max(0, MAX_DEMO_USES_PER_PACK - (cycleState.counts.vip || 0));
+        const btns = document.querySelectorAll("#topUpActions button");
+        if (btns.length >= 2) {
+          const prevStarterDisabled = btns[0].disabled;
+          const prevVipDisabled = btns[1].disabled;
+          const nextStarterDisabled = starterLeft <= 0;
+          const nextVipDisabled = vipLeft <= 0;
+          if (prevStarterDisabled !== nextStarterDisabled || prevVipDisabled !== nextVipDisabled) {
+            renderTopUpSection();
+          }
+        }
+      }
+    }
+
+    async function realPiTopUp(piAmount, ptsAmount) {
+      const logEl = document.getElementById("paymentStatus");
+
+      if (piAmount <= 0 || piAmount > 1000) {
+        logEl.textContent = "⚠️ (1 – 1,000 Pi)";
+        return;
+      }
+
+      if (window.Pi && typeof window.Pi.createPayment === "function") {
+        try {
+          if (!sdkInitialized) {
+            await withTimeout(window.Pi.init({ version: "2.0" }), 8000, "SDK Timeout");
+            sdkInitialized = true;
+          }
+
+          logEl.textContent = `⏳ ${piAmount} Pi...`;
+
+          await window.Pi.createPayment(
+            {
+              amount: piAmount,
+              memo: `Pi Arena Top-Up - ${piAmount} Pi`,
+              metadata: { piAmount, ptsAmount, mode: "real" }
+            },
+            {
+              onReadyForServerApproval: function (paymentId) {
+                console.log("Ready for server approval:", paymentId);
+              },
+              onReadyForServerCompletion: function (paymentId, txid) {
+                setCurrentPoints(getCurrentPoints() + ptsAmount);
+                syncAllUI();
+                PiArenaAudio.bigWin();
+                logEl.textContent = `✅ +${ptsAmount.toLocaleString()} (${piAmount} Pi)`;
+              },
+              onCancel: function () {
+                logEl.textContent = "⚠️ Cancelled";
+              },
+              onError: function (err) {
+                console.error("Payment error:", err);
+                logEl.textContent = "❌ Payment Error";
+              }
+            }
+          );
+        } catch (err) {
+          console.error(err);
+          logEl.textContent = "❌ " + err.message;
+        }
+      } else {
+        logEl.textContent = "⚠️ Pi Browser";
+      }
+    }
+
+    function demoTopUp(packKey, ptsAmount) {
+      const cycleState = loadDemoUsageForCurrentCycle();
+      const usedCount = cycleState.counts[packKey] || 0;
+      const logEl = document.getElementById("paymentStatus");
+
+      if (usedCount >= MAX_DEMO_USES_PER_PACK) {
+        renderTopUpSection();
+        return;
+      }
+
+      cycleState.counts[packKey] = usedCount + 1;
+      saveDemoUsage(cycleState);
+
+      setCurrentPoints(getCurrentPoints() + ptsAmount);
+      syncAllUI();
+      PiArenaAudio.pairWin();
+      logEl.textContent = `🧪 +${ptsAmount}`;
+    }
+
+    function updateCooldownUI() {
+      const pack = t();
+      const claimBtn = document.getElementById("claimBtn");
+      const cooldownText = document.getElementById("cooldownText");
+      const now = Date.now();
+      const elapsed = now - lastClaimTime;
+      const remainingMs = Math.max(0, FIVE_HOURS_MS - elapsed);
+
+      if (gameMode !== "real") {
+        claimBtn.disabled = true;
+        cooldownText.textContent = pack.claimDemoOnly;
+        return;
+      }
+
+      if (remainingMs > 0) {
+        claimBtn.disabled = true;
+        cooldownText.textContent = pack.claimCooldown(formatDurationHHMMSS(remainingMs));
+      } else {
+        claimBtn.disabled = realPoints < CLAIM_COST_POINTS;
+        cooldownText.textContent =
+          realPoints >= CLAIM_COST_POINTS
+            ? pack.claimReady
+            : pack.claimNeedMore(CLAIM_COST_POINTS, realPoints);
+      }
+    }
+
+    function claimFiveHourReward() {
+      const statusEl = document.getElementById("claimStatus");
+      const now = Date.now();
+
+      if (gameMode !== "real" || now - lastClaimTime < FIVE_HOURS_MS || realPoints < CLAIM_COST_POINTS) {
+        updateCooldownUI();
+        return;
+      }
+
+      realPoints -= CLAIM_COST_POINTS;
+      localStorage.setItem("pi_arena_real_points", String(realPoints));
+
+      claimedPi += CLAIM_REWARD_PI;
+      localStorage.setItem("pi_arena_claimed_pi", String(claimedPi));
+
+      lastClaimTime = now;
+      localStorage.setItem("pi_arena_last_claim", String(lastClaimTime));
+
+      syncAllUI();
+      PiArenaAudio.bigWin();
+      statusEl.textContent = `✅ -${CLAIM_COST_POINTS} → +${CLAIM_REWARD_PI} Pi`;
+    }
+
+    function buildBalancedQuestionVault() {
+      const vault = [];
+      let id = 1;
+
+      const piAndMediumQuestions = [
+        {
+          category: "Pi Network",
+          q: "ما هو الدور الأساسي للرائد (Pioneer) في دعم شبكة Pi يومياً؟",
+          options: [
+            "التفاعل المستمر ودعم التطبيقات والمجتمع داخل النظام البيئي",
+            "إبقاء الهاتف مطفأ طوال اليوم",
+            "مشاركة عبارة الأمان مع الغرباء"
+          ],
+          correct: 0,
+          basePoints: 35
+        },
+        {
+          category: "App Studio",
+          q: "ما الذي يتيحه App Studio لمطوري تطبيقات Pi عند بناء ونشر تطبيقاتهم؟",
+          options: [
+            "إدارة إعدادات التطبيق وربط المصادقة ونشره ضمن النظام البيئي",
+            "تغيير كلمات مرور محافظ المستخدمين",
+            "إلغاء الحاجة إلى اختبار التطبيق"
+          ],
+          correct: 0,
+          basePoints: 40
+        },
+        {
+          category: "Pi Browser",
+          q: "لماذا يُفضل فتح تطبيقات Pi داخل Pi Browser بدلاً من متصفح عادي خارجي؟",
+          options: [
+            "لأن Pi SDK ومصادقة حساب Pi يعملان مباشرة داخل بيئة المتصفح",
+            "لأنه يحذف جميع الإشعارات تلقائياً",
+            "لأنه يوقف اتصال الإنترنت"
+          ],
+          correct: 0,
+          basePoints: 35
+        },
+        {
+          category: "Pi Security",
+          q: "ما هو التصرف الصحيح إذا طُلب منك إدخال عبارة المرور السرية (Passphrase) في موقع غير موثوق؟",
+          options: [
+            "عدم إدخالها نهائياً لأن العبارة السرية ملكك وحدك",
+            "إدخالها لتسريع الحصول على نقاط مجانية",
+            "إرسالها في رسالة عامة للدردشة"
+          ],
+          correct: 0,
+          basePoints: 40
+        },
+        {
+          category: "Pi SDK",
+          q: "أي نطاق (Scope) يُستخدم عادة عند طلب اسم المستخدم في Pi.authenticate؟",
+          options: [
+            "username",
+            "password_reset",
+            "delete_account"
+          ],
+          correct: 0,
+          basePoints: 40
+        },
+        {
+          category: "General",
+          q: "أي من الأجرام السماوية يُعد أقرب نجم إلى كوكب الأرض؟",
+          options: [
+            "الشمس",
+            "القمر",
+            "المشتري"
+          ],
+          correct: 0,
+          basePoints: 30
+        }
+      ];
+
+      piAndMediumQuestions.forEach(item => {
+        vault.push({ id: "PI-MED-" + (id++), ...item });
+      });
+
+      for (let start = 5; start <= 29; start += 2) {
+        for (let step = 3; step <= 12; step++) {
+          const a = start;
+          const b = a + step;
+          const c = b + step;
+          const d = c + step;
+          vault.push({
+            id: "SEQ-MED-" + (id++),
+            category: "Logic",
+            q: `ما الرقم التالي في السلسلة: ${a} ، ${b} ، ${c} ، ؟`,
+            options: [String(d), String(d + step), String(d - 2)],
+            correct: 0,
+            basePoints: 35
+          });
+        }
+      }
+
+      return vault;
+    }
+
+    const questionVault = buildBalancedQuestionVault();
+    let usedQuestionIds = new Set(JSON.parse(localStorage.getItem("pi_arena_used_q") || "[]"));
+
+    function saveUsedIds() {
+      localStorage.setItem("pi_arena_used_q", JSON.stringify(Array.from(usedQuestionIds)));
+    }
+
+    function withTimeout(promise, ms, timeoutMessage) {
+      let timerId;
+      const timeoutPromise = new Promise((_, reject) => {
+        timerId = setTimeout(() => reject(new Error(timeoutMessage)), ms);
+      });
+      return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timerId));
+    }
+
+    function onIncompletePaymentFound(payment) {
+      console.log("Incomplete payment notice:", payment);
+    }
+
+    function updateUIStatus(message, type = "normal", username = null) {
+      const statusEl = document.getElementById("authStatus");
+      const headerUserEl = document.getElementById("headerUser");
+      const dotEl = document.getElementById("statusDot");
+
+      statusEl.textContent = message;
+      statusEl.className = "auth-status-mini" + (type === "ok" ? " ok" : type === "err" ? " err" : "");
+
+      if (username) {
+        headerUserEl.textContent = "@" + username;
+        dotEl.classList.add("online");
+      }
+    }
+
+    async function ensurePiInitialized() {
+      if (!window.Pi) {
+        throw new Error("Pi SDK unavailable");
+      }
+      if (!sdkInitialized) {
+        await withTimeout(window.Pi.init({ version: "2.0" }), 8000, "SDK init timeout");
+        sdkInitialized = true;
+      }
+    }
+
+    async function exchangeTokenWithAppStudio(accessToken) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 9000);
+
+      try {
+        const response = await fetch(APP_STUDIO_LOGIN_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ accessToken }),
+          signal: controller.signal
+        });
+
+        if (!response.ok) {
+          const errText = await response.text();
+          throw new Error("App Studio (" + response.status + "): " + errText);
+        }
+
+        const data = await response.json();
+        sessionToken = data.sessionToken;
+        verifiedUser = data.user;
+        return data;
+      } catch (err) {
+        if (err.name === "AbortError") {
+          throw new Error("Network timeout");
+        }
+        throw err;
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    async function authenticateUser() {
+      if (isAuthenticating) return;
+      isAuthenticating = true;
+      const loginBtn = document.getElementById("loginBtn");
+      if (loginBtn) loginBtn.disabled = true;
+
+      try {
+        await ensurePiInitialized();
+        updateUIStatus("Pi...", "normal");
+
+        const authResult = await withTimeout(
+          window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound),
+          15000,
+          "Auth timeout"
+        );
+        const accessToken = authResult?.accessToken;
+
+        if (!accessToken) {
+          throw new Error("Missing accessToken");
+        }
+
+        const studioSession = await exchangeTokenWithAppStudio(accessToken);
+        const verifiedUsername = studioSession?.user?.username || authResult?.user?.username || "Pioneer";
+
+        updateUIStatus("@" + verifiedUsername, "ok", verifiedUsername);
+      } catch (error) {
+        console.error("Pi Auth Error:", error);
+        updateUIStatus(error?.message || "Auth error", "err");
+      } finally {
+        isAuthenticating = false;
+        if (loginBtn) loginBtn.disabled = false;
+      }
+    }
+
+    function pickNextUnusedQuestion() {
+      let available = questionVault.filter(q => !usedQuestionIds.has(q.id));
+      if (available.length === 0) {
+        usedQuestionIds.clear();
+        saveUsedIds();
+        available = [...questionVault];
+      }
+
+      const chosen = available[Math.floor(Math.random() * available.length)];
+      usedQuestionIds.add(chosen.id);
+      saveUsedIds();
+      return chosen;
+    }
+
+    function spinQuestionWheel() {
+      if (isSpinning) return;
+
+      if (!canAffordSpin()) {
+        syncWheelLockUI();
+        return;
+      }
+
+      PiArenaAudio.spinStart();
+      setCurrentPoints(getCurrentPoints() - SPIN_FEE_POINTS);
+      syncAllUI();
+
+      clearInterval(timerInterval);
+
+      const nextQ = pickNextUnusedQuestion();
+      const area = document.getElementById("questionArea");
+      area.style.display = "block";
+
+      isSpinning = true;
+      const spinBtn = document.getElementById("spinQuestionBtn");
+      const disc = document.getElementById("wheelDisc");
+      const feedback = document.getElementById("qFeedback");
+
+      spinBtn.disabled = true;
+      feedback.style.color = "#cbd5e1";
+      feedback.textContent = `🎡 -${SPIN_FEE_POINTS}`;
+      document.getElementById("qCategory").textContent = nextQ.category;
+      document.getElementById("qText").textContent = "...";
+      document.getElementById("qOptions").innerHTML = "";
+
+      activeQuestion = nextQ;
+
+      const randomSlice = Math.floor(Math.random() * 6);
+      const sliceAngle = randomSlice * 60 + 30;
+      currentRotation += 4 * 360 + (360 - sliceAngle);
+      disc.style.transform = "rotate(" + currentRotation + "deg)";
+
+      const wheelTickTimer = setInterval(() => {
+        PiArenaAudio.tick();
+      }, 240);
+
+      setTimeout(() => {
+        clearInterval(wheelTickTimer);
+        renderQuestion(activeQuestion);
+        spinBtn.disabled = !canAffordSpin();
+        isSpinning = false;
+      }, 2450);
+    }
+
+    function renderQuestion(qObj) {
+      const pack = t();
+      answeredCurrent = false;
+      questionStartTime = performance.now();
+
+      const diff = getAdaptiveDifficulty();
+      document.getElementById("qCategory").textContent = `${qObj.category} • L${diff.level}`;
+      document.getElementById("qRewardTag").textContent = pack.qReward(qObj.basePoints);
+      document.getElementById("qText").textContent = qObj.q;
+      document.getElementById("qFeedback").textContent = `⚡ <= ${diff.fastWindow}s`;
+
+      const mappedOptions = qObj.options.map((text, index) => ({
+        text,
+        isCorrect: index === qObj.correct
+      }));
+
+      for (let i = mappedOptions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [mappedOptions[i], mappedOptions[j]] = [mappedOptions[j], mappedOptions[i]];
+      }
+
+      currentCorrectIndex = mappedOptions.findIndex(item => item.isCorrect);
+
+      const optionsContainer = document.getElementById("qOptions");
+      optionsContainer.innerHTML = "";
+
+      mappedOptions.forEach((optObj, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-option";
+        btn.style.textAlign = pack.dir === "rtl" ? "right" : "left";
+        btn.textContent = optObj.text;
+        btn.onclick = () => submitAnswer(i, btn);
+        optionsContainer.appendChild(btn);
+      });
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (answeredCurrent) return;
+        const elapsedSec = ((performance.now() - questionStartTime) / 1000).toFixed(1);
+        document.getElementById("qTimer").textContent = pack.qTimer(elapsedSec);
+      }, 100);
+    }
+
+    function submitAnswer(chosenIndex, clickedBtn) {
+      if (answeredCurrent || !activeQuestion) return;
+      answeredCurrent = true;
+      clearInterval(timerInterval);
+
+      const diff = getAdaptiveDifficulty();
+      const elapsedSec = (performance.now() - questionStartTime) / 1000;
+      const formattedSec = elapsedSec.toFixed(2);
+      const rivalSec = (diff.rivalMin + Math.random() * diff.rivalSpread).toFixed(2);
+
+      const allBtns = document.querySelectorAll(".q-option");
+      allBtns.forEach(b => (b.disabled = true));
+
+      const feedback = document.getElementById("qFeedback");
+
+      if (chosenIndex === currentCorrectIndex) {
+        wrongStreak = 0;
+
+        let speedBonus = 0;
+        if (elapsedSec <= diff.fastWindow) speedBonus = 25;
+        else if (elapsedSec <= diff.midWindow) speedBonus = 15;
+        else if (elapsedSec <= diff.midWindow + 2.5) speedBonus = 5;
+
+        const grossEarned = activeQuestion.basePoints + speedBonus;
+        const netGain = grossEarned - SPIN_FEE_POINTS;
+
+        setCurrentPoints(getCurrentPoints() + grossEarned);
+        addCurrentEarnedTotal(grossEarned);
+        syncAllUI();
+        PiArenaAudio.bigWin();
+
+        clickedBtn.style.background = "rgba(16, 185, 129, 0.35)";
+        feedback.style.color = "#6ee7b7";
+        feedback.textContent = `✅ +${grossEarned} (${formattedSec}s | net +${netGain} | rival ${rivalSec}s)`;
+      } else {
+        wrongStreak += 1;
+        const penalty = diff.basePenalty + (wrongStreak - 1) * 10;
+        const totalLostThisSpin = SPIN_FEE_POINTS + penalty;
+
+        setCurrentPoints(getCurrentPoints() - penalty);
+        syncAllUI();
+        PiArenaAudio.lose();
+
+        clickedBtn.style.background = "rgba(239, 68, 68, 0.35)";
+        if (allBtns[currentCorrectIndex]) {
+          allBtns[currentCorrectIndex].style.background = "rgba(16, 185, 129, 0.25)";
+        }
+        feedback.style.color = "#fca5a5";
+        feedback.textContent = `❌ -${totalLostThisSpin} (${formattedSec}s | streak #${wrongStreak})`;
+      }
+    }
+
+    function sendChat() {
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const sender = verifiedUser?.username ? "@" + verifiedUser.username : t().guest;
+      const box = document.getElementById("chatBox");
+      const msgDiv = document.createElement("div");
+      msgDiv.className = "chat-msg";
+      msgDiv.innerHTML = "<strong>" + sender + ":</strong> " + text.replace(/</g, "&lt;");
+      box.appendChild(msgDiv);
+      box.scrollTop = box.scrollHeight;
+      PiArenaAudio.uiClick();
+      input.value = "";
+    }
+
+    window.addEventListener("load", () => {
+      initSmoothReels();
+      bindSpinButtonGestures();
+      setLanguage(currentLang);
+      switchAppTab("games");
+      setInterval(refreshLiveTimers, 1000);
+      setTimeout(() => {
+        authenticateUser();
+      }, 250);
+    });
+  </script>
+</body>
+</html>

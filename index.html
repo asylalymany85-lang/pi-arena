@@ -423,6 +423,7 @@
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
+      position: relative;
     }
 
     .card-head {
@@ -683,6 +684,7 @@
     }
 
     .arcade-slots-shell {
+      position: relative;
       background: linear-gradient(180deg, #4c1d95 0%, #2e1065 45%, #1e1b4b 100%);
       border: 3px solid #cbd5e1;
       border-radius: 22px;
@@ -692,6 +694,87 @@
         0 14px 30px rgba(0, 0, 0, 0.55),
         inset 0 2px 6px rgba(255, 255, 255, 0.35);
       margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    /* شاشة الاحتفال بالفوز الكبير / الميجا / السوبر */
+    .big-win-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 35;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      background: radial-gradient(circle, rgba(18, 10, 36, 0.92) 0%, rgba(10, 6, 22, 0.96) 100%);
+      backdrop-filter: blur(4px);
+      animation: winPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .big-win-overlay.active {
+      display: flex;
+    }
+
+    @keyframes winPopIn {
+      0% { opacity: 0; transform: scale(0.84); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .win-tier-badge {
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .win-tier-badge.tier-big {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #120d1d;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.65);
+    }
+
+    .win-tier-badge.tier-mega {
+      background: linear-gradient(135deg, #ec4899, #a855f7);
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(236, 72, 153, 0.75);
+    }
+
+    .win-tier-badge.tier-super {
+      background: linear-gradient(135deg, #ef4444, #f59e0b, #fef08a);
+      color: #180909;
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.95);
+      animation: superPulse 0.65s infinite alternate;
+    }
+
+    @keyframes superPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.07); }
+    }
+
+    .win-amount-counter {
+      font-size: 2.15rem;
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 3px 14px rgba(245, 158, 11, 0.75);
+      margin: 4px 0 6px;
+      line-height: 1.15;
+    }
+
+    .win-sub-detail {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+    }
+
+    .win-skip-hint {
+      font-size: 0.72rem;
+      color: #94a3b8;
     }
 
     .paytable-strip {
@@ -762,6 +845,7 @@
       overflow: hidden;
       box-shadow: inset 0 0 12px rgba(88, 28, 135, 0.22);
       user-select: none;
+      transform: translateZ(0);
     }
 
     .slot-reel.locked-reel {
@@ -778,6 +862,7 @@
       flex-direction: column;
       align-items: center;
       will-change: transform;
+      backface-visibility: hidden;
     }
 
     .reel-cell {
@@ -920,7 +1005,7 @@
       font-size: 0.84rem;
       font-weight: 900;
       color: #fde047;
-      min-width: 58px;
+      min-width: 72px;
       text-align: center;
       white-space: nowrap;
     }
@@ -1317,7 +1402,7 @@
             </div>
             <div>
               <div id="tileSlotsTitle" class="tile-title">سلوتات النقاط</div>
-              <div id="tileSlotsDesc" class="tile-desc">رهان من 5 إلى 100 نقطة مع AUTO و STOP.</div>
+              <div id="tileSlotsDesc" class="tile-desc">رهان من 5 حتى 20,000 نقطة مع AUTO و STOP.</div>
             </div>
             <div id="tileSlotsCta" class="tile-play-cta">▶ العب الآن</div>
           </button>
@@ -1344,9 +1429,16 @@
         </div>
 
         <div class="card">
-          <p id="slotsDesc">اضبط الرهان عبر (− / +) من 5 حتى 100 نقطة. تطابق شكلين يمنحك x1.5 وتطابق 3 أشكال يصل إلى الجائزة الكبرى 777 بقيمة x70.</p>
+          <p id="slotsDesc">اضبط الرهان عبر (− / +) من 5 حتى 20,000 نقطة. تطابق شكلين يمنحك x1.5 وتطابق 3 أشكال يصل إلى الجائزة الكبرى 777 بقيمة x70.</p>
 
           <div class="arcade-slots-shell">
+            <div id="bigWinOverlay" class="big-win-overlay" onclick="dismissBigWinOverlay()">
+              <div id="winTierBadge" class="win-tier-badge tier-big">BIG WIN</div>
+              <div id="winAmountCounter" class="win-amount-counter">+0</div>
+              <div id="winSubDetail" class="win-sub-detail">x10</div>
+              <div id="winSkipHint" class="win-skip-hint">انقر للمتابعة</div>
+            </div>
+
             <div class="paytable-strip">
               <div class="paytable-cell jackpot-cell"><span class="paytable-777">777</span><span class="paytable-mult">x70</span></div>
               <div class="paytable-cell"><span>BAR×3</span><span class="paytable-mult">x20</span></div>
@@ -1598,7 +1690,8 @@
     const TOPUP_LADDER_PI = [0.02, 0.05, 0.1, 0.25, 0.5, 1, 5, 10, 25, 50, 100, 250, 500, 1000];
     const POINTS_PER_ONE_PI = 50000;
 
-    const BET_LADDER = [5, 10, 25, 50, 100];
+    // سلم الرهان حتى حد أقصى 20,000 نقطة
+    const BET_LADDER = [5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 20000];
     const REEL_CELL_HEIGHT = 118;
 
     const SLOT_SYMBOLS_CONFIG = [
@@ -1629,7 +1722,7 @@
         navChat: "الدردشة",
         gamesHubTitle: "🎮 قسم الألعاب — اختر لعبة للبدء",
         tileSlotsTitle: "سلوتات النقاط",
-        tileSlotsDesc: "رهان من 5 إلى 100 نقطة مع AUTO و STOP.",
+        tileSlotsDesc: "رهان من 5 حتى 20,000 نقطة مع AUTO و STOP.",
         tileWheelTitle: "عجلة الأسئلة السريعة",
         tileWheelDesc: "أجب بسرعة في تحديات Pi والمنطق لربح النقاط.",
         playCta: "▶ العب الآن",
@@ -1640,11 +1733,11 @@
         modeDemoShort: "تجريبي",
         authReady: "جاهز للتحقق من حساب Pi عبر Pi Browser.",
         loginBtn: "دخول Pi",
-        pointsBar: (mode, pts) => `🏆 الرصيد (${mode}): ${pts} نقطة`,
+        pointsBar: (mode, pts) => `🏆 الرصيد (${mode}): ${pts.toLocaleString()} نقطة`,
         claimedBar: (pi) => `💰 مستبدل: ${pi} Pi`,
         wheelDesc: "يُخصم رسم ثابت لدوران العجلة عند كل لفة (سواء فزت أو خسرت)، مع صعوبة تتصاعد كلما زادت أرباحك.",
-        balanceStrip: (pts) => `💼 رصيدك الآن: ${pts} نقطة`,
-        deckWallet: (pts) => `💼 الرصيد: ${pts}`,
+        balanceStrip: (pts) => `💼 رصيدك الآن: ${pts.toLocaleString()} نقطة`,
+        deckWallet: (pts) => `💼 الرصيد: ${pts.toLocaleString()}`,
         modeStrip: (mode) => `الوضع: ${mode}`,
         spinWheelBtn: "🎡 أدر العجلة لسؤال التحدي",
         spinFee: (fee) => `🎟️ رسم دوران العجلة: ${fee} نقاط لكل لفة`,
@@ -1653,13 +1746,14 @@
         qCategoryDefault: "التصنيف: —",
         qTimer: (sec) => `⏱️ الوقت: ${sec} ثانية`,
         qReward: (pts) => `🎁 الجائزة الأساسية: +${pts} نقطة`,
-        slotsDesc: "اضبط الرهان عبر (− / +) من 5 حتى 100 نقطة. تطابق شكلين يمنحك x1.5 وتطابق 3 أشكال يصل إلى الجائزة الكبرى 777 بقيمة x70.",
+        slotsDesc: "اضبط الرهان عبر (− / +) من 5 حتى 20,000 نقطة. تطابق شكلين يمنحك x1.5 وتطابق 3 أشكال يصل إلى الجائزة الكبرى 777 بقيمة x70.",
         pairPayLabel: "2× شكلين",
         jackpotNote: "🔥 <strong>الجائزة الكبرى (777):</strong> مضاعف <strong>70x</strong> عند تطابق ثلاثة رموز <strong>777</strong> — وتطابق أي <strong>شكلين</strong> يمنح <strong>1.5x</strong>.",
         betReset: "بداية (5)",
-        slotsLockReal: (pts, bet) => `🔒 رصيدك الحقيقي (${pts}) أقل من الرهان المحدد (${bet} نقطة) — اشحن أولاً أو قلل الرهان.`,
-        slotsLockDemo: (pts, bet) => `🔒 رصيدك التجريبي (${pts}) أقل من الرهان المحدد (${bet} نقطة).`,
+        slotsLockReal: (pts, bet) => `🔒 رصيدك الحقيقي (${pts.toLocaleString()}) أقل من الرهان المحدد (${bet.toLocaleString()} نقطة) — اشحن أولاً أو قلل الرهان.`,
+        slotsLockDemo: (pts, bet) => `🔒 رصيدك التجريبي (${pts.toLocaleString()}) أقل من الرهان المحدد (${bet.toLocaleString()} نقطة).`,
         slotsReady: "اضغط SPIN للدوران — أو اضغط باستمرار على SPIN لتشغيل اللعب التلقائي (AUTO)، واضغط مجدداً أثناء الدوران للإيقاف.",
+        winSkipHint: "انقر للمتابعة أو انتظر لحظات",
         topUpRealTitle: "💎 شحن نقاط اللعب الحقيقي",
         topUpRealDesc: "استخدم زر (+) لزيادة مبلغ الشحن بـ Pi حتى حد أقصى 1,000 Pi، وستظهر النقاط المقابلة فوراً.",
         topUpDemoTitle: "🧪 شحن نقاط اللعب التجريبي",
@@ -1705,7 +1799,7 @@
         navChat: "Chat",
         gamesHubTitle: "🎮 Games Hub — Tap a Game to Play",
         tileSlotsTitle: "Points Slots",
-        tileSlotsDesc: "Bet 5 to 100 pts with AUTO & STOP.",
+        tileSlotsDesc: "Bet 5 up to 20,000 pts with AUTO & STOP.",
         tileWheelTitle: "Fast Trivia Wheel",
         tileWheelDesc: "Answer fast Pi & logic challenges to win points.",
         playCta: "▶ Play Now",
@@ -1716,11 +1810,11 @@
         modeDemoShort: "Demo",
         authReady: "Ready to verify your Pi account inside Pi Browser.",
         loginBtn: "Pi Login",
-        pointsBar: (mode, pts) => `🏆 ${mode}: ${pts} pts`,
+        pointsBar: (mode, pts) => `🏆 ${mode}: ${pts.toLocaleString()} pts`,
         claimedBar: (pi) => `💰 Claimed: ${pi} Pi`,
         wheelDesc: "A fixed spin fee is deducted per round (win or lose), with difficulty scaling as your earned points grow.",
-        balanceStrip: (pts) => `💼 Current Balance: ${pts} pts`,
-        deckWallet: (pts) => `💼 Balance: ${pts}`,
+        balanceStrip: (pts) => `💼 Current Balance: ${pts.toLocaleString()} pts`,
+        deckWallet: (pts) => `💼 Balance: ${pts.toLocaleString()}`,
         modeStrip: (mode) => `Mode: ${mode}`,
         spinWheelBtn: "🎡 Spin Wheel for Challenge",
         spinFee: (fee) => `🎟️ Wheel Spin Fee: ${fee} pts per spin`,
@@ -1729,13 +1823,14 @@
         qCategoryDefault: "Category: —",
         qTimer: (sec) => `⏱️ Time: ${sec}s`,
         qReward: (pts) => `🎁 Base Reward: +${pts} pts`,
-        slotsDesc: "Adjust your bet via (− / +) from 5 to 100 pts. Matching 2 symbols pays x1.5, and matching 3 reaches the 777 Jackpot at x70.",
+        slotsDesc: "Adjust your bet via (− / +) from 5 up to 20,000 pts. Matching 2 symbols pays x1.5, and matching 3 reaches the 777 Jackpot at x70.",
         pairPayLabel: "2× Any Pair",
         jackpotNote: "🔥 <strong>Grand Jackpot (777):</strong> <strong>70x</strong> for three <strong>777</strong> symbols — and any <strong>2 matching symbols</strong> pay <strong>1.5x</strong>.",
         betReset: "Start (5)",
-        slotsLockReal: (pts, bet) => `🔒 Real balance (${pts}) is lower than current bet (${bet} pts) — top up or lower bet.`,
-        slotsLockDemo: (pts, bet) => `🔒 Demo balance (${pts}) is lower than current bet (${bet} pts).`,
+        slotsLockReal: (pts, bet) => `🔒 Real balance (${pts.toLocaleString()}) is lower than current bet (${bet.toLocaleString()} pts) — top up or lower bet.`,
+        slotsLockDemo: (pts, bet) => `🔒 Demo balance (${pts.toLocaleString()}) is lower than current bet (${bet.toLocaleString()} pts).`,
         slotsReady: "Tap SPIN — hold SPIN for AUTO play, and tap again while spinning to STOP.",
+        winSkipHint: "Tap to continue or wait a moment",
         topUpRealTitle: "💎 Real Play Points Top-Up",
         topUpRealDesc: "Use (+) to increase the Pi top-up amount up to 1,000 Pi and view matching points immediately.",
         topUpDemoTitle: "🧪 Demo Play Points Top-Up",
@@ -1781,7 +1876,7 @@
         navChat: "Chat",
         gamesHubTitle: "🎮 Hub Jeux — Touchez un jeu pour lancer",
         tileSlotsTitle: "Machines à Sous",
-        tileSlotsDesc: "Mise de 5 à 100 pts avec AUTO & STOP.",
+        tileSlotsDesc: "Mise de 5 à 20,000 pts avec AUTO & STOP.",
         tileWheelTitle: "Roue Quiz Rapide",
         tileWheelDesc: "Répondez vite aux défis Pi & logique pour gagner.",
         playCta: "▶ Jouer",
@@ -1792,11 +1887,11 @@
         modeDemoShort: "Démo",
         authReady: "Prêt à vérifier votre compte Pi dans Pi Browser.",
         loginBtn: "Connexion",
-        pointsBar: (mode, pts) => `🏆 ${mode} : ${pts} pts`,
+        pointsBar: (mode, pts) => `🏆 ${mode} : ${pts.toLocaleString()} pts`,
         claimedBar: (pi) => `💰 Réclamé : ${pi} Pi`,
         wheelDesc: "Des frais fixes sont déduits à chaque tour (gagné ou perdu), avec une difficulté progressive.",
-        balanceStrip: (pts) => `💼 Solde actuel : ${pts} pts`,
-        deckWallet: (pts) => `💼 Solde : ${pts}`,
+        balanceStrip: (pts) => `💼 Solde actuel : ${pts.toLocaleString()} pts`,
+        deckWallet: (pts) => `💼 Solde : ${pts.toLocaleString()}`,
         modeStrip: (mode) => `Mode : ${mode}`,
         spinWheelBtn: "🎡 Lancer la roue du défi",
         spinFee: (fee) => `🎟️ Frais de tour : ${fee} pts par tour`,
@@ -1805,13 +1900,14 @@
         qCategoryDefault: "Catégorie : —",
         qTimer: (sec) => `⏱️ Temps : ${sec}s`,
         qReward: (pts) => `🎁 Gain de base : +${pts} pts`,
-        slotsDesc: "Ajustez votre mise via (− / +) de 5 à 100 pts. 2 symboles identiques rapportent x1.5, et 3 jusqu'au Jackpot 777 à x70.",
+        slotsDesc: "Ajustez votre mise via (− / +) de 5 à 20,000 pts. 2 symboles identiques rapportent x1.5, et 3 jusqu'au Jackpot 777 à x70.",
         pairPayLabel: "2× Paire",
         jackpotNote: "🔥 <strong>Grand Jackpot (777) :</strong> <strong>70x</strong> pour trois <strong>777</strong> — et toute <strong>paire de 2 symboles</strong> rapporte <strong>1.5x</strong>.",
         betReset: "Début (5)",
-        slotsLockReal: (pts, bet) => `🔒 Solde Réel (${pts}) insuffisant pour la mise (${bet} pts) — rechargez ou baissez la mise.`,
-        slotsLockDemo: (pts, bet) => `🔒 Solde Démo (${pts}) insuffisant pour la mise (${bet} pts).`,
+        slotsLockReal: (pts, bet) => `🔒 Solde Réel (${pts.toLocaleString()}) insuffisant pour la mise (${bet.toLocaleString()} pts) — rechargez ou baissez la mise.`,
+        slotsLockDemo: (pts, bet) => `🔒 Solde Démo (${pts.toLocaleString()}) insuffisant pour la mise (${bet.toLocaleString()} pts).`,
         slotsReady: "Appuyez sur SPIN — maintenez pour AUTO, et appuyez encore pendant le tour pour STOP.",
+        winSkipHint: "Touchez pour continuer ou patientez",
         topUpRealTitle: "💎 Recharge Points Mode Réel",
         topUpRealDesc: "Utilisez (+) pour augmenter le montant en Pi jusqu'à 1,000 Pi et voir les points correspondants.",
         topUpDemoTitle: "🧪 Recharge Points Mode Démo",
@@ -1862,12 +1958,13 @@
           title: "🎰 إرشادات وجدول مضاعفات السلوتات",
           html: `
             <ul>
+              <li><strong>الرهان:</strong> من <strong>5</strong> حتى <strong>20,000</strong> نقطة.</li>
+              <li><strong>مستويات الفوز:</strong> <strong>BIG WIN</strong>، <strong>MEGA WIN</strong>، و<strong>SUPER WIN</strong> مع توقف وعرض المبلغ المربوح.</li>
               <li><strong>777 (الجائزة الكبرى):</strong> مضاعف <strong>70x</strong> من قيمة الرهان الحالي.</li>
               <li><strong>BAR × 3:</strong> <strong>20x</strong> | <strong>BAR × 2:</strong> <strong>15x</strong> | <strong>BAR × 1:</strong> <strong>12x</strong>.</li>
               <li><strong>🔔 🔔 🔔:</strong> <strong>10x</strong> | <strong>🍇 🍇 🍇:</strong> <strong>7x</strong> | <strong>🍊 🍊 🍊:</strong> <strong>6x</strong> | <strong>🍒 🍒 🍒:</strong> <strong>5x</strong>.</li>
               <li><strong>مزيج BAR الثلاثي المختلف:</strong> مضاعف <strong>4.5x</strong>.</li>
               <li><strong>تطابق أي شكلين متشابهين (2×):</strong> مضاعف <strong>1.5x</strong> من قيمة الرهان.</li>
-              <li><strong>التحكم:</strong> اضغط <strong>SPIN</strong> لدورة واحدة، أو اضغط باستمرار لتشغيل <strong>AUTO</strong>، واضغط أثناء الدوران لـ <strong>STOP</strong>.</li>
             </ul>
           `
         },
@@ -1921,7 +2018,7 @@
       },
       en: {
         wheel: { title: "🎯 Fast Trivia Wheel Guide", html: `<ul><li>Fixed spin fee of <strong>5 pts</strong> per spin.</li><li>Faster answers earn higher speed bonuses.</li></ul>` },
-        slots: { title: "🎰 Slots Paytable Guide", html: `<ul><li><strong>777:</strong> <strong>70x</strong> bet.</li><li><strong>BAR×3:</strong> 20x | <strong>BAR×2:</strong> 15x | <strong>BAR×1:</strong> 12x.</li><li><strong>2× Any Pair:</strong> <strong>1.5x</strong>.</li></ul>` },
+        slots: { title: "🎰 Slots Paytable Guide", html: `<ul><li>Bet range: <strong>5</strong> up to <strong>20,000</strong> pts.</li><li>Win celebrations: <strong>BIG WIN</strong>, <strong>MEGA WIN</strong>, and <strong>SUPER WIN</strong>.</li><li><strong>777:</strong> <strong>70x</strong> bet.</li></ul>` },
         topup: { title: "💎 Top-Up Guide", html: `<ul><li><strong>Real:</strong> Up to <strong>1,000 Pi</strong> via Pi wallet.</li><li><strong>Demo:</strong> 2 uses per pack every 12h.</li></ul>` },
         claim: { title: "⏳ Claim Guide", html: `<ul><li><strong>1,000 pts</strong> = <strong>0.01 Pi</strong> once every <strong>5 hours</strong> in Real mode.</li></ul>` },
         chat: { title: "💬 Chat Rules", html: `<ul><li>Keep chat respectful and never share wallet secrets.</li></ul>` },
@@ -1930,7 +2027,7 @@
       },
       fr: {
         wheel: { title: "🎯 Guide Roue Quiz", html: `<ul><li>Frais fixes de <strong>5 pts</strong> par tour.</li></ul>` },
-        slots: { title: "🎰 Table des Gains", html: `<ul><li><strong>777 :</strong> <strong>70x</strong>.</li><li><strong>Paire 2× :</strong> <strong>1.5x</strong>.</li></ul>` },
+        slots: { title: "🎰 Table des Gains", html: `<ul><li>Mise : <strong>5</strong> à <strong>20,000</strong> pts.</li><li>Niveaux : <strong>BIG WIN</strong>, <strong>MEGA WIN</strong> et <strong>SUPER WIN</strong>.</li><li><strong>777 :</strong> <strong>70x</strong>.</li></ul>` },
         topup: { title: "💎 Guide Recharge", html: `<ul><li><strong>Réel :</strong> jusqu'à <strong>1,000 Pi</strong>.</li><li><strong>Démo :</strong> 2 fois / 12h.</li></ul>` },
         claim: { title: "⏳ Guide Échange", html: `<ul><li><strong>1,000 pts</strong> = <strong>0.01 Pi</strong> toutes les <strong>5h</strong> en mode Réel.</li></ul>` },
         chat: { title: "💬 Règles Chat", html: `<ul><li>Restez courtois et ne partagez jamais de clés.</li></ul>` },
@@ -1965,18 +2062,20 @@
     let isSpinning = false;
     let currentRotation = 0;
 
-    let slotsPhase = "idle";
+    let slotsPhase = "idle"; // "idle" | "spinning" | "stopping" | "celebrating"
     let autoPlayActive = false;
     let holdTimerId = null;
     let holdTriggeredAuto = false;
     let autoNextTimerId = null;
+    let celebrationTimerId = null;
+    let counterAnimTimerId = null;
     let slotsRafId = null;
     let activeBetForRound = 5;
 
     const reelState = [
-      { symId: "CHERRY", offsetPx: 0, speedPxPerSec: 1150, stopped: true, stopAtMs: 0 },
-      { symId: "ORANGE", offsetPx: 0, speedPxPerSec: 1320, stopped: true, stopAtMs: 0 },
-      { symId: "BAR2",   offsetPx: 0, speedPxPerSec: 1480, stopped: true, stopAtMs: 0 }
+      { symId: "CHERRY", offsetPx: 0, speedPxPerSec: 1120, stopped: true, stopAtMs: 0 },
+      { symId: "ORANGE", offsetPx: 0, speedPxPerSec: 1260, stopped: true, stopAtMs: 0 },
+      { symId: "BAR2",   offsetPx: 0, speedPxPerSec: 1400, stopped: true, stopAtMs: 0 }
     ];
     let lastRafTimestamp = 0;
     let lastTickSoundAtMs = 0;
@@ -1990,6 +2089,7 @@
     function switchAppTab(tabName) {
       currentAppTab = tabName;
       stopAutoPlay();
+      clearCelebrationState(false);
       clearInterval(timerInterval);
 
       document.getElementById("tabGames").style.display = tabName === "games" ? "block" : "none";
@@ -2007,6 +2107,7 @@
     function openGameScreen(gameKey) {
       currentOpenGame = gameKey;
       stopAutoPlay();
+      clearCelebrationState(false);
       clearInterval(timerInterval);
 
       document.getElementById("gamesHubView").style.display = "none";
@@ -2020,6 +2121,7 @@
     function closeGameScreen() {
       currentOpenGame = null;
       stopAutoPlay();
+      clearCelebrationState(false);
       clearInterval(timerInterval);
 
       document.getElementById("gameScreenSlots").style.display = "none";
@@ -2065,35 +2167,42 @@
         osc.stop(startAt + durationSec + 0.02);
       },
       tick() {
-        this.tone(540, 0.04, "triangle", 0, 0.05);
+        this.tone(540, 0.035, "triangle", 0, 0.045);
       },
       spinStart() {
-        this.tone(360, 0.09, "triangle", 0, 0.12);
-        this.tone(520, 0.09, "triangle", 0.07, 0.12);
+        this.tone(360, 0.08, "triangle", 0, 0.11);
+        this.tone(520, 0.08, "triangle", 0.06, 0.11);
       },
       pairWin() {
-        this.tone(587.33, 0.12, "triangle", 0, 0.15);
-        this.tone(783.99, 0.18, "triangle", 0.11, 0.16);
+        this.tone(587.33, 0.11, "triangle", 0, 0.14);
+        this.tone(783.99, 0.16, "triangle", 0.1, 0.15);
       },
       bigWin() {
-        this.tone(523.25, 0.12, "triangle", 0, 0.16);
-        this.tone(659.25, 0.12, "triangle", 0.11, 0.16);
-        this.tone(783.99, 0.12, "triangle", 0.22, 0.16);
-        this.tone(1046.5, 0.28, "triangle", 0.33, 0.18);
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, i) => {
+          this.tone(n, 0.16, "triangle", i * 0.11, 0.17);
+        });
       },
-      jackpot() {
-        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-        notes.forEach((n, idx) => {
-          this.tone(n, 0.16, "sawtooth", idx * 0.09, 0.14);
-          this.tone(n * 1.5, 0.18, "triangle", idx * 0.09 + 0.03, 0.12);
+      megaWin() {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+        notes.forEach((n, i) => {
+          this.tone(n, 0.18, "sawtooth", i * 0.1, 0.13);
+          this.tone(n * 0.5, 0.2, "triangle", i * 0.1, 0.15);
+        });
+      },
+      superWin() {
+        const fanfare = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0];
+        fanfare.forEach((n, i) => {
+          this.tone(n, 0.22, "sawtooth", i * 0.11, 0.15);
+          this.tone(n * 1.25, 0.22, "triangle", i * 0.11 + 0.03, 0.14);
         });
       },
       lose() {
-        this.tone(311.13, 0.14, "sine", 0, 0.14);
-        this.tone(220.0, 0.22, "sine", 0.12, 0.14);
+        this.tone(311.13, 0.13, "sine", 0, 0.13);
+        this.tone(220.0, 0.2, "sine", 0.11, 0.13);
       },
       uiClick() {
-        this.tone(680, 0.06, "sine", 0, 0.08);
+        this.tone(680, 0.05, "sine", 0, 0.07);
       }
     };
 
@@ -2213,6 +2322,7 @@
       document.getElementById("jackpotNote").innerHTML = pack.jackpotNote;
       document.getElementById("resetBetBtn").textContent = pack.betReset;
       document.getElementById("slotsLog").textContent = pack.slotsReady;
+      document.getElementById("winSkipHint").textContent = pack.winSkipHint;
 
       document.getElementById("claimTitle").textContent = pack.claimTitle;
       document.getElementById("claimDesc").textContent = pack.claimDesc;
@@ -2402,7 +2512,7 @@
       const baseIdx = ALL_SYMBOL_IDS.indexOf(centerSymId);
       const count = ALL_SYMBOL_IDS.length;
       const sequence = [];
-      for (let cycle = 0; cycle < 3; cycle++) {
+      for (let cycle = 0; cycle < 2; cycle++) {
         for (let i = 0; i < count; i++) {
           sequence.push(ALL_SYMBOL_IDS[(baseIdx + i) % count]);
         }
@@ -2502,6 +2612,114 @@
       return [r1, r2, r3];
     }
 
+    // تحديد مستوى الاحتفال والصوت حسب المضاعف / حجم الربح:
+    // SUPER WIN: مضاعف >= 15 أو جائزة كبرى 777
+    // MEGA WIN: مضاعف >= 6 (مثل BELL×3 / GRAPE×3 / ORANGE×3)
+    // BIG WIN: أي فوز بمضاعف < 6 (مثل 2× زوج أو CHERRY×3 أو MIX BAR)
+    function classifyWinCelebration(outcome) {
+      if (!outcome.won) return null;
+      if (outcome.winType === "jackpot" || outcome.mult >= 15) {
+        return { tier: "SUPER WIN", badgeClass: "tier-super", durationMs: 3600 };
+      }
+      if (outcome.mult >= 6) {
+        return { tier: "MEGA WIN", badgeClass: "tier-mega", durationMs: 2800 };
+      }
+      return { tier: "BIG WIN", badgeClass: "tier-big", durationMs: 2100 };
+    }
+
+    function animateWinCounter(targetAmount, durationMs) {
+      const el = document.getElementById("winAmountCounter");
+      if (!el) return;
+      clearInterval(counterAnimTimerId);
+
+      const startTime = performance.now();
+      const animSpan = Math.min(950, Math.max(350, durationMs * 0.45));
+      el.textContent = "+0";
+
+      counterAnimTimerId = setInterval(() => {
+        const elapsed = performance.now() - startTime;
+        const progress = Math.min(1, elapsed / animSpan);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const currentVal = Math.round(targetAmount * eased);
+        el.textContent = `+${currentVal.toLocaleString()}`;
+        if (progress >= 1) {
+          clearInterval(counterAnimTimerId);
+          el.textContent = `+${targetAmount.toLocaleString()}`;
+        }
+      }, 35);
+    }
+
+    function clearCelebrationState(resumeAutoIfNeeded = false) {
+      clearTimeout(celebrationTimerId);
+      celebrationTimerId = null;
+      clearInterval(counterAnimTimerId);
+      counterAnimTimerId = null;
+
+      const overlay = document.getElementById("bigWinOverlay");
+      if (overlay) {
+        overlay.classList.remove("active");
+      }
+
+      if (slotsPhase === "celebrating") {
+        slotsPhase = "idle";
+        syncSlotsUI();
+        if (resumeAutoIfNeeded && autoPlayActive && getCurrentPoints() >= getCurrentBet()) {
+          autoNextTimerId = setTimeout(() => {
+            if (autoPlayActive && slotsPhase === "idle") {
+              startSingleSlotSpin(true);
+            }
+          }, 350);
+        }
+      }
+    }
+
+    function dismissBigWinOverlay() {
+      if (slotsPhase !== "celebrating") return;
+      PiArenaAudio.uiClick();
+      clearCelebrationState(true);
+    }
+
+    function showWinCelebration(outcome, labelCombo, onCompleteCallback) {
+      const info = classifyWinCelebration(outcome);
+      if (!info) {
+        onCompleteCallback();
+        return;
+      }
+
+      slotsPhase = "celebrating";
+      clearTimeout(autoNextTimerId);
+      autoNextTimerId = null;
+      syncSlotsUI();
+
+      const overlay = document.getElementById("bigWinOverlay");
+      const badge = document.getElementById("winTierBadge");
+      const subDetail = document.getElementById("winSubDetail");
+
+      badge.className = `win-tier-badge ${info.badgeClass}`;
+      badge.textContent = info.tier;
+      subDetail.textContent = `x${outcome.mult} • ${labelCombo}`;
+      overlay.classList.add("active");
+
+      if (info.tier === "SUPER WIN") {
+        PiArenaAudio.superWin();
+      } else if (info.tier === "MEGA WIN") {
+        PiArenaAudio.megaWin();
+      } else {
+        PiArenaAudio.bigWin();
+      }
+
+      animateWinCounter(outcome.payout, info.durationMs);
+
+      clearTimeout(celebrationTimerId);
+      celebrationTimerId = setTimeout(() => {
+        overlay.classList.remove("active");
+        clearInterval(counterAnimTimerId);
+        slotsPhase = "idle";
+        syncSlotsUI();
+        onCompleteCallback();
+      }, info.durationMs);
+    }
+
     function evaluateSlotsOutcome(reels, betAmount) {
       const [s1, s2, s3] = reels;
 
@@ -2555,7 +2773,7 @@
       const currentBet = getCurrentBet();
       const isBusy = slotsPhase !== "idle";
 
-      document.getElementById("currentBetDisplay").textContent = currentBet;
+      document.getElementById("currentBetDisplay").textContent = currentBet.toLocaleString();
       document.getElementById("decreaseBetBtn").disabled = isBusy || autoPlayActive || betIndex <= 0;
       document.getElementById("increaseBetBtn").disabled = isBusy || autoPlayActive || betIndex >= BET_LADDER.length - 1;
       document.getElementById("resetBetBtn").disabled = isBusy || autoPlayActive;
@@ -2603,12 +2821,16 @@
 
     function triggerImmediateStopOnReels() {
       stopAutoPlay();
+      if (slotsPhase === "celebrating") {
+        clearCelebrationState(false);
+        return;
+      }
       if (slotsPhase === "idle") return;
       slotsPhase = "stopping";
       const now = performance.now();
       for (let i = 0; i < 3; i++) {
         if (!reelState[i].stopped) {
-          reelState[i].stopAtMs = now + i * 80;
+          reelState[i].stopAtMs = now + i * 70;
         }
       }
       PiArenaAudio.uiClick();
@@ -2633,13 +2855,13 @@
 
       slotsPhase = "spinning";
       const now = performance.now();
-      const baseDuration = fastSpinEnabled ? 420 : 850;
-      const stagger = fastSpinEnabled ? 110 : 240;
-      const speedMult = fastSpinEnabled ? 1.55 : 1.0;
+      const baseDuration = fastSpinEnabled ? 420 : 820;
+      const stagger = fastSpinEnabled ? 110 : 220;
+      const speedMult = fastSpinEnabled ? 1.5 : 1.0;
 
       reelState.forEach((st, idx) => {
         st.stopped = false;
-        st.speedPxPerSec = (1180 + idx * 170) * speedMult;
+        st.speedPxPerSec = (1140 + idx * 140) * speedMult;
         st.stopAtMs = now + baseDuration + idx * stagger;
         const reelEl = document.getElementById("reel" + (idx + 1));
         if (reelEl) reelEl.classList.remove("locked-reel");
@@ -2647,13 +2869,59 @@
 
       const logEl = document.getElementById("slotsLog");
       logEl.textContent = autoPlayActive
-        ? `🔄 AUTO (${betAmount}) — STOP`
-        : `🎰 (${betAmount}) — STOP`;
+        ? `🔄 AUTO (${betAmount.toLocaleString()}) — STOP`
+        : `🎰 (${betAmount.toLocaleString()}) — STOP`;
 
       syncSlotsUI();
       lastRafTimestamp = now;
       if (!slotsRafId) {
         slotsRafId = requestAnimationFrame(stepSlotsAnimation);
+      }
+    }
+
+    function finalizeSlotsOutcome(outcome, betAmount, labelCombo) {
+      const logEl = document.getElementById("slotsLog");
+
+      if (outcome.won) {
+        setCurrentPoints(getCurrentPoints() + outcome.payout);
+        addCurrentEarnedTotal(Math.max(0, outcome.payout - betAmount));
+        syncAllUI();
+        pulseSlotWalletBar("win");
+
+        const celeb = classifyWinCelebration(outcome);
+        logEl.textContent = `🏆 ${celeb.tier} (+${outcome.payout.toLocaleString()} | x${outcome.mult}) ${labelCombo}`;
+
+        showWinCelebration(outcome, labelCombo, () => {
+          if (autoPlayActive) {
+            if (getCurrentPoints() >= getCurrentBet()) {
+              const nextDelay = fastSpinEnabled ? 220 : 450;
+              autoNextTimerId = setTimeout(() => {
+                if (autoPlayActive && slotsPhase === "idle") {
+                  startSingleSlotSpin(true);
+                }
+              }, nextDelay);
+            } else {
+              stopAutoPlay(`⏹️ AUTO (${getCurrentPoints().toLocaleString()} < ${getCurrentBet().toLocaleString()}) ${labelCombo}`);
+            }
+          }
+        });
+      } else {
+        PiArenaAudio.lose();
+        logEl.textContent = `❌ -${betAmount.toLocaleString()} ${labelCombo}`;
+        syncSlotsUI();
+
+        if (autoPlayActive) {
+          if (getCurrentPoints() >= getCurrentBet()) {
+            const nextDelay = fastSpinEnabled ? 220 : 450;
+            autoNextTimerId = setTimeout(() => {
+              if (autoPlayActive && slotsPhase === "idle") {
+                startSingleSlotSpin(true);
+              }
+            }, nextDelay);
+          } else {
+            stopAutoPlay(`⏹️ AUTO (${getCurrentPoints().toLocaleString()} < ${getCurrentBet().toLocaleString()}) ${labelCombo}`);
+          }
+        }
       }
     }
 
@@ -2669,47 +2937,12 @@
       const betAmount = activeBetForRound;
       const outcome = evaluateSlotsOutcome(finalReels, betAmount);
       const labelCombo = `[${formatPlainSymbol(s1)} | ${formatPlainSymbol(s2)} | ${formatPlainSymbol(s3)}]`;
-      const logEl = document.getElementById("slotsLog");
 
-      if (outcome.won) {
-        setCurrentPoints(getCurrentPoints() + outcome.payout);
-        addCurrentEarnedTotal(Math.max(0, outcome.payout - betAmount));
-        syncAllUI();
-        pulseSlotWalletBar("win");
-
-        if (outcome.winType === "jackpot") {
-          PiArenaAudio.jackpot();
-          logEl.textContent = `🔥777🔥 x${outcome.mult} (+${outcome.payout}) ${labelCombo}`;
-        } else if (outcome.winType === "triple") {
-          PiArenaAudio.bigWin();
-          logEl.textContent = `🎉 x${outcome.mult} (+${outcome.payout}) ${labelCombo}`;
-        } else {
-          PiArenaAudio.pairWin();
-          logEl.textContent = `✨ 2× x${outcome.mult} (+${outcome.payout}) ${labelCombo}`;
-        }
-      } else {
-        PiArenaAudio.lose();
-        logEl.textContent = `❌ -${betAmount} ${labelCombo}`;
-      }
-
-      syncSlotsUI();
-
-      if (autoPlayActive) {
-        if (getCurrentPoints() >= getCurrentBet()) {
-          const nextDelay = fastSpinEnabled ? 220 : 480;
-          autoNextTimerId = setTimeout(() => {
-            if (autoPlayActive && slotsPhase === "idle") {
-              startSingleSlotSpin(true);
-            }
-          }, nextDelay);
-        } else {
-          stopAutoPlay(`⏹️ AUTO (${getCurrentPoints()} < ${getCurrentBet()}) ${labelCombo}`);
-        }
-      }
+      finalizeSlotsOutcome(outcome, betAmount, labelCombo);
     }
 
     function stepSlotsAnimation(now) {
-      if (slotsPhase === "idle") {
+      if (slotsPhase === "idle" || slotsPhase === "celebrating") {
         slotsRafId = null;
         return;
       }
@@ -2730,25 +2963,24 @@
           anyMoving = true;
           const remainingMs = st.stopAtMs - now;
           const currentSpeed =
-            remainingMs > 0 && remainingMs < 180
-              ? st.speedPxPerSec * Math.max(0.35, remainingMs / 180)
+            remainingMs > 0 && remainingMs < 160
+              ? st.speedPxPerSec * Math.max(0.38, remainingMs / 160)
               : st.speedPxPerSec;
 
           st.offsetPx = (st.offsetPx + currentSpeed * dtSec) % cycleHeight;
 
           if (remainingMs <= 0) {
             st.stopped = true;
-            PiArenaAudio.tick();
           } else {
             allStopped = false;
             if (trackEl) {
-              trackEl.style.transform = `translate3d(0, ${-st.offsetPx.toFixed(1)}px, 0)`;
+              trackEl.style.transform = `translate3d(0, ${-st.offsetPx.toFixed(0)}px, 0)`;
             }
           }
         }
       }
 
-      if (anyMoving && now - lastTickSoundAtMs > (fastSpinEnabled ? 95 : 130)) {
+      if (anyMoving && now - lastTickSoundAtMs > (fastSpinEnabled ? 140 : 185)) {
         PiArenaAudio.tick();
         lastTickSoundAtMs = now;
       }
@@ -2759,6 +2991,7 @@
           reelState[i].symId = rolled[i];
           buildReelTrack(i, rolled[i]);
         }
+        PiArenaAudio.tick();
         finishSlotsRound();
         return;
       }
@@ -2903,7 +3136,7 @@
 
       const balancesEl = document.getElementById("settingsBalancesLine");
       if (balancesEl) {
-        balancesEl.textContent = `${pack.modeRealShort}: ${realPoints} | ${pack.modeDemoShort}: ${demoPoints}`;
+        balancesEl.textContent = `${pack.modeRealShort}: ${realPoints.toLocaleString()} | ${pack.modeDemoShort}: ${demoPoints.toLocaleString()}`;
       }
 
       const realBtn = document.getElementById("realModeBtn");
@@ -2925,6 +3158,7 @@
     function switchGameMode(newMode) {
       if (newMode === gameMode) return;
       stopAutoPlay();
+      clearCelebrationState(false);
       gameMode = newMode;
       localStorage.setItem("pi_arena_mode", gameMode);
       wrongStreak = 0;

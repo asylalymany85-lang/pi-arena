@@ -1602,14 +1602,14 @@
     const REEL_CELL_HEIGHT = 118;
 
     const SLOT_SYMBOLS_CONFIG = [
-      { id: "CHERRY", label: "🍒", weight: 28, mult: 5 },
-      { id: "ORANGE", label: "🍊", weight: 24, mult: 6 },
-      { id: "GRAPE", label: "🍇", weight: 20, mult: 7 },
-      { id: "BELL", label: "🔔", weight: 14, mult: 10 },
-      { id: "BAR1", label: "BAR×1", weight: 7, mult: 12, isBar: true },
-      { id: "BAR2", label: "BAR×2", weight: 4.5, mult: 15, isBar: true },
-      { id: "BAR3", label: "BAR×3", weight: 2.0, mult: 20, isBar: true },
-      { id: "777", label: "777", weight: 0.5, mult: 70, isJackpot: true }
+      { id: "CHERRY", label: "🍒", weight: 26, mult: 5 },
+      { id: "ORANGE", label: "🍊", weight: 22, mult: 6 },
+      { id: "GRAPE",  label: "🍇", weight: 18, mult: 7 },
+      { id: "BELL",   label: "🔔", weight: 14, mult: 10 },
+      { id: "BAR1",   label: "BAR×1", weight: 7.5, mult: 12, isBar: true },
+      { id: "BAR2",   label: "BAR×2", weight: 5, mult: 15, isBar: true },
+      { id: "BAR3",   label: "BAR×3", weight: 3, mult: 20, isBar: true },
+      { id: "777",    label: "777", weight: 4.5, mult: 70, isJackpot: true }
     ];
 
     const ALL_SYMBOL_IDS = SLOT_SYMBOLS_CONFIG.map(s => s.id);
@@ -2432,14 +2432,74 @@
       return item ? item.label : symId;
     }
 
-    function pickWeightedSymbolId() {
-      const totalWeight = SLOT_SYMBOLS_CONFIG.reduce((sum, s) => sum + s.weight, 0);
+    function getActiveSlotSymbolsConfig() {
+      if (gameMode === "demo") {
+        return [
+          { id: "CHERRY", label: "🍒", weight: 22, mult: 5 },
+          { id: "ORANGE", label: "🍊", weight: 20, mult: 6 },
+          { id: "GRAPE",  label: "🍇", weight: 18, mult: 7 },
+          { id: "BELL",   label: "🔔", weight: 14, mult: 10 },
+          { id: "BAR1",   label: "BAR×1", weight: 8, mult: 12, isBar: true },
+          { id: "BAR2",   label: "BAR×2", weight: 6, mult: 15, isBar: true },
+          { id: "BAR3",   label: "BAR×3", weight: 4, mult: 20, isBar: true },
+          { id: "777",    label: "777", weight: 8, mult: 70, isJackpot: true }
+        ];
+      }
+
+      return [
+        { id: "CHERRY", label: "🍒", weight: 26, mult: 5 },
+        { id: "ORANGE", label: "🍊", weight: 22, mult: 6 },
+        { id: "GRAPE",  label: "🍇", weight: 18, mult: 7 },
+        { id: "BELL",   label: "🔔", weight: 14, mult: 10 },
+        { id: "BAR1",   label: "BAR×1", weight: 7.5, mult: 12, isBar: true },
+        { id: "BAR2",   label: "BAR×2", weight: 5, mult: 15, isBar: true },
+        { id: "BAR3",   label: "BAR×3", weight: 3, mult: 20, isBar: true },
+        { id: "777",    label: "777", weight: 4.5, mult: 70, isJackpot: true }
+      ];
+    }
+
+    function pickWeightedSymbolId(allowJackpot = true) {
+      const pool = getActiveSlotSymbolsConfig().filter(s => allowJackpot || !s.isJackpot);
+      const totalWeight = pool.reduce((sum, s) => sum + s.weight, 0);
       let r = Math.random() * totalWeight;
-      for (const sym of SLOT_SYMBOLS_CONFIG) {
+      for (const sym of pool) {
         if (r < sym.weight) return sym.id;
         r -= sym.weight;
       }
-      return "CHERRY";
+      return pool[0]?.id || "CHERRY";
+    }
+
+    function rollSmartSlotReels() {
+      let r1 = pickWeightedSymbolId(true);
+      let r2 = pickWeightedSymbolId(true);
+      let r3 = pickWeightedSymbolId(true);
+
+      const nearMissChance = gameMode === "demo" ? 0.24 : 0.14;
+      const fullJackpotChance = gameMode === "demo" ? 0.018 : 0.005;
+
+      const roll = Math.random();
+
+      if (roll < fullJackpotChance) {
+        return ["777", "777", "777"];
+      }
+
+      if (roll < fullJackpotChance + nearMissChance) {
+        const non777 = pickWeightedSymbolId(false);
+        const pattern = Math.floor(Math.random() * 3);
+        if (pattern === 0) return ["777", "777", non777];
+        if (pattern === 1) return ["777", non777, "777"];
+        return [non777, "777", "777"];
+      }
+
+      const count777 = [r1, r2, r3].filter(x => x === "777").length;
+      if (count777 === 1 && gameMode === "demo" && Math.random() < 0.65) {
+        const replacement = pickWeightedSymbolId(false);
+        r1 = r1 === "777" ? replacement : r1;
+        r2 = r2 === "777" ? replacement : r2;
+        r3 = r3 === "777" ? replacement : r3;
+      }
+
+      return [r1, r2, r3];
     }
 
     function evaluateSlotsOutcome(reels, betAmount) {
@@ -2677,10 +2737,7 @@
           st.offsetPx = (st.offsetPx + currentSpeed * dtSec) % cycleHeight;
 
           if (remainingMs <= 0) {
-            const targetSym = pickWeightedSymbolId();
             st.stopped = true;
-            st.symId = targetSym;
-            buildReelTrack(i, targetSym);
             PiArenaAudio.tick();
           } else {
             allStopped = false;
@@ -2697,6 +2754,11 @@
       }
 
       if (allStopped) {
+        const rolled = rollSmartSlotReels();
+        for (let i = 0; i < 3; i++) {
+          reelState[i].symId = rolled[i];
+          buildReelTrack(i, rolled[i]);
+        }
         finishSlotsRound();
         return;
       }
@@ -2807,6 +2869,17 @@
     }
 
     function getAdaptiveDifficulty() {
+      if (gameMode === "demo") {
+        return {
+          level: 1,
+          fastWindow: 6.5,
+          midWindow: 10.0,
+          rivalMin: 3.5,
+          rivalSpread: 4.0,
+          basePenalty: 4
+        };
+      }
+
       const earned = getCurrentEarnedTotal();
       if (earned < 300) return { level: 1, fastWindow: 4.5, midWindow: 7.5, rivalMin: 2.5, rivalSpread: 3.5, basePenalty: 10 };
       if (earned < 1000) return { level: 2, fastWindow: 3.2, midWindow: 5.5, rivalMin: 1.9, rivalSpread: 2.8, basePenalty: 18 };
